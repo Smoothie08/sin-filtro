@@ -842,8 +842,8 @@ function errText(e){const m=String(e&&(e.code||e.message)||e);
  return /nosala/.test(m)?'No hay ninguna sala abierta con ese código.':/taken/.test(m)?'Ese código ya está en uso. Cierra y crea la sala otra vez.':/version/.test(m)?'Esa sala usa otra versión de SIN FILTRO. Abran todos el mismo archivo.':
  /permission|denied|admin-restricted|operation-not-allowed/i.test(m)?'El servidor de salas rechazó la conexión.':'No se pudo conectar. Revisa la conexión a internet.'}
 function netFail(e,g){if(!alive(g))return;NET.st='off';NET.err=errText(e);render()}
-function offAll(){if(!NET)return;for(const f of NET.offs||[])try{f()}catch(e){}NET.offs=[];for(const k in NET.peers||{})try{NET.peers[k].off()}catch(e){}}
-function netStop(){if(!NET)return;const n=NET;offAll();NET=null;gen++;netKeep();
+function offAll(){if(!NET)return;for(const f of (NET.offs||[]).concat(NET.loffs||[]))try{f()}catch(e){}NET.offs=[];NET.loffs=[];for(const k in NET.peers||{})try{NET.peers[k].off()}catch(e){}}
+function netStop(){if(!NET)return;const n=NET;offAll();clearTimeout(n.timer);NET=null;gen++;netKeep();
  if(FBX){const d=FBX.d;if(n.role==='host'&&n.room){for(const k in n.peers)fbSend(n.peers[k].down,JSON.stringify({t:'bye'}));d.remove(n.room).catch(()=>{})}
   if(n.path){d.onDisconnect(n.path).cancel().catch(()=>{});d.remove(n.path).catch(()=>{})}}
  if(n.role==='guest'){RS=null;S.ses=null;S.players=[];load();view='home';sheet=false;twist=false}}
@@ -851,21 +851,26 @@ function netStop(){if(!NET)return;const n=NET;offAll();NET=null;gen++;netKeep();
 /* anfitrión */
 async function netHost(code,name){netStop();const g=++gen;NET={role:'host',code,name,st:'wait',peers:{},offs:[],gen:g};netKeep();render();
  try{const{d,db,uid}=await fbInit();if(!alive(g))return;
-  const room=d.ref(db,'rooms/'+rid(code));let watching=false;
+  const room=d.ref(db,'rooms/'+rid(code));
   NET.offs.push(d.onValue(d.ref(db,'.info/connected'),async s=>{if(!alive(g))return;
    if(!s.val()){if(NET.st==='on'){NET.st='wait';render()}return}
-   try{try{await d.set(room,{host:uid})}catch(e){const o=(await d.get(d.child(room,'host'))).val();if(o!==uid)throw o?new Error('taken'):e}
-    await d.onDisconnect(room).remove();
+   try{await claimRoom(d,room,uid);
     if(!alive(g)){d.remove(room).catch(()=>{});return}
-    NET.room=room;if(!watching){watching=true;watchLinks(d,room,g);
-     /* si la sala desaparece (p. ej. la desconexión de la pestaña anterior llega tarde), se recupera */
-     NET.offs.push(d.onValue(d.child(room,'host'),h=>{if(alive(g)&&NET.st==='on'&&!h.exists())d.set(room,{host:uid}).then(()=>{NET.last=''}).catch(()=>{})},()=>{}))}
+    NET.room=room;watchLinks(d,room,g,uid);
     NET.st='on';NET.err='';NET.last='';render()}catch(e){netFail(e,g)}}))
  }catch(e){netFail(e,g)}}
-function watchLinks(d,room,g){const links=d.child(room,'links');
- NET.offs.push(d.onChildAdded(links,s=>{if(!alive(g)||NET.peers[s.key])return;const p={down:d.child(s.ref,'down'),name:''};NET.peers[s.key]=p;
-  p.off=d.onChildAdded(d.child(s.ref,'up'),m=>{d.remove(m.ref).catch(()=>{});let msg;try{msg=JSON.parse(m.val())}catch(e){return}if(alive(g))onGuest(p,msg)},()=>{})},()=>{}));
- NET.offs.push(d.onChildRemoved(links,s=>{const p=alive(g)&&NET.peers[s.key];if(!p)return;try{p.off()}catch(e){}delete NET.peers[s.key];render()}))}
+/* las escuchas se rehacen cada vez que se recupera la sala: si la sala dejó de existir, el servidor las canceló */
+async function claimRoom(d,room,uid){try{await d.set(room,{host:uid})}catch(e){const o=(await d.get(d.child(room,'host'))).val();if(o!==uid)throw o?new Error('taken'):e}await d.onDisconnect(room).remove()}
+async function reclaim(d,room,g,uid){try{await claimRoom(d,room,uid);if(alive(g)){NET.last='';watchLinks(d,room,g,uid);render()}}catch(e){netFail(e,g)}}
+function watchLinks(d,room,g,uid){const links=d.child(room,'links');
+ for(const f of NET.loffs||[])try{f()}catch(e){}NET.loffs=[];
+ for(const k in NET.peers){try{NET.peers[k].off()}catch(e){}delete NET.peers[k]}
+ const L=NET.loffs,again=()=>{if(alive(g)&&NET.st==='on')setTimeout(()=>{if(alive(g)&&NET.st==='on')reclaim(d,room,g,uid)},1000)};
+ /* si la sala desaparece (p. ej. la desconexión de la pestaña anterior llega tarde), se recupera */
+ L.push(d.onValue(d.child(room,'host'),h=>{if(alive(g)&&NET.st==='on'&&!h.exists())again()},again));
+ L.push(d.onChildAdded(links,s=>{if(!alive(g)||NET.peers[s.key])return;const p={down:d.child(s.ref,'down'),name:''};NET.peers[s.key]=p;
+  p.off=d.onChildAdded(d.child(s.ref,'up'),m=>{d.remove(m.ref).catch(()=>{});let msg;try{msg=JSON.parse(m.val())}catch(e){return}if(alive(g))onGuest(p,msg)},()=>{})},again));
+ L.push(d.onChildRemoved(links,s=>{const p=alive(g)&&NET.peers[s.key];if(!p)return;try{p.off()}catch(e){}delete NET.peers[s.key];render()}))}
 function snapshot(){const s=S.ses,on=view==='play'&&s;
  return {t:'state',players:S.players,play:on?{idx:s.idx,n:s.deck.length,e:s.deck[s.idx]||null,tw:twist,skip:s.skip.length,vote:voteSnap()}:null}}
 function bcast(){try{sessionStorage.setItem(KEY+'-view',view)}catch(e){}if(NET.st!=='on')return;const m=JSON.stringify(snapshot());if(m===NET.last)return;NET.last=m;for(const k in NET.peers)if(NET.peers[k].name)fbSend(NET.peers[k].down,m)}
@@ -918,24 +923,29 @@ function voteBox(c,V,vt){const ops=vopts(c);
   rows.map(([v,l])=>`<div class="vr ${vt.c[v]===vt.max&&rows.length>1?'top':''}"><b>${esc(l)}</b><span>${vt.c[v]}</span><small>${vt.by[v].map(esc).join(', ')}</small></div>`).join('')}</div>`}
 
 /* invitado */
-async function netJoin(code,name){
- if(!guest()||NET.code!==code){netStop();NET={role:'guest',code,name,st:'wait',offs:[],gen:++gen,tries:0};RS=null;view='lobby';netKeep()}
+const tmo=(p,ms)=>Promise.race([p,new Promise((_,r)=>setTimeout(()=>r(new Error('timeout')),ms))]);
+async function netJoin(code,name,resume){
+ if(!guest()||NET.code!==code){netStop();NET={role:'guest',code,name,st:'wait',offs:[],gen:++gen,tries:0,ever:!!resume};RS=null;view='lobby';netKeep()}
  const g=NET.gen;render();
  try{const{d,db,uid}=await fbInit();if(!alive(g))return;
   const room=d.ref(db,'rooms/'+rid(code));
-  const o=(await d.get(d.child(room,'host'))).val();if(!alive(g))return;if(!o)throw new Error('nosala');
+  const o=(await tmo(d.get(d.child(room,'host')),10000)).val();if(!alive(g))return;if(!o)throw new Error('nosala');
   const key=uid+'~'+d.push(d.child(room,'links')).key,path=d.child(room,'links/'+key);
-  await d.onDisconnect(path).remove();await d.set(path,{guest:uid});
+  await tmo(d.onDisconnect(path).remove(),10000);await tmo(d.set(path,{guest:uid}),10000);
   if(!alive(g)){d.remove(path).catch(()=>{});return}
   NET.path=path;NET.up=d.child(path,'up');
   NET.offs.push(d.onChildAdded(d.child(path,'down'),m=>{d.remove(m.ref).catch(()=>{});let msg;try{msg=JSON.parse(m.val())}catch(e){return}if(alive(g))onHost(msg)},()=>{}));
   NET.offs.push(d.onValue(d.child(path,'guest'),s=>{if(!s.exists())lost(g)},()=>lost(g)));
   netSend({t:'hello',v:NETV,name});
  }catch(e){if(!alive(g))return;if(!NET.ever)netFail(e,g);else lost(g)}}
-/* el anfitrión puede caerse un momento (pantalla bloqueada, cambio de red): se reintenta durante un minuto */
+/* quien creó la sala puede desaparecer un rato (móvil bloqueado, app en segundo plano, cambio de red):
+   mientras no la cierre, se sigue intentando sin límite, cada vez con más pausa */
 function lost(g){if(!alive(g))return;offAll();if(NET.path&&FBX)FBX.d.remove(NET.path).catch(()=>{});NET.path=NET.up=null;
- if(++NET.tries>20){NET.st='off';NET.err='Se perdió la conexión con la sala.';render();return}
- NET.st='wait';const gg=NET.gen=++gen;render();setTimeout(()=>alive(gg)&&netJoin(NET.code,NET.name),3000)}
+ NET.tries++;NET.st='wait';const gg=NET.gen=++gen;render();
+ clearTimeout(NET.timer);NET.timer=setTimeout(()=>alive(gg)&&netJoin(NET.code,NET.name),Math.min(10000,1500+NET.tries*1000))}
+function netWake(){if(!NET||typeof document==='undefined'||document.hidden)return;
+ if(guest()&&NET.st==='wait'&&!NET.path){clearTimeout(NET.timer);NET.tries=0;NET.gen=++gen;netJoin(NET.code,NET.name)}}
+if(typeof document!=='undefined'&&document.addEventListener){document.addEventListener('visibilitychange',netWake);window.addEventListener('online',netWake);window.addEventListener('pageshow',netWake)}
 function onHost(m){
  if(m.t==='state'){const js=JSON.stringify(m);if(RS&&NET.st==='on'&&js===NET.rs)return;NET.rs=js;const o=RS&&RS.play,n=m.play;
   dir=!o||!n?'':n.idx>o.idx?'':n.idx<o.idx?'b':o.e&&n.e&&o.e.i===n.e.i?'x':'';
@@ -950,16 +960,16 @@ function guestView(){S.players=RS?RS.players:[];const p=RS&&RS.play;
  if(p){const deck=[];deck.length=p.n;if(p.e)deck[p.idx]=p.e;S.ses={order:[],tc:0,deck,idx:p.idx,skip:new Array(p.skip).fill('')};twist=p.tw;if(view!=='play')dir='';view='play'}
  else{view='lobby';sheet=false}}
 function netResume(){let n=null;try{n=JSON.parse(sessionStorage.getItem(KEY+'-net'))}catch(e){}
- if(n&&n.code){if(n.role==='host'){try{if(sessionStorage.getItem(KEY+'-view')==='play'&&S.ses)view='play'}catch(e){}netHost(n.code,n.name)}else netJoin(n.code,n.name);return}
+ if(n&&n.code){if(n.role==='host'){try{if(sessionStorage.getItem(KEY+'-view')==='play'&&S.ses)view='play'}catch(e){}netHost(n.code,n.name)}else netJoin(n.code,n.name,true);return}
  try{const q=new URLSearchParams(location.search).get('sala');if(q){jc=normCode(q);nsheet='online'}}catch(e){}}
 
 /* pantallas del online */
 function netbar(){if(!NET)return '';const n=Object.values(NET.peers||{}).filter(p=>p.name).length;
- const t=NET.st==='off'?'Sin conexión':NET.st==='wait'?(NET.ever||NET.role==='host'&&NET.room?'Reconectando…':'Conectando…'):NET.role==='host'?(n?n+(n===1?' móvil conectado':' móviles conectados'):'Esperando jugadores'):'Conectado';
+ const t=NET.st==='off'?'Sin conexión':NET.st==='wait'?(NET.role==='guest'&&NET.tries>3?'Esperando a quien creó la sala…':NET.ever||NET.role==='host'&&NET.room?'Reconectando…':'Conectando…'):NET.role==='host'?(n?n+(n===1?' móvil conectado':' móviles conectados'):'Esperando jugadores'):'Conectado';
  return `<button class="netbar" data-a="room"><i class="dot ${NET.st==='on'?'on':NET.st==='wait'?'wait':''}"></i><span>Sala <b>${NET.code}</b> · ${t}</span>${I.next}</button>`}
 function lobby(){const st=NET?NET.st:'off';
  return `<div class="top"><h2>Sala ${NET?NET.code:''}</h2></div>
- <p class="tag">${st==='on'?'Ya estás dentro. Cuando quien creó la sala empiece la partida, la tarjeta aparecerá aquí.':st==='off'?esc(NET&&NET.err||'Sin conexión.'):'Conectando con la sala…'}</p>
+ <p class="tag">${st==='on'?'Ya estás dentro. Cuando quien creó la sala empiece la partida, la tarjeta aparecerá aquí.':st==='off'?esc(NET&&NET.err||'Sin conexión.'):NET&&NET.tries>3?'Quien creó la sala no está conectado ahora mismo (quizá tiene el móvil bloqueado). Entrarás solo en cuanto vuelva.':'Conectando con la sala…'}</p>
  <div class="sec"><span class="lbl">Jugadores</span><div class="row">${S.players.map(p=>`<span class="chip ${NET&&p===NET.name?'on':''}">${esc(p)}</span>`).join('')||'<span class="note">Todavía nadie.</span>'}</div></div>
  <p class="note">Todos ven la misma tarjeta. Cualquiera puede pasarla, omitirla o revelar el giro. En los juegos de señalar o levantar la mano, cada uno vota en su móvil. Tus favoritas se guardan en este móvil.</p>
  <div class="foot">${st==='off'?'<button class="btn go" data-a="retry">Reintentar</button>':''}<button class="btn" data-a="leave">Salir de la sala</button></div>`}
