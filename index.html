@@ -28,6 +28,7 @@ button{cursor:pointer;border:0;background:none}
 #app{max-width:520px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;padding:20px 18px 24px;gap:22px}
 h1,h2{font-family:var(--display);font-weight:400;letter-spacing:.02em;text-transform:uppercase;text-wrap:balance}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
 </style>
 </head>
 <body>
@@ -304,6 +305,38 @@ body.light .endh .i{color:#c98a00}
 @media (max-width:380px){.gt .i{width:17px;height:17px}.gt{gap:5px;padding:4px 5px}.gt b{font-size:.7rem}}
 @media (max-height:700px){:root{--qs:.84}.ggrid{grid-auto-rows:minmax(29px,60px);gap:5px}.ggrid.tg{grid-auto-rows:36px}.chip.colc{min-height:46px}.seg .chip{min-height:38px}.pane{gap:9px}.sec{gap:6px}.opt{padding:9px 12px;font-size:1rem}.cbody{padding:14px 16px 12px;gap:10px}.how{font-size:.8rem;padding-top:8px}.sheet>div{gap:10px;padding-top:14px}.sheet .note{display:none}.band{padding:8px 14px}.tab{padding:5px 2px 4px}.top h2{font-size:1.5rem}.cbody{gap:8px}.ic{width:40px;height:40px}}
 @media (max-height:620px){#app{gap:8px;padding-top:10px}.btn.xl{min-height:54px;font-size:1.5rem}.tag{display:none}.btn.col{min-height:50px}}
+.mm{display:flex;gap:8px;justify-content:center;margin:-4px 0 -2px}
+.mm button{display:flex;align-items:center;gap:5px;min-height:30px;padding:0 12px;border-radius:999px;border:1px solid var(--line);color:var(--mute);font-size:.78rem;font-weight:700}
+.mm button:active{background:var(--panel);color:var(--text)}
+.mm .i{width:14px;height:14px}
+.toast{position:fixed;left:50%;bottom:calc(150px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:7;background:var(--text);color:var(--ink);padding:9px 16px;border-radius:999px;font-size:.88rem;font-weight:700;max-width:88vw;text-align:center;box-shadow:0 8px 24px #0008;animation:in .25s;pointer-events:none}
+.mgrid{grid-template-columns:repeat(3,1fr);grid-auto-rows:minmax(64px,1fr);gap:9px 8px}
+.mt{padding:8px 10px;border-radius:16px}
+.mt b{font-size:1.02rem}
+.mt small{font-size:.7rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.mt .i{width:24px;height:24px}
+@media (max-height:700px),(max-width:380px){.mt small{display:none}.mt b{font-size:.95rem}}
+.tvs{display:none}
+html.tv{font-size:clamp(16px,2.3vh,30px);--qs:1.3}
+html.tv body{font-size:1rem;user-select:none}
+html.tv #app{max-width:min(96rem,100%);padding:1.2rem 1.6rem}
+html.tv .play{display:grid;grid-template-columns:minmax(0,1fr) 15rem;grid-template-rows:auto minmax(0,1fr);gap:1rem 1.4rem}
+html.tv .play>.top{grid-column:1/-1}
+html.tv .play>.top .ic,html.tv .ctl,html.tv .mm,html.tv .cbtn,html.tv .card .field,html.tv .how{display:none}
+html.tv .card button{pointer-events:none}
+html.tv .deckw{grid-column:1;grid-row:2}
+html.tv .tvs{grid-column:2;grid-row:2;display:flex;flex-direction:column;align-items:center;gap:.8rem;text-align:center;min-height:0;overflow:hidden}
+html.tv .tvs .qr,html.tv .tvl .qr{width:13rem;height:13rem}
+html.tv .tvs .code{font-size:2.6rem}
+html.tv .tvs .row{justify-content:center;gap:.4rem}
+html.tv .tvs .btn{margin-top:auto;opacity:.55}
+html.tv .cbody{padding:1.6rem 2rem}
+html.tv .tvl .code{font-size:5rem}
+html.tv .tvl .qr{width:16rem;height:16rem}
+html.tv .toast{bottom:2rem}
+:fullscreen .tvs .btn{display:none}
+html.tv .tvl .btn{white-space:nowrap;flex:none}
+@media (max-width:380px){.ctl .go{font-size:1rem}}
 </style>
 
 <script>
@@ -3488,6 +3521,184 @@ Dentro de diez años, {j} seguirá negando que…|3|c
 La próxima conquista de {j} será…|4|x|1`
 };
 for(const g in D6)D[g]=D6[g];
+const D7={
+hist:`El perro apareció en casa con algo en la boca que no era nuestro…^El dueño toca el timbre.|1|h
+La videollamada del trabajo seguía abierta cuando yo dije…^Estaba grabando.|1|t
+Mi madre encontró la caja que yo escondía desde los quince años…^No la abrió ella sola.|2|fn
+El GPS dijo «ha llegado a su destino» y delante solo había…^Alguien nos estaba esperando.|1|v
+En el karaoke anunciaron mi nombre y yo no me había apuntado…^La canción era a dúo.|1|v
+El ex de mi amiga me pidió un favor que no supe rechazar…^Mi amiga ya lo sabía.|3|ar
+Abrí el regalo delante de toda la familia y no pude disimular…^El regalo era para otra persona.|1|f
+La primera noche en la casa nueva oímos pasos en el techo…^Los vecinos de arriba también los oyen.|2|h
+Mi jefe me agregó a sus mejores amigos en redes y lo primero que vi fue…^Me pidió que guardara el secreto.|2|t
+El profesor más estricto del colegio apareció en la fiesta…^Vino con alguien inesperado.|2|n
+Alquilamos una furgoneta entre seis y a la primera hora ya…^Nadie quiere conducir de noche.|1|v
+Aquella apuesta empezó como una broma, pero al día siguiente…^Hay que pagarla hoy.|2|a
+Recibí un ramo de flores sin tarjeta en la oficina…^No era el único ramo.|2|rt
+En mitad de la cena, el camarero me entregó una nota doblada…^La nota venía de otra mesa.|2|r
+Mi abuelo me confesó que de joven había sido…^Guarda una prueba en el desván.|2|f
+El grupo del colegio organizó un reencuentro veinte años después…^Falta alguien y nadie pregunta por qué.|2|n
+Nos quedamos encerrados en el museo después del cierre…^Las cámaras lo grabaron todo.|1|h
+Encontré un teléfono en el taxi y empezó a sonar…^Quien llama conoce mi nombre.|2|h
+Dijimos que sería una escapada tranquila de fin de semana…^Solo hay una llave y la tiene quien se fue.|2|v
+Mi pareja y mi mejor amigo llevaban días hablando en voz baja…^Era una sorpresa, pero no la que yo creía.|3|ra
+La cuenta bancaria amaneció con un ingreso que nadie supo explicar…^Alguien lo reclama.|3|t
+El último día de vacaciones decidimos hacer lo que nadie se atrevía…^Quedó en video.|3|v
+Nos habíamos jurado no volver a escribirnos, hasta que esa noche…^Contestó otra persona.|3|r
+Jugando a verdad o reto, alguien eligió verdad y se hizo el silencio…^La pregunta siguiente es peor.|3|ax|1
+El masaje en el hotel no era exactamente lo que habíamos reservado…^Hay que decidir si quedarse.|4|x|1`,
+escala:`Excusas para llegar tarde :: 1 = nadie se la cree · 10 = impecable|1|h
+Mascotas :: 1 = ni loco · 10 = la adopto hoy|1|h
+Canciones para una boda :: 1 = desastre · 10 = todos a bailar|1|v
+Maneras de despertarse :: 1 = la peor · 10 = la ideal|1|h
+Cosas que llevar a una isla desierta :: 1 = inútil · 10 = imprescindible|1|h
+Planes con la familia :: 1 = tortura · 10 = me apunto feliz|1|f
+Castigos de cuando eras niño :: 1 = ni lo notaba · 10 = todavía me duele|2|n
+Jefes :: 1 = renuncio mañana · 10 = lo sigo a cualquier empresa|2|t
+Formas de gastar un premio :: 1 = sensata · 10 = locura total|1|t
+Mensajes que recibir a las tres de la mañana :: 1 = lo ignoro · 10 = salgo corriendo|2|r
+Cosas que confesar en una cena :: 1 = anécdota · 10 = bomba|2|a
+Compañeros de viaje :: 1 = no vuelvo a viajar con esa persona · 10 = compañero ideal|2|v
+Pequeños delitos :: 1 = todo el mundo lo hace · 10 = deberías entregarte|2|e
+Motivos para dejar un trabajo :: 1 = capricho · 10 = cuestión de dignidad|2|t
+Gestos románticos :: 1 = me da vergüenza · 10 = me derrito|2|r
+Cosas que hacen los suegros :: 1 = encantador · 10 = motivo de ruptura|2|f
+Vergüenzas en público :: 1 = me río · 10 = me mudo de ciudad|2|h
+Favores que pedirle a un amigo :: 1 = cualquiera lo haría · 10 = solo un amigo de verdad|2|a
+Maneras de terminar una relación :: 1 = elegante · 10 = imperdonable|3|r
+Motivos para dejar de hablarle a alguien :: 1 = exagerado · 10 = totalmente lógico|3|a
+Cosas que ocultarle a tu pareja :: 1 = no pasa nada · 10 = traición|3|re
+Decisiones de vida :: 1 = segura · 10 = salto al vacío|3|d
+Temas para una cena familiar :: 1 = tranquilo · 10 = guerra|3|fc
+Lugares para un beso :: 1 = aburrido · 10 = de película|3|x|1
+Propuestas para una noche :: 1 = inocente · 10 = escandalosa|4|x|2`,
+titular:`{j} adopta doce gatos en una sola tarde|1|h
+{j} gana un concurso de talentos con un número que nadie entiende|1|h
+Encuentran a {j} dando un discurso en una boda a la que no fue invitado|1|hv
+{j} se queda encerrado en el baño de un avión durante todo el vuelo|1|v
+{j} inventa una palabra y el diccionario la acepta|1|h
+El perro de {j} aprende a pedir comida a domicilio|1|h
+{j} llega puntual por primera vez y nadie lo cree|1|h
+{j} devuelve un libro a la biblioteca treinta años tarde|1|n
+La maestra de primaria de {j} rompe su silencio|1|n
+{j} organiza la cena de Navidad y algo sale muy mal|2|f
+{j} renuncia a su trabajo con una presentación de cuarenta diapositivas|2|t
+{j} pide un aumento y sale de la reunión con menos sueldo|2|t
+{j} se pierde en su propia ciudad y acaba en otro país|2|v
+{j} funda una religión durante un puente festivo|2|hc
+{j} es elegido por error para viajar al espacio|2|h
+Un restaurante le pone el nombre de {j} a su plato más raro|2|h
+{j} gana una discusión en internet por primera vez en la historia|2|c
+La madre de {j} aparece por sorpresa en la fiesta|2|fv
+{j} encuentra un sobre con dinero y toma una decisión polémica|3|te
+Los vecinos de {j} firman una carta colectiva|3|h
+{j} publica sus memorias y media mesa sale mal parada|3|a
+El ex de {j} da una entrevista exclusiva|3|r
+{j} confunde de chat y lo lee toda su familia|3|f
+La primera cita de {j} termina con los bomberos en la puerta|3|rx|1
+Vecinos se quejan del ruido en casa de {j} a las cuatro de la mañana|4|x|1`,
+abogado:`El desayuno es la comida menos importante del día|1|h
+Los perros son mejores jefes que las personas|1|ht
+Hay que comer la pizza con cuchillo y tenedor|1|h
+Hablar en el cine debería estar permitido|1|h
+Los domingos deberían ser obligatorios dos veces por semana|1|h
+Regalar calcetines es el mejor regalo posible|1|hf
+Los niños de hoy deberían aburrirse más|1|n
+Contar el final de una serie es hacer un favor|1|h
+Las vacaciones en casa son mejores que cualquier viaje|1|v
+El karaoke debería ser obligatorio en las bodas|1|v
+Hay que cobrar entrada en las cenas familiares|2|ft
+Los cumpleaños deberían celebrarse cada cinco años|2|h
+Llorar en el trabajo debería contar como hora extra|2|t
+Los amigos deben compartir todas sus contraseñas|2|a
+Hay que contestar los mensajes una semana después|2|r
+El mejor compañero de viaje es el que no habla|2|v
+Los hermanos mayores deberían cobrar un sueldo|2|f
+Es mejor pedir perdón que pedir permiso|2|e
+Un buen amigo te debe mentir de vez en cuando|3|ae
+Los celos son una señal de amor|3|rc
+Las mentiras piadosas deberían ser obligatorias|3|e
+Nadie debería casarse antes de los cuarenta|3|rc
+El dinero sí compra a los amigos|3|tc
+La primera cita debería terminar siempre con un beso|3|x|1
+Hablar de los ex en la cama es una gran idea|4|x|1`,
+cuento:`La abuela guardaba una pistola de agua en el bolso, y esa tarde la usó.|1|f
+El lunes empezó con una gallina en el ascensor.|1|h
+Nadie quería sentarse al lado del señor del maletín rojo.|1|h
+Mi hermano juró que el dinosaurio del jardín era de verdad.|1|n
+El primer día de clase, la profesora llegó en moto.|1|n
+El hotel tenía una norma: no abrir la puerta 13.|1|v
+Cuando abrieron la maleta en la aduana, se hizo el silencio.|1|v
+El nuevo compañero de oficina solo hablaba en rimas.|1|t
+A la tercera canción, el DJ pidió ayuda.|1|v
+El gato del vecino llevaba semanas mirándome raro.|1|h
+La reunión familiar empezó con un anuncio inesperado.|2|f
+El conductor del autobús decidió cambiar la ruta.|2|v
+Aquel día, el jefe trajo a su madre a la oficina.|2|t
+Encontré una llave en el bolsillo de un abrigo que no era mío.|2|h
+El brindis lo hizo quien menos debía hablar.|2|a
+Mi cita llegó con un amigo, «por si acaso».|2|r
+El profesor nos hizo jurar que no contaríamos lo del laboratorio.|2|n
+Habíamos pagado por una cabaña y nos dieron las llaves de otra cosa.|2|v
+El mensaje era corto: «Ya lo sé todo».|3|r
+Nadie mencionó la silla vacía en la mesa.|3|fd
+Mi mejor amigo me entregó un sobre y se fue sin decir nada.|3|a
+A medianoche, alguien propuso decir la verdad.|3|a
+Volvimos al lugar donde nos habíamos despedido.|3|rd
+El juego empezó inocente y terminó sin luz.|4|x|1
+Me escribió solo una dirección y una hora.|4|x|1`,
+sifuera:`un sabor de helado|1|h
+un instrumento musical|1|h
+una estación del año|1|p
+un deporte|1|h
+un postre|1|h
+una serie de televisión|1|h
+una planta|1|p
+un emoji|1|h
+un medio de transporte|1|v
+una asignatura del colegio|1|n
+un juego de mesa|1|n
+un trabajo imposible|1|t
+una hora del día|1|p
+un objeto de la oficina|1|t
+un país|1|v
+un cóctel con nombre inventado|2|v
+un personaje de telenovela|2|r
+una frase de madre|2|f
+un souvenir de viaje|2|v
+un error en un currículum|2|t
+un tipo de ex|3|r
+una mentira piadosa|3|e
+un mal consejo|3|d
+un perfil en una app de citas|3|rx|1
+una escena de película subida de tono|4|x|1`,
+pred:`Dentro de diez años, {j} tendrá en casa…|1|h
+El próximo pasatiempo de {j} será…|1|p
+En su jubilación, {j} pasará los días…|1|f
+La próxima mascota de {j} se llamará…|1|h
+El próximo viaje de {j} terminará en…|1|v
+Dentro de cinco años, {j} seguirá usando…|1|h
+En la próxima reunión familiar, {j} dirá…|1|f
+El negocio que {j} abrirá algún día será…|1|t
+La próxima vez que {j} llegue tarde será porque…|1|h
+En el reencuentro del colegio, {j} presumirá de…|1|n
+De niño, {j} ya apuntaba maneras porque…|1|n
+El próximo mensaje de {j} en el chat será…|1|a
+La próxima discusión de {j} en internet será sobre…|2|c
+Dentro de diez años, {j} le dará las gracias a esta mesa por…|2|a
+El próximo jefe de {j} dirá de él que…|2|t
+En su próximo cumpleaños, {j} pedirá…|2|p
+La próxima mudanza de {j} será por culpa de…|2|v
+Lo que {j} le contará a sus nietos sobre esta noche es…|2|f
+El próximo gran susto de {j} será…|2|h
+La próxima vez que {j} llore será por…|3|d
+El próximo gran cambio en la vida de {j} será…|3|d
+Dentro de diez años, {j} todavía no habrá perdonado…|3|d
+La próxima persona a la que {j} bloqueará es…|3|r
+El próximo mensaje de {j} a un ex dirá…|3|r
+La próxima locura romántica de {j} será…|4|x|1`
+};
+for(const g in D7)D[g]+='\n'+D7[g];
 /* retos: siempre entre quienes están jugando, nada de mensajes, llamadas ni publicaciones */
 D.reto=`Imita a alguien de esta mesa hasta que adivinen quién es|1|h
 Cuenta tu peor chiste con total seriedad|1|h
@@ -3552,17 +3763,17 @@ const gameOk=(g,duo)=>duo?!NODUO.includes(g):g!=='duo';
 
 /* ---------- motor ---------- */
 const all=o=>Object.fromEntries(Object.keys(o).map(k=>[k,true]));
-let S={players:[],cfg:{games:all(G),cats:all(CAT),lv:{1:true,2:true,3:true,4:false},adult:0,count:30,mode:'mix'},favs:[],seen:[],ses:null,ui:{light:false,sound:true,vib:true}};
+let S={players:[],cfg:{games:all(G),cats:all(CAT),lv:{1:true,2:true,3:true,4:false},adult:0,count:30,mode:'noche',pace:1},favs:[],seen:[],ses:null,ui:{light:false,sound:true,vib:true}};
 let view='home',dir='',sheet=false,twist=false;
 const KEY='sinfiltro-v1';
 function save(){try{if(guest()){const st=JSON.parse(localStorage.getItem(KEY))||{};st.favs=S.favs;st.ui=S.ui;localStorage.setItem(KEY,JSON.stringify(st))}else localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
-function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.cfg){S=Object.assign(S,s);S.ui=Object.assign({light:false,sound:true,vib:true},s.ui);S.cfg.games=Object.assign(all(G),s.cfg.games);S.cfg.cats=Object.assign(all(CAT),s.cfg.cats)}}catch(e){}}
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.cfg){S=Object.assign(S,s);S.ui=Object.assign({light:false,sound:true,vib:true},s.ui);S.cfg.games=Object.assign(all(G),s.cfg.games);S.cfg.cats=Object.assign(all(CAT),s.cfg.cats);if(!S.cfg.pace){S.cfg.pace=1;if(S.cfg.mode==='mix')S.cfg.mode='noche'}}}catch(e){}}
 let ac=null;
 const TONES={roll:[[150,.06],[170,.06],[150,.06],[170,.06],[150,.06],[170,.06],[150,.06],[170,.06],[150,.06],[170,.06],[523,.09],[784,.24]],tap:[[520,.04]],card:[[380,.05],[560,.06]],fav:[[660,.07],[990,.1]],tick:[[880,.09]],go:[[1175,.3]],reveal:[[330,.08],[262,.16]]};
 function snd(k){if(!S.ui.sound)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();let t=ac.currentTime;
  for(const[f,d]of TONES[k]){const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.16,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d+.02);t+=d}}catch(e){}}
 function vib(p){if(!S.ui.vib)return;try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
-const FX={roll:['roll',[25,45,25,45,25,45,25,45,25,45,160]],next:['card',12],prev:['card',12],skip:['card',[8,30,8]],fav:['fav',[10,40,20]],unfav:['tap',8],twist:['reveal',40],start:['go',60],again:['go',60],playfavs:['go',60]};
+const FX={more:['fav',[10,40,20]],less:['tap',12],roll:['roll',[25,45,25,45,25,45,25,45,25,45,160]],next:['card',12],prev:['card',12],skip:['card',[8,30,8]],fav:['fav',[10,40,20]],unfav:['tap',8],twist:['reveal',40],start:['go',60],again:['go',60],playfavs:['go',60]};
 function fx(a){const f=FX[a]||['tap',8];snd(f[0]);vib(f[1])}
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 /* tarjetas que ya salieron en este dispositivo, también en partidas anteriores */
@@ -3575,11 +3786,30 @@ function interleave(cs){const by={};shuffle(cs).forEach(c=>(by[c.g]=by[c.g]||[])
   let r=Math.random()*op.reduce((s,k)=>s+by[k].length,0),k;for(k of op){r-=by[k].length;if(r<0)break}
   out.push(by[k].pop());last=k}
  return out}
-function pick(cfg,ex,n){let el=eligible(cfg,ex);
+function pick(cfg,ex,n,mid){let el=eligible(cfg,ex);
  /* en modo pareja, una de cada tres tarjetas es del juego «Para dos» */
  if(cfg.duo&&n){const d=shuffle(el.filter(c=>c.g==='duo')).slice(0,Math.ceil(n/3));el=d.concat(shuffle(el.filter(c=>c.g!=='duo')).slice(0,n-d.length))}
  let sel=interleave(el);if(n)sel=sel.slice(0,n);
- if(cfg.mode==='prog')sel=[1,2,3,4].flatMap(l=>interleave(sel.filter(c=>c.l===l)));return sel}
+ if(cfg.mode==='prog')sel=[1,2,3,4].flatMap(l=>interleave(sel.filter(c=>c.l===l)));else if(cfg.mode==='noche')sel=pace(sel,mid);return sel}
+/* ritmo de noche: se entra con votos rápidos y suaves, lo de escribir e inventar va repartido por el medio
+   y lo intenso y de hablar largo queda hacia el final; nunca dos juegos largos ni el mismo juego seguidos */
+const KIND={};[['prob','nunca','pref','flag','diez','opi','perd','may','cuantos'],['inc','dil','dos','conoce','abogado','reto','sifuera','duo'],['conf','frase','titular','pred','cuento','hist','rank','escala']].forEach((l,k)=>l.forEach(g=>KIND[g]=k));
+function pace(sel,mid){const n=sel.length;if(n<4)return sel;
+ const lv=sel.map(c=>c.l),lo=Math.min(...lv),sp=Math.max(1,Math.max(...lv)-lo),W=mid?0:Math.min(4,Math.floor(n/5));
+ let rest=sel.slice(),warm=[];
+ for(const c of sel){if(warm.length>=W)break;if(KIND[c.g]===0&&c.l<=lo+1&&!warm.some(w=>w.g===c.g)){warm.push(c);rest.splice(rest.indexOf(c),1)}}
+ const pos=new Map();rest.forEach(c=>pos.set(c,(c.l-lo)/sp*.5+[0,.2,0][KIND[c.g]||0]+Math.random()*.4));
+ const lg=rest.filter(c=>KIND[c.g]===2);lg.forEach((c,k)=>pos.set(c,.12+.76*(k+Math.random()*.8)/Math.max(1,lg.length)+(c.l-lo)/sp*.1));
+ rest.sort((a,b)=>pos.get(a)-pos.get(b));const out=warm.concat(rest);
+ const bad=(a,b)=>a&&b&&(a.g===b.g||KIND[a.g]===2&&KIND[b.g]===2);
+ for(let i=1;i<n;i++)if(bad(out[i-1],out[i]))for(let j=i+1;j<Math.min(n,i+8);j++)if(!bad(out[i-1],out[j])&&!bad(out[j],out[i])){out.splice(i,0,out.splice(j,1)[0]);break}
+ /* lo que no se pudo arreglar hacia delante (final de la baraja) se recoloca hacia atrás */
+ for(let i=n-1;i>0;i--)if(bad(out[i-1],out[i]))for(let j=i-2;j>W;j--)if(!bad(out[j-1],out[i])&&!bad(out[i],out[j])&&!bad(out[i-1],out[i+1])){out.splice(j,0,out.splice(i,1)[0]);break}
+ return out}
+/* juegos vetados con «menos de este» durante la partida */
+function scfg(){const b=S.ses&&S.ses.ban;return b&&b.length?Object.assign({},S.cfg,{games:Object.fromEntries(Object.keys(S.cfg.games).map(g=>[g,S.cfg.games[g]&&!b.includes(g)]))}):S.cfg}
+let TOAST={t:'',h:0};
+function toast(t){TOAST.t=t;clearTimeout(TOAST.h);TOAST.h=setTimeout(()=>{TOAST.t='';dir='x';render()},2800)}
 function assign(c){const s=S.ses,e={i:c.id};
  if(G[c.g].t)e.p=s.order[s.tc++%s.order.length];
  if(c.g==='escala'){const ns=shuffle([1,2,3,4,5,6,7,8,9,10]);e.n={};s.order.forEach((p,k)=>e.n[p]=ns[k%10])}
@@ -3587,7 +3817,7 @@ function assign(c){const s=S.ses,e={i:c.id};
  return e}
 function startGame(cards){POP={k:'',t:0};S.ses={order:shuffle(S.players),tc:0,deck:[],idx:0,skip:[]};S.ses.deck=cards.map(assign);twist=false;dir='';view='play';save()}
 function retail(){const s=S.ses,seen=s.deck.slice(0,s.idx+1),left=s.deck.length-seen.length;
- const tail=pick(S.cfg,seen.map(e=>e.i).concat(s.skip,seenEx()),S.cfg.count?left:0);s.deck=seen.concat(tail.map(assign));save()}
+ const tail=pick(scfg(),seen.map(e=>e.i).concat(s.skip,seenEx()),S.cfg.count?left:0,1);s.deck=seen.concat(tail.map(assign));save()}
 
 /* ---------- interfaz ---------- */
 const $=document.getElementById('app');
@@ -3642,8 +3872,11 @@ users:'<circle cx="9" cy="8" r="3.500"/><path d="M2.500 20a6.500 6.500 0 0113 0M
 cards:'<rect x="8" y="3.500" width="12" height="16" rx="2.500"/><path d="M5 7v11a3 3 0 003 3h8"/>',
 trophy:'<path d="M8 3.500h8V9a4 4 0 01-8 0zM8 5.500H4.500A3.500 3.500 0 008 10M16 5.500h3.500A3.500 3.500 0 0116 10M12 13v4M8.500 20.500h7M10 17h4"/>',
 plus:'<path d="M12 5v14M5 12h14"/>',
+minus:'<path d="M5 12h14"/>',
+tv:'<rect x="2.5" y="4.5" width="19" height="12.5" rx="2"/><path d="M8 20.500h8M12 17v3.500"/>',
 next:'<path d="M9 5l7 7-7 7"/>',
 skip:'<path d="M5 5l8 7-8 7zM18 5v14"/>',
+star:'<path d="M12 3.500l2.600 5.400 5.900.800-4.300 4.100 1 5.900L12 16.900 6.800 19.700l1-5.900L3.500 9.700l5.900-.800z"/>',
 medal:'<circle cx="12" cy="14.500" r="5.500"/><path d="M8.500 10L6 3h4l2 4.500L14 3h4l-2.500 7"/>',
 sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/>',
 vol:'<path d="M4 10v4h3l5 4V6l-5 4zM16 9a4.200 4.200 0 010 6"/>',
@@ -3658,12 +3891,15 @@ const SN={prob:'Más probable',nunca:'Yo nunca',pref:'¿Qué prefieres?',inc:'In
 let stab=0,htab=0;
 /* modos de partida: mezclas ya armadas */
 const MODES=[
- {k:'hielo',n:'Romper el hielo',d:'Suave y rápido, para empezar la noche',ic:'c_h',c:'#ffd27a',g:['prob','nunca','pref','flag','diez','may','sifuera','opi'],lv:[1,2]},
+ {k:'hielo',n:'Romper el hielo',d:'Suave y rápido para empezar',ic:'c_h',c:'#ffd27a',g:['prob','nunca','pref','flag','diez','may','sifuera','opi'],lv:[1,2]},
  {k:'creativo',n:'Creativos',d:'Escribir, inventar y contar historias',ic:'frase',c:'#8ad6c0',g:['titular','cuento','hist','sifuera','frase','pred','abogado']},
- {k:'conocer',n:'¿Nos conocemos?',d:'Adivinar qué piensa y qué esconde cada uno',ic:'conoce',c:'#6fa8ff',g:['conoce','dos','rank','cuantos','conf','escala','sifuera','pred']},
+ {k:'conocer',n:'¿Nos conocemos?',d:'Adivinar qué piensa cada uno',ic:'conoce',c:'#6fa8ff',g:['conoce','dos','rank','cuantos','conf','escala','sifuera','pred']},
  {k:'debate',n:'Para discutir',d:'Opiniones, dilemas y bandos',ic:'opi',c:'#ff9466',g:['opi','dil','perd','abogado','flag','may','pref']},
- {k:'piedad',n:'Sin piedad',d:'Incómodas, confesiones y retos',ic:'c_x',c:'#ff6b5e',g:['inc','conf','reto','dil','perd','cuantos','dos'],lv:[2,3,4]},
- {k:'rapida',n:'Rápida',d:'15 tarjetas de votar y listo',ic:'c_c',c:'#f2e24a',g:['prob','nunca','pref','flag','diez','opi','may'],count:15}];
+ {k:'piedad',n:'Sin piedad',d:'Incómodas y retos',ic:'c_x',c:'#ff6b5e',g:['inc','conf','reto','dil','perd','cuantos','dos'],lv:[2,3,4]},
+ {k:'rapida',n:'Rápida',d:'15 tarjetas de votar y listo',ic:'c_c',c:'#f2e24a',g:['prob','nunca','pref','flag','diez','opi','may'],count:15},
+ {k:'familia',n:'Familiar',d:'Suave y sin picante',ic:'c_f',c:'#9be08a',g:['prob','nunca','pref','diez','may','sifuera','titular','cuento','frase','pred','escala','rank','hist'],lv:[1,2],adult:0},
+ {k:'cita',n:'Primera cita',d:'Para dos que se están conociendo',ic:'duo',c:'#f7a8d8',duo:1,g:['duo','pref','nunca','diez','flag','opi','dil','sifuera','conoce'],lv:[1,2],adult:0},
+ {k:'aniv',n:'Aniversario',d:'Para dos con historia juntos',ic:'heart',c:'#c9a4ff',duo:1,g:['duo','conoce','dos','inc','dil','perd','pref','nunca','hist','reto'],lv:[1,2,3]}];
 const chip=(a,v,on,label,cls='',st='')=>`<button class="chip ${cls} ${on?'on':''}" data-a="${a}" data-v="${v}" aria-pressed="${!!on}" ${st}>${label}</button>`;
 function lvAd(){const c=S.cfg;return `
  <div class="sec"><span class="lbl">Intensidad</span><div class="seg">${[1,2,3,4].map(l=>chip('lv',l,c.lv[l],`<span class="fl">${flame.repeat(l)}</span>${LV[l]}`,'colc')).join('')}</div></div>
@@ -3695,7 +3931,7 @@ function setup(){const c=S.cfg,all0=eligible(c).length,n=eligible(c,seenEx()).le
   ()=>`<div class="ggrid">${gl.map(g=>`<button class="gt ${c.games[g]?'':'off'}" style="--gc:${G[g].c}" data-a="game" data-v="${g}" aria-pressed="${!!c.games[g]}" aria-label="${G[g].n}">${ico(g)}<b>${SN[g]}</b></button>`).join('')}</div>
   <div class="seg"><button class="chip" data-a="allg" data-v="1">Todos</button><button class="chip" data-a="allg" data-v="">Ninguno</button></div>`,
   ()=>`<div class="sec"><span class="lbl">Temas</span><div class="ggrid tg">${Object.keys(CAT).map(k=>`<button class="gt th ${c.cats[k]?'':'off'}" data-a="cat" data-v="${k}" aria-pressed="${!!c.cats[k]}">${ico('c_'+k)}<b>${CAT[k]}</b></button>`).join('')}</div></div>${lvAd()}`,
-  ()=>`<div class="sec"><span class="lbl">Orden de las tarjetas</span><div class="seg">${chip('mode','mix',c.mode==='mix','Mezclado')}${chip('mode','prog',c.mode==='prog','De suave a intenso')}</div></div>
+  ()=>`<div class="sec"><span class="lbl">Orden de las tarjetas</span><div class="seg">${chip('mode','noche',c.mode==='noche','Ritmo de noche')}${chip('mode','mix',c.mode==='mix','Mezclado')}${chip('mode','prog',c.mode==='prog','De suave a intenso')}</div>${c.mode==='noche'?'<p class="note">Empieza con votos rápidos, reparte los juegos de escribir por el medio y deja lo intenso para el final.</p>':''}</div>
   <div class="sec"><span class="lbl">Duración</span><div class="seg">${[15,30,50,0].map(v=>chip('count',v,c.count===v,v?v+' tarjetas':'Hasta agotar')).join('')}</div></div>
   <div class="sec"><span class="lbl">Repetidas</span><div class="seg">${chip('norep',1,c.noRep!==false,'No repetir las ya vistas')}${S.seen.length?`<button class="chip" data-a="forget">Olvidar las ${S.seen.length} vistas</button>`:''}</div>
   <p class="note">Este dispositivo recuerda las tarjetas que ya salieron. Has visto ${S.seen.length} de ${CARDS.length}.</p></div>${anonSec()}`];
@@ -3730,6 +3966,11 @@ function play(){const s=S.ses;if(s.idx>=s.deck.length)return end();
  if(V&&V.rev){const t=vtype(c),two=t==='write'||t==='guess',fin=!two||V.rev2,ph=V.k+(fin?'b':'a'),nv=Object.keys(V.v).length;
   if(POP.k!==ph){POP={k:ph,t:Date.now()};fx(fin?'roll':'twist');if(fin&&(two||t==='count'||t==='chain'||t==='pick'&&vt&&nv>=3&&vt.max===nv))setTimeout(confetti,780)}
   if(fin)extra=extra.replace('<div class="vote">',`<div class="vote pop" style="--el:${Date.now()-POP.t}ms">`)}
+ const tv=tvm(),ty=V&&vtype(c);
+ if(tv&&V&&!V.rev&&['text','guess','count','write'].includes(ty))extra=`<div class="vote"><p class="ans">Cada uno responde en su móvil.</p><div class="vinfo"><span>Han respondido ${V.who.length} de ${V.n}</span></div></div>`;
+ else if(tv&&V&&!V.rev&&ty!=='chain')extra=extra.replace(/Elige en tu móvil\.|Tu voto está guardado\./,'Voten en sus móviles.');
+ if(tv&&c.g==='escala'&&!twist)extra=`<div class="vote"><p class="ans">Cada uno mira su número secreto en su móvil y da un ejemplo acorde.</p></div>`;
+ const tt=guest()?RS&&RS.play&&RS.play.toast:TOAST.t,multi=guest()?RS&&RS.play&&RS.play.multi:Object.keys(S.cfg.games).filter(k=>S.cfg.games[k]&&gameOk(k,S.cfg.duo)).length>1;
  if(c.tw)extra+=twist?`<p class="twist">${esc(c.tw)}</p>`:`<button class="cbtn" data-a="twist">${g.tw}</button>`;
  return `<div class="play"><div class="top"><button class="ic" data-a="sheet" aria-label="Pausa y ajustes">${I.menu}</button>
  <div class="prog"><span>Tarjeta <b>${s.idx+1}</b> de ${s.deck.length}</span><div class="bar"><i style="width:${(s.idx+1)/s.deck.length*100}%"></i></div></div></div>
@@ -3737,6 +3978,9 @@ function play(){const s=S.ses;if(s.idx>=s.deck.length)return end();
  <div class="cbody"><span class="meta">${c.cats.map(k=>CAT[k]).join(' · ')}${c.a?' · +18':''}</span>
  ${e.p?`<p class="who"><small>${g.t}</small>${esc(e.p)}</p>`:''}${q}${extra}<p class="how">${V?VG[c.g].i:g.i}</p></div></article></div>
  ${PEEK.k===ck&&e.n?`<button class="peek" data-a="${PEEK.s?'unpeek':'peek2'}">${PEEK.s?`<small>Solo para ${esc(PEEK.n)}</small><b>${e.n[PEEK.n]}</b><small>Toca para ocultar</small>`:`<small>Pasa el móvil a</small><b class="nm">${esc(PEEK.n)}</b><small>Toca cuando nadie más mire</small>`}</button>`:''}
+ ${tt?`<p class="toast" role="status">${esc(tt)}</p>`:''}
+ ${tv?`<aside class="tvs"><span class="lbl">Únete con tu móvil</span>${/^https?:$/.test(location.protocol)?qrSvg(roomLink()):''}<p class="code">${NET.code}</p><div class="row">${S.players.map(p=>`<span class="chip ${p===e.p?'on':''}">${esc(p)}</span>`).join('')}</div><button class="btn sm" data-a="full">Pantalla completa</button></aside>`:''}
+ ${multi&&!tv?`<div class="mm"><button data-a="more">${ico('plus')}Más de este juego</button><button data-a="less">${ico('minus')}Menos de este</button></div>`:''}
  <div class="ctl"><button class="ic" data-a="prev" aria-label="Tarjeta anterior" ${s.idx?'':'disabled style="opacity:.35"'}>${I.back}</button>
  <button class="btn" data-a="skip">${ico('skip')}Omitir</button>
  <button class="ic ${fav?'on':''}" data-a="fav" aria-label="${fav?'Quitar de favoritas':'Guardar como favorita'}" aria-pressed="${fav}">${I.heart}</button>
@@ -3745,15 +3989,15 @@ function play(){const s=S.ses;if(s.idx>=s.deck.length)return end();
  ${prefs()}<p class="note">Los filtros y la duración los elige quien creó la sala.</p>
  <div class="stack"><button class="btn go" data-a="apply">Seguir jugando</button><button class="btn" data-a="leave">Salir de la sala</button></div></div></div>`:''}
  ${sheet&&!guest()?`<div class="sheet" data-a="sheetbg"><div><div class="top"><h2>Pausa</h2><button class="ic" data-a="apply" aria-label="Cerrar">${I.x}</button></div>
- ${filters()}${prefs()}<p class="note">Quedan ${eligible(S.cfg,s.deck.slice(0,s.idx+1).map(x=>x.i).concat(s.skip,seenEx())).length} tarjetas nuevas con estos filtros. Las que ya salieron no se repiten.</p>
+ ${filters()}${prefs()}<p class="note">Quedan ${eligible(scfg(),s.deck.slice(0,s.idx+1).map(x=>x.i).concat(s.skip,seenEx())).length} tarjetas nuevas con estos filtros. Las que ya salieron no se repiten.</p>
  <div class="stack"><button class="btn go" data-a="apply">${ico('play')}Seguir jugando</button>
  <div class="tri">${NET?'':`<button class="btn col" data-a="reopen">${ico('wifi')}<span>${lastRoom()?'Sala '+lastRoom():'Seguir online'}</span></button>`}<button class="btn col" data-a="home">${ico('c_f')}<span>Inicio (se guarda)</span></button><button class="btn col" data-a="finish">${ico('flag')}<span>Terminar</span></button></div></div></div></div>`:''}`}
-function end(){const s=S.ses,aw=guest()?(RS&&RS.play&&RS.play.aw)||[]:awards();
+function end(){const s=S.ses,{aw,bs}=endData();
  if(POP.k!=='end'){POP={k:'end',t:Date.now()};setTimeout(confetti,250)}
- const sh=aw.length?`<button class="btn col" data-a="share">${ico('share')}<span>Compartir</span></button>`:'';
+ const sh=aw.length||bs.length?`<button class="btn col" data-a="share">${ico('share')}<span>Compartir</span></button>`:'';
  return `<div class="endh">${ico('trophy')}<h2>Fin de la baraja</h2></div>
  <div class="stats"><div><b>${s.deck.length}</b><small>tarjetas</small></div><div><b>${s.skip.length}</b><small>omitidas</small></div><div><b>${S.favs.length}</b><small>favoritas</small></div></div>
- ${aw.length?`<section class="sec grow"><span class="lbl">Los premios de la noche</span><div class="scroll">${aw.map(a=>`<div class="fav" style="--gc:${a.c}">${ico('medal')}<p><small>${esc(a.t)}</small>${esc(a.w)}</p></div>`).join('')}</div></section>`:'<p class="tag" style="flex:1">Lo que se dijo en la mesa no quedó registrado en ningún lado. Online, aquí salen los premios de la noche.</p>'}
+ ${aw.length||bs.length?`<section class="sec grow"><div class="scroll">${bs.length?`<span class="lbl">Lo mejor de la noche</span>`+bs.map(a=>`<div class="fav" style="--gc:${a.c}">${ico('star')}<p><small>${esc(a.t)}</small>${esc(a.w)}</p></div>`).join(''):''}${aw.length?'<span class="lbl">Los premios de la noche</span>':''}${aw.map(a=>`<div class="fav" style="--gc:${a.c}">${ico('medal')}<p><small>${esc(a.t)}</small>${esc(a.w)}</p></div>`).join('')}</div></section>`:'<p class="tag" style="flex:1">Lo que se dijo en la mesa no quedó registrado en ningún lado. Online, aquí salen los premios de la noche.</p>'}
  ${guest()?`<div class="stack"><p class="note">Quien creó la sala decide si hay otra ronda.</p><div class="tri">${sh}<button class="btn col" data-a="leave">${ico('next')}<span>Salir de la sala</span></button></div></div>`:`<div class="stack"><button class="btn go" data-a="again">${ico('play')}Otra ronda</button><div class="tri">${sh}<button class="btn col" data-a="setup" data-v="keep">${ico('gear')}<span>Configurar</span></button><button class="btn col" data-a="home">${ico('c_f')}<span>Inicio</span></button></div></div>`}`}
 function favs(){const f=S.favs.map(i=>BY[i]).filter(Boolean),min=S.cfg.duo?2:3;
  return `<div class="top"><button class="ic" data-a="home" aria-label="Volver al inicio">${I.back}</button><h2>Favoritas</h2></div>
@@ -3761,7 +4005,7 @@ function favs(){const f=S.favs.map(i=>BY[i]).filter(Boolean),min=S.cfg.duo?2:3;
  :'<p class="tag">Todavía no hay favoritas. Durante la partida, toca el corazón para guardar una tarjeta.</p>'}</div>
  <div class="foot">${S.players.length<min?'<p class="note">Agrega jugadores en una partida nueva para jugar con tus favoritas.</p>':''}
  <button class="btn go" data-a="playfavs" ${f.length&&S.players.length>=min?'':'disabled'}>${ico('play')}Jugar solo favoritas</button></div>`}
-function render(){document.body.classList&&document.body.classList.toggle('light',!!S.ui.light);
+function render(){document.body.classList&&document.body.classList.toggle('light',!!S.ui.light);document.documentElement.classList&&document.documentElement.classList.toggle('tv',tvm());
  if(guest())guestView();
  const v=view,q=x=>document.querySelector&&document.querySelector(x),cb=q('.cbody'),sh=q('.sheet>div'),card=q('#card'),ae=document.activeElement,ins={};
  /* al redibujar la misma pantalla (llega un jugador, un voto…) se conserva el desplazamiento, el foco y lo escrito */
@@ -3787,7 +4031,7 @@ const A={
  home(){sheet=false;view='home'},favs(){view='favs'},resume(){view='play';dir=''},
  setup(v){if(v!=='keep'){S.cfg.preset='';S.cfg.games=v?Object.fromEntries(Object.keys(G).map(g=>[g,g===v])):all(G);if(v==='duo')S.cfg.duo=true;else if(NODUO.includes(v))S.cfg.duo=false;stab=0}view='setup'},
  htab(v){htab=+v;dir='x'},
- preset(v){const m=MODES.find(x=>x.k===v);if(!m)return;S.cfg.games=Object.fromEntries(Object.keys(G).map(g=>[g,m.g.includes(g)]));S.cfg.duo=false;S.cfg.preset=v;
+ preset(v){const m=MODES.find(x=>x.k===v);if(!m)return;S.cfg.games=Object.fromEntries(Object.keys(G).map(g=>[g,m.g.includes(g)]));S.cfg.duo=!!m.duo;S.cfg.preset=v;if(m.adult!==undefined)S.cfg.adult=m.adult;
   if(m.lv)S.cfg.lv={1:m.lv.includes(1),2:m.lv.includes(2),3:m.lv.includes(3),4:m.lv.includes(4)};if(m.count)S.cfg.count=m.count;stab=0;view='setup'},
  duo(v){S.cfg.duo=!!v},peek(v){dir='x';PEEK={k:curKey(),n:v,s:0}},peek2(){dir='x';PEEK.s=1},unpeek(){dir='x';PEEK={k:''}},
  timer(){dir='x';const k=curKey();clearInterval(TMI);if(TM.k===k&&TM.end>Date.now()){TM={k:'',end:0};return}TM={k,end:Date.now()+30000};
@@ -3802,7 +4046,19 @@ const A={
  again(){const used=S.ses.deck.map(e=>e.i).concat(S.ses.skip,seenEx());let cs=pick(S.cfg,used,S.cfg.count);if(!cs.length)cs=pick(S.cfg,[],S.cfg.count);if(cs.length)startGame(cs);else view='setup'},
  playfavs(){startGame(shuffle(S.favs.map(i=>BY[i]).filter(Boolean)))},
  next(){go(1);return 1},prev(){go(-1);return 1},
- skip(){const s=S.ses,e=s.deck.splice(s.idx,1)[0];s.skip.push(e.i);const pool=eligible(S.cfg,s.deck.map(x=>x.i).concat(s.skip,seenEx()));
+ more(){const s=S.ses,g=BY[s.deck[s.idx].i].g;dir='x';if(s.ban)s.ban=s.ban.filter(x=>x!==g);
+  const cs=shuffle(eligible(scfg(),s.deck.map(x=>x.i).concat(s.skip,seenEx())).filter(c=>c.g===g)).slice(0,3);
+  if(!cs.length){toast('No quedan más tarjetas de «'+SN[g]+'»');return}
+  cs.forEach((c,k)=>{s.deck.splice(Math.min(s.deck.length,s.idx+2+k*3),0,assign(c))});
+  toast('Saldrán más de «'+SN[g]+'»')},
+ less(){const s=S.ses,g=BY[s.deck[s.idx].i].g;dir='x';
+  if(!Object.keys(S.cfg.games).some(k=>k!==g&&S.cfg.games[k]&&!(s.ban||[]).includes(k)&&gameOk(k,S.cfg.duo))){toast('Es el único juego de esta partida');return}
+  s.ban=(s.ban||[]).filter(x=>x!==g).concat(g);const used=s.deck.map(x=>x.i).concat(s.skip,seenEx());
+  for(let i=s.idx+1;i<s.deck.length;i++){const o=BY[s.deck[i].i];if(o.g!==g)continue;const pool=eligible(scfg(),used),same=pool.filter(c=>c.l===o.l&&c.g!==BY[s.deck[i-1].i].g),p=same.length?same:pool;
+   if(!p.length){s.deck.splice(i--,1);continue}const c=p[Math.floor(Math.random()*p.length)];used.push(c.id);s.deck[i]=assign(c)}
+  toast('Ya no saldrán más de «'+SN[g]+'» en esta partida')},
+ full(){try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(e){}return 1},
+ skip(){const s=S.ses,e=s.deck.splice(s.idx,1)[0];s.skip.push(e.i);const pool=eligible(scfg(),s.deck.map(x=>x.i).concat(s.skip,seenEx()));
   if(pool.length)s.deck.push(assign(pool[Math.floor(Math.random()*pool.length)]));dir='';twist=false},
  fav(){const id=S.ses.deck[S.ses.idx].i,k=S.favs.indexOf(id);k<0?S.favs.push(id):S.favs.splice(k,1);dir='x'},
  unfav(v){S.favs=S.favs.filter(i=>i!==v)},
@@ -3831,6 +4087,8 @@ const A={
  retry(){if(!NET)return;NET.tries=0;NET.err='';if(NET.role==='host')netHost(NET.code,NET.name);else{NET.st='wait';NET.gen=++gen;netJoin(NET.code,NET.name)}},
  join(){jc=normCode(document.getElementById('jcode').value);jn=document.getElementById('jname').value.trim();const c=jc,n=jn;
   if(!n||c.length<4){joinErr=!n?'Escribe tu nombre.':'El código tiene cinco letras.';return}joinErr='';localStorage.setItem(KEY+'-name',n);localStorage.setItem(KEY+'-jcode',c);netJoin(c,n);nsheet=null;sheet=false},
+ jointv(){jc=normCode(document.getElementById('jcode').value);if(jc.length<4){joinErr='Escribe el código de la sala.';return}joinErr='';netJoin(jc,'',false,true);nsheet=null;sheet=false},
+ copytv(){try{navigator.clipboard.writeText(roomLink()+'&tv=1');copied=2;setTimeout(()=>{copied=false;render()},1600)}catch(e){}},
  leave(){netStop();nsheet=null;sheet=false},closeroom(){netStop();nsheet=null},
  copy(){const u=roomLink();try{navigator.clipboard.writeText(u);copied=true;setTimeout(()=>{copied=false;render()},1600)}catch(e){}},
  finish(){sheet=false;S.ses.deck.length=S.ses.idx+1;S.ses.idx++}
@@ -3840,7 +4098,7 @@ const A={
    Quien crea la sala lleva la baraja; los demás ven la tarjeta en curso y piden acciones. */
 const FB={apiKey:"AIzaSyB4k4bn_an0H7p-i9CqpEUO92xx-XNe7OU",authDomain:"sinapchis-online.firebaseapp.com",databaseURL:"https://sinapchis-online-default-rtdb.firebaseio.com",projectId:"sinapchis-online",storageBucket:"sinapchis-online.firebasestorage.app",messagingSenderId:"1022187309289",appId:"1:1022187309289:web:0cb286637a4f8e12b1c878"};
 const FBU='https://www.gstatic.com/firebasejs/11.10.0/',NETV=1;
-const REMOTE=new Set(['next','prev','skip','twist','count']);
+const REMOTE=new Set(['next','prev','skip','twist','count','more','less']);
 const ALPH='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 let FBX=null,fbp=null,NET=null,RS=null,BK=null,gen=0,nsheet=null,joinErr='',copied=false,jn='',jc='';
 function fbInit(){return fbp=fbp||(async()=>{const[app,auth,d]=await Promise.all(['app','auth','database'].map(m=>import(FBU+'firebase-'+m+'.js')));
@@ -3848,7 +4106,8 @@ function fbInit(){return fbp=fbp||(async()=>{const[app,auth,d]=await Promise.all
  let au;try{au=auth.initializeAuth(a,{persistence:[auth.browserSessionPersistence,auth.inMemoryPersistence]})}catch(e){au=auth.getAuth(a)}
  await au.authStateReady();const u=au.currentUser||(await auth.signInAnonymously(au)).user;
  return FBX={d,db:d.getDatabase(a),uid:u.uid}})().catch(e=>{fbp=null;throw e})}
-const guest=()=>!!NET&&NET.role==='guest';
+const guest=()=>!!NET&&NET.role==='guest',tvm=()=>guest()&&!!NET.tv;
+function note(t){if(!NET)return;NET.note=t;clearTimeout(NET.noteT);NET.noteT=0}
 const alive=g=>!!NET&&NET.gen===g;
 /* las reglas de la base solo admiten «sinapchis-sala-» + hasta 8 letras; «sf» + 5 nunca choca con una sala de SINAPCHIS (5) */
 const rid=c=>'sinapchis-sala-sf'+c.toLowerCase();
@@ -3858,7 +4117,7 @@ const roomLink=()=>location.origin+location.pathname+'?sala='+NET.code;
 function fbSend(ref,str){FBX.d.set(FBX.d.push(ref),str).catch(()=>{})}
 function netSend(m){if(NET&&NET.up&&FBX)fbSend(NET.up,JSON.stringify(m))}
 const lastRoom=()=>{try{return normCode(localStorage.getItem(KEY+'-room')||'')}catch(e){return ''}};
-function netKeep(){try{if(NET&&NET.role==='host')localStorage.setItem(KEY+'-room',NET.code);NET?sessionStorage.setItem(KEY+'-net',JSON.stringify({role:NET.role,code:NET.code,name:NET.name})):sessionStorage.removeItem(KEY+'-net')}catch(e){}}
+function netKeep(){try{if(NET&&NET.role==='host')localStorage.setItem(KEY+'-room',NET.code);NET?sessionStorage.setItem(KEY+'-net',JSON.stringify({role:NET.role,code:NET.code,name:NET.name,tv:NET.tv})):sessionStorage.removeItem(KEY+'-net')}catch(e){}}
 function errText(e){const m=String(e&&(e.code||e.message)||e);
  return /nosala/.test(m)?'No hay ninguna sala abierta con ese código.':/taken/.test(m)?'Ese código ya está en uso. Cierra y crea la sala otra vez.':/version/.test(m)?'Esa sala usa otra versión de SIN FILTRO. Abran todos el mismo archivo.':
  /permission|denied|admin-restricted|operation-not-allowed/i.test(m)?'El servidor de salas rechazó la conexión.':'No se pudo conectar. Revisa la conexión a internet.'}
@@ -3898,13 +4157,14 @@ function watchLinks(d,room,g,uid){const links=d.child(room,'links');
  L.push(d.onChildRemoved(links,s=>{const p=alive(g)&&NET.peers[s.key];if(!p)return;try{p.off()}catch(e){}delete NET.peers[s.key];render()}))}
 /* cada invitado guarda una copia de la partida (full) para poder seguirla si quien la lleva desaparece */
 function snapshot(force){const s=S.ses,on=view==='play'&&s,ended=on&&s.idx>=s.deck.length;
- const full={cfg:S.cfg,ses:s?{order:s.order,tc:s.tc,deck:s.deck,skip:s.skip,hist:s.hist||[]}:null},sig=JSON.stringify(full);
- const m={t:'state',players:S.players,peers:voters().slice(1),vs:voters(),play:on?{idx:s.idx,n:s.deck.length,e:s.deck[s.idx]||null,tw:twist,skip:s.skip.length,vote:voteSnap(),aw:ended?awards():null}:null};
+ const full={cfg:S.cfg,ses:s?{order:s.order,tc:s.tc,deck:s.deck,skip:s.skip,hist:s.hist||[],ban:s.ban||[]}:null},sig=JSON.stringify(full);
+ const m={t:'state',players:S.players,peers:voters().slice(1),vs:voters(),play:on?{idx:s.idx,n:s.deck.length,e:s.deck[s.idx]||null,tw:twist,skip:s.skip.length,vote:voteSnap(),aw:ended?awards():null,best:ended?best():null,toast:TOAST.t||undefined,multi:Object.keys(S.cfg.games).filter(k=>S.cfg.games[k]&&gameOk(k,S.cfg.duo)).length>1}:null};
  if(force||sig!==NET.sig){m.full=full;if(!force)NET.sig=sig}return m}
-function bcast(){try{sessionStorage.setItem(KEY+'-view',view)}catch(e){}if(NET.st!=='on')return;const m=JSON.stringify(snapshot());if(m===NET.last)return;NET.last=m;for(const k in NET.peers)if(NET.peers[k].name)fbSend(NET.peers[k].down,m)}
+function bcast(){try{sessionStorage.setItem(KEY+'-view',view)}catch(e){}if(NET.st!=='on')return;const m=JSON.stringify(snapshot());if(m===NET.last)return;NET.last=m;for(const k in NET.peers)if(NET.peers[k].name||NET.peers[k].tv)fbSend(NET.peers[k].down,m)}
 function onGuest(p,m){
  if(m.t==='hello'){if(m.v!==NETV){fbSend(p.down,JSON.stringify({t:'reject',why:'version'}));return}
-  p.name=String(m.name||'').trim().slice(0,18)||'Invitado';(NET.seen=NET.seen||{})[p.name]=1;
+  if(m.tv){p.tv=true;fbSend(p.down,JSON.stringify(snapshot(true)));NET.last='';note('Pantalla grande conectada');render();return}
+  p.name=String(m.name||'').trim().slice(0,18)||'Invitado';if(view==='play'&&!(NET.seen&&NET.seen[p.name]))note(p.name+' entró a la partida');(NET.seen=NET.seen||{})[p.name]=1;
   if(!S.players.includes(p.name)&&S.players.length<12)S.players.push(p.name);joinTurns(p.name);save();
   fbSend(p.down,JSON.stringify(snapshot(true)));NET.last='';render()}
  else if(m.t==='ping')fbSend(p.down,JSON.stringify({t:'pong'}));
@@ -3913,13 +4173,13 @@ function hostAct(a,v,who){const s=S.ses;if(view!=='play'||!s||s.idx>=s.deck.leng
  if(a==='vote'||a==='reveal'||a==='vote2'){const c=BY[e.i];if(!voting(c))return;const V=voteState(),t=vtype(c),two=t==='write'||t==='guess';dir='x';
   if(t==='chain'){if(V.rev||a==='vote2')return;
    if(a==='vote'){const tx=String(v).trim().slice(0,80);if(!tx||who!==V.cw)return;V.ch.push({n:who,t:tx});if(V.ch.length<V.tot){render();return}}else if(!V.ch.length)return;
-   V.rev=true;render();return}
+   V.rev=true;s.hist=(s.hist||[]).filter(h=>h.k!==V.k);s.hist.push({k:V.k,g:c.g,id:c.id,v:{},j:e.j,story:V.ch.slice(),ok:[],pts:null});save();render();return}
   if(a==='vote2'){if(!two||!V.rev||V.rev2||!validVote2(t,String(v),who,V))return;V.v2[who]=String(v);if(!voters().every(n=>n in V.v2)){render();return}V.rev2=true}
   else if(V.rev){if(a!=='reveal'||!two||V.rev2)return;V.rev2=true}
   else{if(a==='vote'){if(!validVote(c,String(v),who,e))return;V.v[who]=String(v);if(!needed(c,e).every(n=>n in V.v)){render();return}}
    else if(!Object.keys(V.v).length)return;
    V.rev=true;if(two){V.ord=shuffle(Object.keys(V.v));if(V.ord.length>1){render();return}V.rev2=true}}
-  s.hist=(s.hist||[]).filter(h=>h.k!==V.k);s.hist.push({k:V.k,g:c.g,id:c.id,v:t==='count'?cbets(V.v):Object.assign({},V.v),anon:V.anon,p:e.p,x:t==='count'?Object.values(V.v).filter(x=>x[0]==='s').length:null,ok:[],pts:two?score(t,V):null});save();render();return}
+  s.hist=(s.hist||[]).filter(h=>h.k!==V.k);s.hist.push({k:V.k,g:c.g,id:c.id,v:t==='count'?cbets(V.v):Object.assign({},V.v),anon:V.anon,p:e.p,j:e.j,x:t==='count'?Object.values(V.v).filter(x=>x[0]==='s').length:null,ok:[],pts:two?score(t,V):null});save();render();return}
  if(a==='lie'||a==='mark'){const c=BY[e.i];if(!voting(c))return;const V=voteState();if(!V.rev)return;dir='x';
   if(a==='lie'){if(vtype(c)!=='lie'||V.x||!['1','2','3'].includes(String(v)))return;V.x=String(v);fx('twist')}
   else{if(vtype(c)!=='text'||!(v in V.v)||v===e.p)return;V.ok=V.ok.includes(v)?V.ok.filter(n=>n!==v):V.ok.concat(v)}
@@ -3927,8 +4187,9 @@ function hostAct(a,v,who){const s=S.ses;if(view!=='play'||!s||s.idx>=s.deck.leng
  if(a==='next')go(1);else if(a==='prev'){if(s.idx)go(-1)}
  else if(a==='skip'){A.skip();fx('skip');save();render()}
  else if(a==='twist'){const c=BY[s.deck[s.idx].i];if((c.tw||c.g==='escala')&&!twist){A.twist();fx('twist');render()}}
+ else if(a==='more'||a==='less'){A[a]();fx('tap');save();render()}
  else if(a==='count')netCount()}
-function netCount(){if(NET&&NET.role==='host'&&NET.st==='on'){const m=JSON.stringify({t:'count'});for(const k in NET.peers)if(NET.peers[k].name)fbSend(NET.peers[k].down,m)}countdown()}
+function netCount(){if(NET&&NET.role==='host'&&NET.st==='on'){const m=JSON.stringify({t:'count'});for(const k in NET.peers)if(NET.peers[k].name||NET.peers[k].tv)fbSend(NET.peers[k].down,m)}countdown()}
 
 /* quien entra a media partida también recibe turnos («Le toca a…», «Responde»…) en las tarjetas que faltan */
 function joinTurns(n){const s=S.ses;if(!s||!s.order||s.order.includes(n)||s.idx>=s.deck.length)return;
@@ -3986,8 +4247,16 @@ function confetti(){try{if(matchMedia('(prefers-reduced-motion:reduce)').matches
  for(let i=0;i<48;i++)h+=`<i style="left:${Math.random()*100}%;background:${cs[i%7]};--x:${Math.round((Math.random()*2-1)*90)}px;--r:${Math.round(Math.random()*900-450)}deg;animation-delay:${(Math.random()*.35).toFixed(2)}s;animation-duration:${(1.3+Math.random()*.9).toFixed(2)}s;width:${6+Math.round(Math.random()*6)}px;height:${9+Math.round(Math.random()*8)}px"></i>`;
  w.innerHTML=h;document.body.appendChild(w);setTimeout(()=>w.remove(),2800)}
 /* imagen con los premios, para mandar al grupo */
-function awSpec(){const s=S.ses,aw=guest()?(RS&&RS.play&&RS.play.aw)||[]:awards();
- return {head:'LOS PREMIOS DE LA NOCHE',sub:s?s.deck.length+' tarjetas':'',rows:aw.map(a=>({c:a.c,t:a.t,w:a.w})),file:'sin-filtro-premios.png',text:'Los premios de la noche'}}
+/* lo mejor de la noche: las respuestas más votadas, las elegidas y las historias escritas entre todos */
+function best(){const h=(S.ses&&S.ses.hist)||[],out=[];
+ for(const x of h){const c=BY[x.id];if(!c)continue;const ty=VG[x.g]&&VG[x.g].t,q=text(c).replace('{j}',x.j||'alguien'),col=G[x.g].c;
+  if(ty==='write'&&x.pts){const e=Object.entries(x.pts).sort((a,b)=>b[1]-a[1])[0];if(e&&e[1]>0&&x.v[e[0]])out.push({c:col,t:q,w:'«'+x.v[e[0]]+'» · '+e[0],n:e[1]})}
+  else if(x.g==='sifuera'&&x.ok&&x.ok.length&&x.v[x.ok[0]])out.push({c:col,t:'Si '+x.p+' fuera '+q,w:'«'+x.v[x.ok[0]]+'» · '+x.ok[0],n:1.5})
+  else if(ty==='chain'&&x.story&&x.story.length>1)out.push({c:col,t:'Dobla el cuento',w:q+' '+x.story.map(y=>y.t).join(' '),n:9})}
+ return out.sort((a,b)=>b.n-a.n).slice(0,5).map(({c,t,w})=>({c,t,w}))}
+const endData=()=>guest()?{aw:(RS&&RS.play&&RS.play.aw)||[],bs:(RS&&RS.play&&RS.play.best)||[]}:{aw:awards(),bs:best()};
+function awSpec(){const s=S.ses,{aw,bs}=endData();
+ return {head:bs.length?'LO MEJOR DE LA NOCHE':'LOS PREMIOS DE LA NOCHE',sub:s?s.deck.length+' tarjetas':'',rows:bs.slice(0,4).concat(aw.map(a=>({c:a.c,t:a.t,w:a.w}))),file:'sin-filtro-resumen.png',text:'Lo mejor de la noche'}}
 /* la historia de Dobla el cuento o lo que se escribió en una tarjeta */
 function cardSpec(){const s=S.ses,e=s.deck[s.idx],c=BY[e.i],V=voteState(),t=vtype(c),col=G[c.g].c,q=text(c).replace('{j}',e.j||'alguien'),head=G[c.g].n.toUpperCase();
  if(t==='chain')return {head,sub:'',rows:[{c:'#f0ebf6',t:'Arranque',w:q}].concat((V.story||V.ch||[]).map(x=>({c:col,t:x.n,w:x.t}))),file:'sin-filtro-cuento.png',text:G[c.g].n};
@@ -4163,8 +4432,8 @@ function awards(){const h=(S.ses&&S.ses.hist)||[],out=[],cnt=()=>({}),top=(o,min
 
 /* invitado */
 const tmo=(p,ms)=>Promise.race([p,new Promise((_,r)=>setTimeout(()=>r(new Error('timeout')),ms))]);
-async function netJoin(code,name,resume){
- if(!guest()||NET.code!==code){netStop();NET={role:'guest',code,name,st:'wait',offs:[],gen:++gen,tries:0,ever:!!resume};RS=null;view='lobby';netKeep()}
+async function netJoin(code,name,resume,tv){
+ if(!guest()||NET.code!==code){netStop();NET={role:'guest',code,name,st:'wait',offs:[],gen:++gen,tries:0,ever:!!resume,tv:!!tv};RS=null;view='lobby';netKeep()}
  const g=NET.gen;render();
  try{const{d,db,uid}=await fbInit();if(!alive(g))return;
   const room=d.ref(db,'rooms/'+rid(code));
@@ -4175,10 +4444,10 @@ async function netJoin(code,name,resume){
   NET.path=path;NET.up=d.child(path,'up');
   NET.offs.push(d.onChildAdded(d.child(path,'down'),m=>{d.remove(m.ref).catch(()=>{});let msg;try{msg=JSON.parse(m.val())}catch(e){return}if(alive(g))onHost(msg)},()=>{}));
   NET.offs.push(d.onValue(d.child(path,'guest'),s=>{if(!s.exists())lost(g)},()=>lost(g)));
-  NET.heard=Date.now();NET.pingAt=0;NET.helloAt=Date.now();netSend({t:'hello',v:NETV,name});
+  NET.heard=Date.now();NET.pingAt=0;NET.helloAt=Date.now();netSend({t:'hello',v:NETV,name,tv:NET.tv||undefined});
  }catch(e){if(!alive(g))return;if(!NET.ever)return netFail(e,g);
   /* la sala ya no existe: tras unos segundos, un invitado (por orden de llegada) sigue la partida con su copia */
-  if(/nosala/.test(e&&e.message)&&BK&&RS){NET.gone=NET.gone||Date.now();const rk=Math.max(0,(RS.peers||[]).indexOf(NET.name));if(Date.now()-NET.gone>7000+rk*3500)return takeover()}
+  if(!NET.tv&&/nosala/.test(e&&e.message)&&BK&&RS){NET.gone=NET.gone||Date.now();const rk=Math.max(0,(RS.peers||[]).indexOf(NET.name));if(Date.now()-NET.gone>7000+rk*3500)return takeover()}
   lost(g)}}
 function takeover(){const{code,name}=NET,b=BK,p=RS&&RS.play;offAll();clearTimeout(NET.timer);
  S.players=RS.players.slice();if(b.cfg)S.cfg=Object.assign(S.cfg,b.cfg);S.ses=b.ses?Object.assign({},b.ses,{idx:p?p.idx:0}):null;
@@ -4200,6 +4469,7 @@ function onHost(m){if(NET){NET.heard=Date.now();NET.pingAt=0}if(m.t==='pong')ret
  if(m.t==='state'){const js=JSON.stringify(m);if(RS&&NET.st==='on'&&js===NET.rs)return;NET.rs=js;const o=RS&&RS.play,n=m.play;
   dir=!o||!n?'':n.idx>o.idx?'':n.idx<o.idx?'b':o.e&&n.e&&o.e.i===n.e.i?'x':'';
   if(o&&n&&o.e&&n.e&&o.e.i!==n.e.i)fx('next');
+  if(!NET.ever&&!NET.tv&&n&&n.e)note('Entraste en la tarjeta '+(n.idx+1)+' de '+n.n+(n.e.p?' · le toca a '+n.e.p:''));
   if(m.full)BK=m.full;RS=m;NET.st='on';NET.err='';NET.ever=true;NET.tries=0;NET.gone=0;render()}
  else if(m.t==='count')countdown();
  else if(m.t==='bye'){offAll();NET.path=NET.up=null;NET.st='off';NET.err='Quien creó la sala la cerró.';render()}
@@ -4210,8 +4480,8 @@ function guestView(){S.players=RS?RS.players:[];const p=RS&&RS.play;
  if(p){const deck=[];deck.length=p.n;if(p.e)deck[p.idx]=p.e;S.ses={order:[],tc:0,deck,idx:p.idx,skip:new Array(p.skip).fill('')};twist=p.tw;if(view!=='play')dir='';view='play'}
  else{view='lobby';sheet=false}}
 function netResume(){let n=null;try{n=JSON.parse(sessionStorage.getItem(KEY+'-net'))}catch(e){}
- if(n&&n.code){if(n.role==='host'){try{if(sessionStorage.getItem(KEY+'-view')==='play'&&S.ses)view='play'}catch(e){}netHost(n.code,n.name,'resume')}else netJoin(n.code,n.name,true);return}
- try{const q=new URLSearchParams(location.search).get('sala');if(q){jc=normCode(q);nsheet='online'}}catch(e){}}
+ if(n&&n.code){if(n.role==='host'){try{if(sessionStorage.getItem(KEY+'-view')==='play'&&S.ses)view='play'}catch(e){}netHost(n.code,n.name,'resume')}else netJoin(n.code,n.name,true,n.tv);return}
+ try{const q=new URLSearchParams(location.search).get('sala');if(q){jc=normCode(q);if(new URLSearchParams(location.search).get('tv')){netJoin(jc,'',false,true);return}nsheet='online'}}catch(e){}}
 
 /* pantallas del online */
 let qrc={t:'',h:''};
@@ -4225,10 +4495,14 @@ function plist(){const on=voters();return `<div class="sec"><span class="lbl">Ju
 </div>`}
 function netbar(){if(!NET)return '';const n=Object.values(NET.peers||{}).filter(p=>p.name).length;
  const t=NET.st==='off'?'Sin conexión':NET.st==='wait'?(NET.role==='guest'&&NET.tries>3?'Esperando a quien creó la sala…':NET.ever||NET.role==='host'&&NET.room?'Reconectando…':'Conectando…'):NET.role==='host'?(n?n+(n===1?' móvil conectado':' móviles conectados'):'Esperando jugadores'):'Conectado';
- if(NET.note&&!NET.noteT){NET.noteT=setTimeout(()=>{if(NET){NET.note='';render()}},7000)}
+ if(NET.note&&!NET.noteT){NET.noteT=setTimeout(()=>{if(NET){NET.note='';NET.noteT=0;dir='x';render()}},7000)}
  if(NET.note)return `<button class="netbar" data-a="room"><i class="dot on"></i><span>${esc(NET.note)}</span>${I.next}</button>`;
  return `<button class="netbar" data-a="room"><i class="dot ${NET.st==='on'?'on':NET.st==='wait'?'wait':''}"></i><span>Sala <b>${NET.code}</b> · ${t}</span>${I.next}</button>`}
 function lobby(){const st=NET?NET.st:'off';
+ if(tvm())return `<div class="lob tvl">${st==='on'?`<span class="lbl">Únete con tu móvil</span>${/^https?:$/.test(location.protocol)?qrSvg(roomLink()):''}<p class="code">${NET.code}</p>
+ <div class="row">${S.players.map(p=>`<span class="chip on">${esc(p)}</span>`).join('')||'<span class="note">Todavía nadie.</span>'}</div><p class="tag">Cuando empiece la partida, la tarjeta aparecerá aquí en grande.</p>`
+ :`${ico('tv')}<p class="tag">${st==='off'?esc(NET&&NET.err||'Sin conexión.'):'Conectando con la sala '+NET.code+'…'}</p>`}
+ <div class="frow">${st==='off'?'<button class="btn go" data-a="retry">Reintentar</button>':''}<button class="btn" data-a="full">Pantalla completa</button><button class="btn" data-a="leave">Salir</button></div></div>`;
  return `<div class="top"><h2>Sala ${NET?NET.code:''}</h2></div>
  <div class="lob">${ico(st==='on'?'cards':'wifi')}
  <p class="tag">${st==='on'?'Ya estás dentro. Cuando empiece la partida, la tarjeta aparecerá aquí.':st==='off'?esc(NET&&NET.err||'Sin conexión.'):NET&&NET.tries>3?'Quien creó la sala no está conectado ahora mismo (quizá tiene el móvil bloqueado). Entrarás solo en cuanto vuelva.':'Conectando con la sala…'}</p>
@@ -4247,14 +4521,15 @@ function netSheet(){if(!nsheet)return '';const x=`<button class="ic" data-a="ncl
   <div class="sec"><span class="lbl">Crear una sala</span><p class="note">Este móvil elige los juegos y los filtros. Quienes se unan se suman a los jugadores.</p><button class="btn go" data-a="host">${ico('wifi')}Crear sala</button>
   ${S.ses&&S.ses.idx<S.ses.deck.length?`<button class="btn" data-a="reopen">${lastRoom()?'Continuar la partida · sala '+lastRoom():'Continuar la partida actual online'}</button>`:''}</div>
   <div class="sec"><span class="lbl">Unirse a una sala</span>
-  <div class="field"><input id="jcode" class="cd" maxlength="8" placeholder="Código" autocomplete="off" autocapitalize="characters" aria-label="Código de la sala" value="${esc(jc)}"><button class="btn sm" data-a="join">Unirse</button></div></div>`}
+  <div class="field"><input id="jcode" class="cd" maxlength="8" placeholder="Código" autocomplete="off" autocapitalize="characters" aria-label="Código de la sala" value="${esc(jc)}"><button class="btn sm" data-a="join">Unirse</button></div>
+  <button class="btn" data-a="jointv">${ico('tv')}Usar esta pantalla como tele</button><p class="note">Pantalla grande: muestra la partida a todos en una tele o portátil, sin jugar.</p></div>`}
  else{const h=NET.role==='host',ps=h?voters().map((p,k)=>k?p:p+' (tú)'):S.players,web=/^https?:$/.test(location.protocol);
   b=`<div class="top"><h2>${h?'Tu sala':'Sala'}</h2>${x}</div>
   <p class="code">${NET.code}</p>${web&&NET.st==='on'?qrSvg(roomLink()):''}
-  ${NET.st==='off'?`<p class="err">${esc(NET.err||'Sin conexión.')}</p>`:`<p class="note" style="text-align:center">${h?(web?'Que escaneen el QR con la cámara, o comparte el enlace.':'Que abran este mismo archivo en su móvil, toquen «Jugar online» y escriban el código.'):'Conectado como '+esc(NET.name)+'.'}</p>`}
+  ${NET.st==='off'?`<p class="err">${esc(NET.err||'Sin conexión.')}</p>`:`<p class="note" style="text-align:center">${h?(web?'Que escaneen el QR con la cámara, o comparte el enlace.':'Que abran este mismo archivo en su móvil, toquen «Jugar online» y escriban el código.'):(NET.tv?'Esta pantalla muestra la partida.':'Conectado como '+esc(NET.name)+'.')}</p>`}
   ${h?plist():`<div class="sec"><span class="lbl">Jugadores</span><div class="row">${ps.map(p=>`<span class="chip">${esc(p)}</span>`).join('')||'<span class="note">Todavía nadie.</span>'}</div></div>`}
   ${NET.st==='off'?'<button class="btn go" data-a="retry">Reintentar</button>':''}
-  <div class="frow">${h&&web&&NET.st==='on'?`<button class="btn" data-a="copy">${copied?'Copiado ✓':'Copiar enlace'}</button>`:''}
+  <div class="frow">${h&&web&&NET.st==='on'?`<button class="btn" data-a="copy">${copied===true?'Copiado ✓':'Copiar enlace'}</button><button class="btn" data-a="copytv">${ico('tv')}${copied===2?'Copiado ✓':'Enlace tele'}</button>`:''}
   ${h?'<button class="btn" data-a="closeroom">Cerrar sala</button>':'<button class="btn" data-a="leave">Salir de la sala</button>'}</div>`}
  return `<div class="sheet" data-a="nsheetbg"><div>${b}</div></div>`}
 if(typeof document.addEventListener==='function'){
