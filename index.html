@@ -55,7 +55,7 @@ body.light .btn.go{color:#fff}
 </style>
 <main id="app">
 <header class="hero"><h1 class="logo"><span>Sin</span><span class="cens">Filtro</span></h1>
-<p class="tag">Una baraja para tres o más adultos. El teléfono muestra la tarjeta; lo demás lo ponen ustedes.</p></header>
+<p class="tag">Una baraja para tres o más adultos, con modo pareja para dos. El teléfono muestra la tarjeta; lo demás lo ponen ustedes.</p></header>
 </main>
 
 <style>
@@ -131,6 +131,9 @@ button.opt{text-align:left;width:100%;color:var(--paperink)}
 .vin{flex:1;min-width:0;min-height:46px;border-radius:12px;border:2px solid var(--paperink);background:transparent;color:var(--paperink);padding:0 12px;font-weight:600}
 .vin::placeholder{color:inherit;opacity:.45}
 .vrow{display:flex;gap:8px}
+.vb.tl{text-align:left}
+.vb.sm{min-height:36px;font-size:.85rem;padding:4px 8px}
+.gq{display:flex;flex-direction:column;gap:6px}
 .ans{background:var(--paperink);color:var(--paper);border-radius:12px;padding:10px 14px;font-weight:600}
 .ans small{display:block;opacity:.7;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase}
 .vr .mk{grid-row:1/3;grid-column:2;min-height:36px;padding:0 12px;border-radius:999px;border:2px solid currentColor;font-weight:700;font-size:.85rem;color:inherit}
@@ -1789,7 +1792,7 @@ return toUTF8Array(s);
 </script>
 <script>
 const LV=['','Romper el hielo','En confianza','Sin filtro','Caos'];
-const CAT={h:'Humor',p:'Personalidad',r:'Relaciones',x:'Picante',e:'Ética y moral',a:'Amistad',c:'Polémica',d:'Profundas'};
+const CAT={h:'Humor',p:'Personalidad',r:'Relaciones',x:'Picante',e:'Ética y moral',a:'Amistad',c:'Polémica',d:'Profundas',t:'Trabajo y dinero',f:'Familia',n:'Infancia y nostalgia',v:'Viajes y fiesta'};
 const AD=['Sin +18','Sugerente','Explícito'];
 const G={
 prob:{n:'¿Quién es más probable que…?',c:'#ff6b5e',i:'A la cuenta de tres, todos señalan. Quien reciba más dedos explica por qué se lo ganó.'},
@@ -1803,7 +1806,12 @@ diez:{n:'Del 1 al 10',c:'#56c8f0',i:'Todos muestran su número con los dedos a l
 opi:{n:'Opiniones impopulares',c:'#ff9466',i:'De acuerdo, en desacuerdo o a medias. Quien quede solo defiende su postura.'},
 perd:{n:'¿Perdonarías esto?',c:'#c9a2ff',i:'Sí, no o depende. Después, revelen la circunstancia extra.',tw:'Añadir una circunstancia'},
 conoce:{n:'¿Cuánto me conoces?',c:'#6fa8ff',t:'Protagonista',i:'Los demás dicen qué creen que responderá. Luego llega la respuesta real.'},
-rank:{n:'El ranking',c:'#e6c9a0',i:'Pónganse de acuerdo en un solo orden, de más a menos. Discutir es el juego.'}
+rank:{n:'El ranking',c:'#e6c9a0',i:'Pónganse de acuerdo en un solo orden, de más a menos. Discutir es el juego.'},
+conf:{n:'Confesiones anónimas',c:'#f08fd0',i:'Cada uno escribe su respuesta en un papel, sin nombre. Se mezclan, se leen en voz alta y el grupo adivina de quién es cada una.'},
+cuantos:{n:'¿Cuántos de aquí…?',c:'#8fe0d8',i:'Primero, cada uno apuesta en voz alta cuántos serán. Luego todos cierran los ojos, quien sí levanta la mano y una persona cuenta.'},
+frase:{n:'Termina la frase',c:'#ffd27a',i:'Cada uno dice su final. Voten cuál es el mejor: puede ganar más de uno.'},
+may:{n:'Mayoría',c:'#b6e36a',i:'A la cuenta de tres, cada uno muestra con los dedos la opción que cree que elegirá la mayoría. Quien quede fuera de la mayoría pierde.'},
+duo:{n:'Para dos',c:'#ff8fa0',t:'Responde',i:'Responde mirando a la otra persona. Después, cambien los papeles.'}
 };
 /* texto|nivel|categorías|adulto(0,1 sugerente,2 explícito)   ^ = giro   // = alternativa */
 const D={
@@ -2857,11 +2865,317 @@ quién diría la verdad más incómoda de esta mesa|4|a`
 };
 for(const g in D3)D[g]+='\n'+D3[g];
 for(const g in D4)D[g]+='\n'+D4[g];
+const D5={
+prob:`se haga rico sin saber muy bien cómo|1|t
+pierda el pasaporte el día del vuelo|1|v
+siga pidiendo dinero a sus padres a los cuarenta|2|tf
+acabe trabajando para alguien de esta mesa|2|t
+se duerma en la cena de Navidad|1|f
+guarde todavía un juguete de la infancia|1|n
+organice el viaje y luego se queje de todo|2|v
+desaparezca de la fiesta sin despedirse|1|v
+herede el carácter de su madre|2|f
+renuncie con un discurso dramático|2|t
+haya sido el terror de sus profesores|1|n
+vuelva de un viaje con un tatuaje nuevo|3|v
+se gaste el sueldo en la primera semana|2|t
+se pelee con un cuñado por política|3|fc`,
+nunca:`he fingido trabajar mientras hacía otra cosa|1|t
+he llorado en el baño del trabajo|2|t
+he mentido sobre lo que gano|2|t
+me he colado en una fiesta a la que no me invitaron|2|v
+he perdido el equipaje|1|v
+he vuelto a casa cuando ya era de día|2|v
+he culpado a un hermano de algo que hice yo|1|fn
+he roto algo en casa de mis padres y lo he escondido|1|fn
+he tenido un amigo imaginario|1|n
+me he hecho el dormido para que me llevaran en brazos a la cama|1|n
+he escondido una compra cara a mi familia|2|tf
+me he quedado sin dinero en mitad de un viaje|2|vt
+he ligado en un viaje sabiendo que no volvería a ver a esa persona|3|vx|1
+he discutido por una herencia|3|ft`,
+pref:`Un trabajo aburrido muy bien pagado // Un trabajo apasionante que apenas da para vivir|2|t
+Trabajar cuatro días con menos sueldo // Trabajar seis días cobrando el doble|1|t
+Que tus compañeros de trabajo sepan tu sueldo // Que tu familia sepa todos tus gastos|3|tf
+Vacaciones de un mes con tu familia // Un mes sin ningún contacto con ella|2|f
+Volver una semana a tus diez años // Adelantarte una semana a tus setenta|2|nd
+Viajar siempre con poco dinero // Viajar con lujo pero solo una vez cada cinco años|1|v
+Fiesta legendaria que no recordarás // Fiesta mediocre que recordarás siempre|2|v
+Que tus padres lean tus chats // Que tu jefe vea tu historial de búsquedas|3|ft
+Vivir en la casa de tu infancia para siempre // No poder volver a verla nunca|2|n
+Viajar solo a donde quieras // Viajar acompañado a donde decidan otros|1|v
+Jefe encantador e incompetente // Jefe brillante e insoportable|2|t
+Cenar cada domingo con tu familia política // Trabajar todos los domingos|2|ft`,
+inc:`¿Cuánto dinero tienes ahorrado, más o menos?|3|t
+¿Cuál es el mayor error que has cometido en un trabajo?|2|t
+¿Qué trabajo dejarías mañana si no necesitaras el dinero?|1|t
+¿Qué rasgo heredado de tu familia te gustaría no tener?|3|fd
+¿A qué familiar evitas en las reuniones y por qué?|2|f
+¿Qué te prohibían de niño que hoy haces a diario?|1|n
+¿Qué querías ser de mayor y qué diría ese niño de ti ahora?|2|nd
+¿Cuál es la peor noche de fiesta que recuerdas… o que no recuerdas?|2|v
+¿Qué pasó en un viaje que acordaron no contar?|3|v
+¿Alguna vez te has sentido la decepción de tu familia?|4|fd
+¿Cuál es la compra de la que más te arrepientes?|1|t
+¿Qué recuerdo de tu infancia te sigue dando vergüenza?|2|n
+¿Con quién de esta mesa no te irías de viaje y por qué?|3|va
+¿Has sentido envidia del sueldo de un amigo?|3|ta`,
+dil:`Te depositan por error una suma grande en tu cuenta. ¿Avisas al banco?^El dinero salió de la cuenta de un jubilado.|2|te
+Tu mejor amigo y tú compiten por el mismo ascenso y sabes algo que lo descartaría. ¿Lo usas?^Él ya usó algo contra ti.|3|ta
+Tu empresa te paga muy bien por vender algo que sabes que no funciona. ¿Sigues?^Tu familia depende de ese sueldo.|3|te
+Tu hermano te pide que mientas a tus padres para cubrirlo. ¿Lo haces?^Lo que oculta lo pone en riesgo.|2|fe
+Tus padres reparten la herencia de forma injusta a tu favor. ¿Lo corriges?^Tu hermano nunca los cuidó.|3|fe
+Encuentras tu diario de niño, lleno de secretos de tu familia. ¿Lo lees en voz alta en la cena?^Uno de esos secretos sigue siendo secreto.|2|nf
+En un viaje entre amigos descubres que uno paga siempre de menos. ¿Lo dices delante de los demás?^Está pasando una mala racha económica.|2|vt
+Tu amigo fue infiel en su despedida de soltero. ¿Se lo cuentas a su pareja?^La boda es en una semana.|3|vre`,
+dos:`tus trabajos, jefes o compañeros|1|t
+tus peores compras y tus mejores ahorros|2|t
+tus hermanos, primos o tíos|1|f
+las reuniones familiares más memorables|2|f
+tus travesuras de niño|1|n
+tus años de colegio|1|n
+tus viajes|1|v
+tus peores noches de fiesta|2|v
+lo que hacías a escondidas de tus padres|2|nf
+tus vacaciones más desastrosas|1|v`,
+flag:`Sabe exactamente cuánto gasta cada mes, al centavo|1|t
+Habla con su madre por teléfono todos los días|2|f
+Nunca ha durado más de un año en el mismo trabajo|2|t
+Divide la cuenta al centavo en la primera cita|2|tr
+Sigue yéndose de vacaciones con sus padres cada verano|2|fv
+Guarda todos sus juguetes de niño en perfecto estado|1|n
+Planea los viajes con una hoja de cálculo, hora por hora|1|v
+Nunca habla de su familia|3|f
+Presta dinero a todo el mundo y nunca lo reclama|2|ta
+Es siempre el último en irse de la fiesta|1|v
+Dice que su infancia fue perfecta|2|n
+Vive para trabajar y lo dice con orgullo|2|tc`,
+diez:`¿Qué tan feliz eres con tu trabajo actual?|2|t
+¿Qué tan bueno eres ahorrando?|1|t
+¿Qué tan grave es no devolver dinero prestado?|2|ta
+¿Qué tan cerca estás de tu familia?|2|f
+¿Qué tan parecido eres a tus padres?|2|f
+¿Qué tan feliz fue tu infancia?|3|nd
+¿Qué tan travieso eras de niño?|1|n
+¿Qué tan buen compañero de viaje eres? Después, que opinen los demás.|1|v
+¿Qué tan salvaje fue tu mejor fiesta?|2|v
+¿Qué tan aceptable es hablar de dinero con la familia?|2|tf
+¿Qué tan dispuesto estarías a irte a vivir a otro país?|2|v
+¿Qué tan grave es ganar mucho menos que tu pareja?|3|trc`,
+opi:`El trabajo de tus sueños no existe|2|t
+Hablar de cuánto ganas debería ser normal|2|tc
+Quien trabaja más de lo que le pagan no es dedicado, es ingenuo|3|tc
+La familia no se elige, y por eso no le debes nada|3|fc
+Los hijos no tienen la obligación de cuidar a sus padres|4|fec
+Las reuniones familiares son una obligación disfrazada de fiesta|2|f
+Nuestra infancia fue mejor que la de los niños de ahora|1|n
+A los niños de antes se les educaba mejor|3|nc
+Viajar está sobrevalorado|2|vc
+Las mejores fiestas son las que no se planean|1|v
+Irse de vacaciones con amigos arruina amistades|2|va
+El dinero sí da la felicidad|2|td`,
+perd:`Un compañero se llevó el mérito de tu trabajo delante del jefe.^Le dieron el ascenso a él.|2|t
+Un amigo te debe dinero desde hace un año y se acaba de ir de viaje.^Te trajo un recuerdo.|2|ta
+Tu hermano contó en la cena familiar algo que le dijiste en confianza.^Lo hizo para defenderte.|2|f
+Tus padres leyeron tu diario cuando eras adolescente.^Te lo confiesan hoy, veinte años después.|2|fn
+Tu mejor amigo de la infancia no te invitó a su boda.|3|na
+Un amigo te dejó solo en una fiesta en otra ciudad para irse con alguien.^Se llevó las llaves.|2|v
+Tu compañero de viaje perdió las reservas y lo ocultó hasta el último día.|2|v
+Un familiar te pidió dinero prestado y lo gastó en otra cosa.^Era para pagar una deuda de juego.|3|ft
+Tu jefe te prometió un aumento y se lo dio a su sobrino.|3|t
+Tu pareja criticó a tu familia delante de ella.^Tenía razón.|3|fr`,
+conoce:`¿Cuál fue tu primer trabajo?|1|t
+¿En qué gastarías un sueldo entero sin culpa?|1|t
+¿Qué trabajo harías gratis?|2|t
+¿Qué plato de tu familia es tu favorito?|1|f
+¿A qué familiar te pareces más?|2|f
+¿Cuál era tu juguete favorito?|1|n
+¿Qué querías ser de mayor?|1|n
+¿Qué te daba miedo de niño?|2|n
+¿Cuál es el mejor viaje que has hecho?|1|v
+¿A qué país no volverías?|2|v
+¿Qué pides siempre en una noche de fiesta?|1|v
+¿Qué canción te saca a bailar sí o sí?|1|v`,
+rank:`quién sería mejor jefe|1|t
+quién gasta más sin mirar el precio|2|t
+quién tendría más éxito con su propio negocio|2|t
+quién es más de su familia|1|f
+quién sería el tío favorito de los niños|1|f
+quién fue el niño más travieso|1|n
+quién sobreviviría mejor a un viaje sin celular|1|v
+quién aguanta más en una fiesta|2|v
+quién organizaría el mejor viaje|1|v
+quién acabaría antes sin dinero en Las Vegas|2|vt`,
+conf:`La peor excusa que has puesto para no ir a un plan|1|h
+Lo más raro que has buscado en internet últimamente|1|h
+Una manía tuya que casi nadie conoce|1|p
+El apodo más vergonzoso que te han puesto|1|hn
+Lo más infantil que sigues haciendo de adulto|1|hn
+Ese gusto culposo que no defiendes en público|1|hp
+La mentira más tonta que dijiste de niño|1|nh
+El peor regalo que recibiste y fingiste que te gustaba|1|hf
+Algo que hiciste en el trabajo y nadie descubrió|2|t
+En qué has gastado dinero que te da vergüenza admitir|2|t
+Lo más ridículo que has hecho por alguien que te gustaba|2|rh
+Una regla de tu casa que rompías a escondidas|2|fn
+El peor consejo que has dado con total seguridad|2|ha
+Algo que les ocultaste a tus padres durante años|2|f
+Lo más vergonzoso que te pasó en un viaje|2|vh
+La peor decisión que tomaste en una fiesta|2|v
+Algo de ti que cambiarías si nadie se enterara|3|pd
+Una opinión que no te atreves a decir en voz alta en esta mesa|3|c
+Lo más mezquino que has hecho por dinero|3|te
+Un secreto familiar del que te enteraste sin querer|3|f
+Algo que envidias de alguien de esta mesa|3|ad
+La mentira más grande que le has dicho a una pareja|3|r
+El lugar más raro donde te has besado con alguien|3|x|1
+Lo que nunca le contarías a una primera cita|3|rx|1
+Una fantasía que no le has contado a nadie|4|x|2
+Lo más atrevido que has hecho en un viaje|4|xv|1
+Algo que hiciste y todavía te quita el sueño|4|d
+Lo peor que has pensado de alguien de esta mesa|4|ac`,
+cuantos:`han fingido estar enfermos para no ir a trabajar o a clase|1|t
+han llorado con una película este año|1|p
+han revisado el celular durante esta partida|1|h
+saben cuánto dinero tienen ahora mismo en la cuenta|1|t
+siguen durmiendo con un peluche o una almohada especial|1|nh
+han perdido un vuelo, un tren o un autobús por llegar tarde|1|v
+hablan solos en voz alta cuando nadie los ve|1|hp
+han mentido sobre su edad|1|h
+tienen silenciado el chat de la familia|1|f
+copiaron en un examen|1|n
+se han dormido en una reunión o en clase|1|t
+han mandado por error un mensaje a la persona equivocada|2|h
+han espiado las redes de un ex en el último mes|2|r
+han mentido en su currículum|2|t
+le deben dinero a alguien ahora mismo|2|t
+tienen un familiar con el que no se hablan|2|f
+han vuelto con un ex|2|r
+se escaparon de casa de noche sin que sus padres se enteraran|2|nf
+han besado a un desconocido en una fiesta|2|vx|1
+llevan meses fingiendo que les cae bien alguien del trabajo|2|t
+se han arrepentido de un tatuaje, un corte de pelo o una compra grande|2|p
+han cancelado un plan con alguien de esta mesa con una excusa falsa|3|a
+ganan más dinero del que dicen|3|tc
+han sido infieles|3|re
+creen que alguien de esta mesa gana demasiado para lo que trabaja|3|tc
+han pensado en dejarlo todo e irse a vivir a otro país|3|vd
+se han enamorado de quien no debían|3|r
+han leído los mensajes de otra persona sin permiso|3|e
+creen que fueron el hijo favorito|3|f
+han tenido un sueño subido de tono con alguien de esta mesa|4|x|1
+han mandado fotos comprometedoras|4|x|2
+han tenido algo con alguien del trabajo|4|xt|1
+se han acostado con alguien cuyo nombre no recuerdan|4|x|2
+guardan un secreto que cambiaría cómo los ve esta mesa|4|d`,
+frase:`Lo peor que puedes decir en una primera cita es…|1|hr
+Mi superpoder inútil sería…|1|h
+El título de mi autobiografía sería…|1|hp
+Si mi mascota pudiera hablar, lo primero que diría es…|1|h
+Lo que nadie te cuenta de ser adulto es…|1|hd
+De niño estaba convencido de que…|1|n
+El peor nombre para un bar sería…|1|h
+En mi familia nunca falta alguien que…|1|f
+Lo peor que puede decir un piloto por el altavoz es…|1|vh
+Mi jefe ideal jamás diría…|1|t
+Si me ganara la lotería, lo primero que dejaría de hacer es…|1|t
+El viaje perfecto se arruina cuando…|1|v
+Sé que una fiesta se salió de control cuando…|2|v
+La peor excusa para llegar tarde al trabajo es…|2|t
+Lo que mi madre nunca debería ver en mi celular es…|2|f
+Sabes que te haces mayor cuando…|2|nd
+El mensaje que nunca debes mandar a las tres de la mañana es…|2|r
+Lo que de verdad pienso en las reuniones de trabajo es…|2|t
+La cena familiar se complica cuando alguien menciona…|2|f
+Mi ex me describiría en tres palabras como…|2|r
+El peor eslogan para una app de citas sería…|2|rh
+Lo que este grupo jamás debería hacer junto es…|3|a
+Si esta mesa fuera una secta, creería en…|3|ha
+La verdad que nadie quiere oír sobre el dinero es…|3|tc
+Lo más hipócrita que hacemos todos es…|3|ce
+La peor frase para terminar una relación es…|3|r
+Lo peor que puedes decir justo después de un beso es…|3|x|1
+El peor apodo para ponerle a tu pareja en la cama es…|4|x|2
+Lo que nunca hay que decir en pleno momento íntimo es…|4|x|2
+En mi lápida dirá…|4|dh
+Lo que esta mesa calla y todos sabemos es…|4|ac`,
+may:`¿Qué es peor en alguien con quien vives? :: Que no limpie // Que haga ruido // Que se coma tu comida|1|h
+¿Cuál es la mejor comida para un domingo? :: Pizza // Arroz // Asado // Lo que sobró|1|h
+¿Qué superpoder elegirían casi todos? :: Volar // Ser invisible // Leer mentes // Teletransportarse|1|h
+¿Qué se perdona menos en un viaje? :: Roncar // Llegar tarde a todo // Quejarse de todo // No poner dinero|1|v
+¿Cuál era el mejor momento del colegio? :: El recreo // Las excursiones // El último día // Ninguno|1|n
+¿Qué plan gana un viernes por la noche? :: Salir de fiesta // Cena tranquila // Sofá y serie // Dormir|1|v
+¿Quién manda de verdad en una familia? :: La madre // El padre // La abuela // Quien cocina|1|f
+¿Qué es más importante en un trabajo? :: El sueldo // El horario // Los compañeros // Que te guste|1|t
+¿Qué se extraña más de la infancia? :: No tener responsabilidades // Las vacaciones largas // Los dibujos animados // La merienda|1|n
+¿Qué es de peor educación? :: Mirar el celular mientras te hablan // Llegar tarde // Hablar con la boca llena // Interrumpir|1|p
+¿Qué destino elegiría la mayoría? :: Playa // Montaña // Gran ciudad // Quedarse en casa|1|v
+¿Qué es peor en una cena familiar? :: Hablar de política // Las preguntas sobre tu vida amorosa // Las comparaciones entre primos // Que se alargue|2|f
+¿Qué es más imperdonable en un amigo? :: Que cuente tu secreto // Que te deje plantado // Que no te devuelva dinero // Que hable mal de ti|2|a
+¿Qué mata antes una relación? :: La rutina // Los celos // El dinero // La familia política|2|r
+¿Qué haría la mayoría con un millón? :: Dejar de trabajar // Comprar una casa // Viajar // Invertirlo|2|t
+¿Qué es peor en un jefe? :: Que te vigile todo // Que no sepa nada // Que se lleve tus méritos // Que te escriba a deshoras|2|t
+¿Qué da más vergüenza? :: Caerte en público // Mandar un mensaje a quien no era // Que te descubran mintiendo // Olvidar un nombre|2|h
+¿En qué se fija primero la gente? :: Los ojos // La sonrisa // El cuerpo // Cómo habla|2|rx|1
+¿Cada cuánto hay que ver a la familia? :: Cada semana // Cada mes // En las fiestas // Cuando toque|2|f
+¿Cuál es la mentira más común? :: «Ya voy llegando» // «Estoy bien» // «Ya lo leí» // «No fui yo»|2|h
+¿Se puede ser amigo de un ex? :: Sí, sin problema // Solo con el tiempo // No, nunca|3|r
+¿Qué es peor? :: Una infidelidad de una noche // Meses de mentiras sin infidelidad // Que te dejen por mensaje|3|re
+¿Se debe prestar dinero a los amigos? :: Sí, siempre // Solo poco // Nunca|3|ta
+¿Quién guarda más secretos en una familia? :: Los padres // Los abuelos // Los hermanos // Uno mismo|3|f
+¿Qué pesa más al elegir pareja? :: El físico // El humor // El dinero // La estabilidad|3|rc
+¿Hablar del sueldo con los amigos? :: Sí, con naturalidad // Solo si preguntan // Jamás|3|tc
+¿Qué importa más en la cama? :: La química // La confianza // La técnica // Las ganas|4|x|2
+¿Cuál es el mejor momento para el sexo? :: Por la mañana // Por la tarde // Por la noche // Cuando surja|4|x|2
+¿Qué haría la mayoría si pudiera leer el celular de su pareja sin que se enterara? :: Leerlo todo // Echar un vistazo // No tocarlo|4|re
+¿Qué prefiere en el fondo la mayoría? :: Tener razón // Caer bien // Ganar dinero // Que la dejen en paz|4|dc`,
+duo:`¿Qué fue lo primero que pensaste de mí?|1|r
+¿Cuál es tu recuerdo favorito de nosotros?|1|r
+¿Qué manía mía te hace más gracia?|1|hr
+¿Qué canción te recuerda a mí?|1|r
+¿Qué plan nuestro repetirías mañana mismo?|1|rv
+¿Qué comida asocias conmigo?|1|h
+¿Qué es lo que mejor hago sin darme cuenta?|1|p
+¿A qué lugar te gustaría que viajáramos juntos?|1|v
+¿Cómo me describirías ante alguien que no me conoce?|1|p
+¿Qué hacías de niño que crees que me habría encantado ver?|1|n
+¿En qué nos parecemos más de lo que admitimos?|2|p
+¿Qué hago que te saca de quicio y nunca me has dicho?|2|r
+¿Cuándo sentiste que podías confiar en mí?|2|rd
+¿Qué crees que piensa de mí tu familia, de verdad?|2|f
+¿Qué has aprendido de mí?|2|d
+¿En qué momento sentiste que te quería de verdad?|2|rd
+¿Qué te gustaría que hiciéramos más seguido?|2|r
+¿Cómo llevamos el tema del dinero, sinceramente?|2|t
+¿Qué costumbre de tu familia te gustaría que mantuviéramos?|2|f
+¿Qué es lo más valiente que me has visto hacer?|2|p
+¿Qué te da miedo decirme?|3|d
+¿Qué necesitas de mí que no te estoy dando?|3|rd
+¿Cuál fue la vez que más te dolió algo que dije?|3|r
+¿Qué crees que evito hablar contigo?|3|d
+¿Qué cambiarías de cómo discutimos?|3|r
+¿Qué sueño tuyo sientes que no conozco bien?|3|d
+¿Qué te atrajo de mí que nunca me has contado?|3|rx|1
+¿Qué parte de tu trabajo te gustaría que yo entendiera mejor?|3|t
+¿Dónde nos ves dentro de cinco años?|3|rd
+¿Qué es lo que más te gusta de mi cuerpo?|3|x|1
+¿Qué momento íntimo nuestro no olvidas?|4|x|1
+¿Qué te gustaría probar conmigo y no te has atrevido a pedir?|4|x|2
+¿Qué hago que te enciende sin que yo lo sepa?|4|x|2
+¿Qué te gustaría que te preguntara y nunca te pregunto?|4|d
+¿Hay algo que me hayas perdonado sin decírmelo?|4|rd
+¿Qué miedo tienes sobre nosotros?|4|d`
+};
+for(const g in D5)D[g]=D[g]?D[g]+'\n'+D5[g]:D5[g];
 const CARDS=[],BY={};
 for(const g in D)D[g].split('\n').forEach((ln,k)=>{const[t,l,c,a]=ln.split('|');const c0={id:g+k,g,l:+l,cats:[...c],a:+(a||0)};
- if(g==='pref')c0.o=t.split(' // ');else{const[x,tw]=t.split('^');c0.x=x;if(tw)c0.tw=tw}
+ if(g==='pref')c0.o=t.split(' // ');else if(g==='may'){const[x,o]=t.split(' :: ');c0.x=x;c0.m=o.split(' // ')}else{const[x,tw]=t.split('^');c0.x=x;if(tw)c0.tw=tw}
  CARDS.push(c0);BY[c0.id]=c0});
-const text=c=>c.g==='prob'?'¿Quién es más probable que '+c.x+'?':c.g==='nunca'?'Yo nunca nunca '+c.x:c.g==='dos'?'Tres afirmaciones sobre '+c.x:c.g==='rank'?'Ordenen al grupo: '+c.x:c.o?c.o.join(' / '):c.x;
+const text=c=>c.g==='prob'?'¿Quién es más probable que '+c.x+'?':c.g==='nunca'?'Yo nunca nunca '+c.x:c.g==='dos'?'Tres afirmaciones sobre '+c.x:c.g==='rank'?'Ordenen al grupo: '+c.x:c.g==='cuantos'?'¿Cuántos de aquí '+c.x+'?':c.o?c.o.join(' / '):c.x;
+/* modo pareja: sin juegos de grupo ni tarjetas que hablan de «la mesa» */
+const NODUO=['rank','conf','cuantos','may','frase'],GRP=/\{j\}|mesa|grupo|de aquí/i;
+CARDS.forEach(c=>c.d2=!NODUO.includes(c.g)&&!GRP.test(text(c)));
+const gameOk=(g,duo)=>duo?!NODUO.includes(g):g!=='duo';
 
 /* ---------- motor ---------- */
 const all=o=>Object.fromEntries(Object.keys(o).map(k=>[k,true]));
@@ -2869,7 +3183,7 @@ let S={players:[],cfg:{games:all(G),cats:all(CAT),lv:{1:true,2:true,3:true,4:fal
 let view='home',dir='',sheet=false,twist=false;
 const KEY='sinfiltro-v1';
 function save(){try{if(guest()){const st=JSON.parse(localStorage.getItem(KEY))||{};st.favs=S.favs;st.ui=S.ui;localStorage.setItem(KEY,JSON.stringify(st))}else localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
-function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.cfg){S=Object.assign(S,s);S.ui=Object.assign({light:false,sound:true,vib:true},s.ui);S.cfg.games=Object.assign(all(G),s.cfg.games)}}catch(e){}}
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.cfg){S=Object.assign(S,s);S.ui=Object.assign({light:false,sound:true,vib:true},s.ui);S.cfg.games=Object.assign(all(G),s.cfg.games);S.cfg.cats=Object.assign(all(CAT),s.cfg.cats)}}catch(e){}}
 let ac=null;
 const TONES={tap:[[520,.04]],card:[[380,.05],[560,.06]],fav:[[660,.07],[990,.1]],tick:[[880,.09]],go:[[1175,.3]],reveal:[[330,.08],[262,.16]]};
 function snd(k){if(!S.ui.sound)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();let t=ac.currentTime;
@@ -2880,7 +3194,7 @@ function fx(a){const f=FX[a]||['tap',8];snd(f[0]);vib(f[1])}
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 /* tarjetas que ya salieron en este dispositivo, también en partidas anteriores */
 const seenEx=()=>S.cfg.noRep!==false?S.seen:[];
-function eligible(cfg,ex){ex=new Set(ex||[]);return CARDS.filter(c=>cfg.games[c.g]&&cfg.lv[c.l]&&c.a<=cfg.adult&&c.cats.some(k=>cfg.cats[k])&&!ex.has(c.id))}
+function eligible(cfg,ex){ex=new Set(ex||[]);return CARDS.filter(c=>cfg.games[c.g]&&cfg.lv[c.l]&&c.a<=cfg.adult&&c.cats.some(k=>cfg.cats[k])&&(cfg.duo?c.d2:c.g!=='duo')&&!ex.has(c.id))}
 /* reparte los juegos sin repetir el mismo dos veces seguidas mientras haya alternativa */
 function interleave(cs){const by={};shuffle(cs).forEach(c=>(by[c.g]=by[c.g]||[]).push(c));const out=[];let last=null;
  for(;;){const ks=Object.keys(by).filter(k=>by[k].length);if(!ks.length)break;
@@ -2888,7 +3202,10 @@ function interleave(cs){const by={};shuffle(cs).forEach(c=>(by[c.g]=by[c.g]||[])
   let r=Math.random()*op.reduce((s,k)=>s+by[k].length,0),k;for(k of op){r-=by[k].length;if(r<0)break}
   out.push(by[k].pop());last=k}
  return out}
-function pick(cfg,ex,n){let sel=interleave(eligible(cfg,ex));if(n)sel=sel.slice(0,n);
+function pick(cfg,ex,n){let el=eligible(cfg,ex);
+ /* en modo pareja, una de cada tres tarjetas es del juego «Para dos» */
+ if(cfg.duo&&n){const d=shuffle(el.filter(c=>c.g==='duo')).slice(0,Math.ceil(n/3));el=d.concat(shuffle(el.filter(c=>c.g!=='duo')).slice(0,n-d.length))}
+ let sel=interleave(el);if(n)sel=sel.slice(0,n);
  if(cfg.mode==='prog')sel=[1,2,3,4].flatMap(l=>interleave(sel.filter(c=>c.l===l)));return sel}
 function assign(c){const s=S.ses,e={i:c.id};
  if(G[c.g].t)e.p=s.order[s.tc++%s.order.length];
@@ -2913,28 +3230,29 @@ function filters(){const c=S.cfg;return `
 function prefs(){const u=S.ui;return `<div class="sec"><span class="lbl">Ajustes</span><div class="row">${chip('ui','light',u.light,'Tema claro')}${chip('ui','sound',u.sound,'Sonidos')}${chip('ui','vib',u.vib,'Vibración')}</div></div>`}
 function home(){const n=S.ses&&S.ses.idx<S.ses.deck.length;
  return `<header class="hero"><h1 class="logo"><span>Sin</span><span class="cens">Filtro</span></h1>
- <p class="tag">Una baraja para tres o más adultos. El teléfono muestra la tarjeta; lo demás lo ponen ustedes.</p></header>
+ <p class="tag">Una baraja para tres o más adultos, con modo pareja para dos. El teléfono muestra la tarjeta; lo demás lo ponen ustedes.</p></header>
  <div class="stack">${n?`<button class="btn go" data-a="resume">Continuar partida · ${S.ses.idx+1} de ${S.ses.deck.length}</button>`:''}
  ${n&&!NET?`<button class="btn" data-a="reopen">${lastRoom()?'Continuar online · sala '+lastRoom():'Continuar esta partida online'}</button>`:''}
  <button class="btn ${n?'':'go'}" data-a="setup" data-v="">Partida nueva con todos los juegos</button>
  <button class="btn" data-a="favs">Favoritas (${S.favs.length})</button>
  ${NET?'':'<button class="btn" data-a="online">Jugar online: cada uno en su móvil</button>'}</div>
- <section class="sec"><span class="lbl">Los doce juegos</span><div class="games">${Object.keys(G).map(g=>
- `<button class="gt" style="--gc:${G[g].c}" data-a="setup" data-v="${g}"><b>${G[g].n}</b><small>${CARDS.filter(c=>c.g===g).length} tarjetas</small></button>`).join('')}</div>
+ <section class="sec"><span class="lbl">Los juegos</span><div class="games">${Object.keys(G).map(g=>
+ `<button class="gt" style="--gc:${G[g].c}" data-a="setup" data-v="${g}"><b>${G[g].n}</b><small>${g==='duo'?'Modo pareja · ':''}${CARDS.filter(c=>c.g===g).length} tarjetas</small></button>`).join('')}</div>
  ${prefs()}<p class="note">Prototipo con ${CARDS.length} tarjetas originales. Todo se guarda solo en este dispositivo. El modo online solo envía la tarjeta en pantalla y los nombres.</p></section>`}
-function setup(){const c=S.cfg,all0=eligible(c).length,n=eligible(c,seenEx()).length,ok=S.players.length>=3&&n>0;
+function setup(){const c=S.cfg,all0=eligible(c).length,n=eligible(c,seenEx()).length,pok=c.duo?S.players.length===2:S.players.length>=3,ok=pok&&n>0;
  return `<div class="top"><button class="ic" data-a="home" aria-label="Volver al inicio">${I.back}</button><h2>Partida nueva</h2></div>
- <div class="sec"><span class="lbl">Jugadores (mínimo 3)</span><div class="row">${S.players.map((p,k)=>`<button class="chip on" data-a="delp" data-v="${k}" aria-label="Quitar a ${esc(p)}">${esc(p)} <i>✕</i></button>`).join('')}</div>
+ <div class="sec"><span class="lbl">Formato</span><div class="row">${chip('duo','',!c.duo,'Grupo (3 o más)')}${chip('duo','1',c.duo,'Modo pareja (2)')}</div>${c.duo?'<p class="note">Solo salen tarjetas que funcionan entre dos, más el juego «Para dos».</p>':''}</div>
+ <div class="sec"><span class="lbl">${c.duo?'Jugadores (exactamente 2)':'Jugadores (mínimo 3)'}</span><div class="row">${S.players.map((p,k)=>`<button class="chip on" data-a="delp" data-v="${k}" aria-label="Quitar a ${esc(p)}">${esc(p)} <i>✕</i></button>`).join('')}</div>
  <div class="field"><input id="pname" maxlength="18" placeholder="Nombre" autocomplete="off" aria-label="Nombre del jugador"><button class="btn sm" data-a="addp">Agregar</button></div></div>
  <div class="sec"><span class="lbl">Orden de las tarjetas</span><div class="row">${chip('mode','mix',c.mode==='mix','Mezclado')}${chip('mode','prog',c.mode==='prog','Progresivo: de suave a intenso')}</div></div>
- <div class="sec"><span class="lbl">Juegos</span><div class="row">${Object.keys(G).map(g=>chip('game',g,c.games[g],G[g].n,'g',`style="--gc:${G[g].c}"`)).join('')}</div>
+ <div class="sec"><span class="lbl">Juegos</span><div class="row">${Object.keys(G).filter(g=>gameOk(g,c.duo)).map(g=>chip('game',g,c.games[g],G[g].n,'g',`style="--gc:${G[g].c}"`)).join('')}</div>
  <div class="row"><button class="chip" data-a="allg" data-v="1">Todos</button><button class="chip" data-a="allg" data-v="">Ninguno</button></div></div>
  <div class="sec"><span class="lbl">Temas</span><div class="row">${Object.keys(CAT).map(k=>chip('cat',k,c.cats[k],CAT[k])).join('')}</div></div>
  ${filters()}
  <div class="sec"><span class="lbl">Duración</span><div class="row">${[15,30,50,0].map(v=>chip('count',v,c.count===v,v?v+' tarjetas':'Hasta agotar')).join('')}</div></div>
  <div class="sec"><span class="lbl">Repetidas</span><div class="row">${chip('norep',1,c.noRep!==false,'No repetir las ya vistas')}${S.seen.length?`<button class="chip" data-a="forget">Olvidar las ${S.seen.length} vistas</button>`:''}</div>
  <p class="note">Este dispositivo recuerda las tarjetas que ya salieron, también en partidas anteriores. Has visto ${S.seen.length} de ${CARDS.length}.</p></div>
- <div class="foot"><p class="note">${n} tarjetas ${all0>n?'nuevas ':''}cumplen estos filtros${all0>n?' ('+(all0-n)+' ya vistas no saldrán)':''}${!n&&all0?'. Ya las viste todas: toca «Olvidar las vistas» o cambia los filtros':''}${S.players.length<3?'. Faltan jugadores':''}${c.cats.x&&!c.adult?'. El tema Picante necesita activar +18':''}.</p>
+ <div class="foot"><p class="note">${n} tarjetas ${all0>n?'nuevas ':''}cumplen estos filtros${all0>n?' ('+(all0-n)+' ya vistas no saldrán)':''}${!n&&all0?'. Ya las viste todas: toca «Olvidar las vistas» o cambia los filtros':''}${pok?'':c.duo?'. El modo pareja es para dos jugadores exactos':'. Faltan jugadores'}${c.cats.x&&!c.adult?'. El tema Picante necesita activar +18':''}.</p>
  <button class="btn go" data-a="start" ${ok?'':'disabled'}>Empezar</button></div>`}
 function play(){const s=S.ses;if(s.idx>=s.deck.length)return end();
  const e=s.deck[s.idx],c=BY[e.i],g=G[c.g],fav=S.favs.includes(c.id);
@@ -2945,9 +3263,10 @@ function play(){const s=S.ses;if(s.idx>=s.deck.length)return end();
  let q;
  if(c.o&&V)q=`<div class="stack" style="margin:auto 0">${[0,1].map(k=>`<button class="opt ${V.mine==k?'on':''}" data-a="vote" data-v="${k}" ${V.rev?'disabled':''}>${vt?`<em>${vt.c[k]||0}</em>`:''}${esc(c.o[k])}</button>`).join('<div class="or">o</div>')}</div>`;
  else if(c.o)q=`<div class="stack" style="margin:auto 0"><div class="opt">${esc(c.o[0])}</div><div class="or">o</div><div class="opt">${esc(c.o[1])}</div></div>`;
+ else if(c.m&&!V)q=`<p class="q" style="font-size:${fs}rem">${esc(c.x)}</p><div class="stack">${c.m.map((o,k)=>`<div class="opt"><em style="float:left;margin:0 10px 0 0">${k+1}</em>${esc(o)}</div>`).join('')}</div>`;
  else q=`<p class="q" style="font-size:${fs}rem">${sub(text(c))}</p>`;
  let extra='';
- if(c.g==='prob'||c.g==='flag'||c.g==='diez')extra=`<button class="cbtn" data-a="count">Contar 3, 2, 1</button>`;
+ if(c.g==='prob'||c.g==='flag'||c.g==='diez'||c.g==='may')extra=`<button class="cbtn" data-a="count">Contar 3, 2, 1</button>`;
  if(V)extra=voteBox(c,V,vt,e);
  if(c.tw)extra+=twist?`<p class="twist">${esc(c.tw)}</p>`:`<button class="cbtn" data-a="twist">${g.tw}</button>`;
  return `<div class="play"><div class="top"><button class="ic" data-a="sheet" aria-label="Pausa y ajustes">${I.menu}</button>
@@ -2973,8 +3292,8 @@ function favs(){const f=S.favs.map(i=>BY[i]).filter(Boolean);
  return `<div class="top"><button class="ic" data-a="home" aria-label="Volver al inicio">${I.back}</button><h2>Favoritas</h2></div>
  ${f.length?f.map(c=>`<div class="fav" style="--gc:${G[c.g].c}"><p><small>${G[c.g].n}</small>${esc(text(c)).replace('{j}','alguien')}</p><button class="ic" data-a="unfav" data-v="${c.id}" aria-label="Quitar de favoritas">${I.x}</button></div>`).join('')
  :'<p class="tag">Todavía no hay favoritas. Durante la partida, toca el corazón para guardar una tarjeta.</p>'}
- <div class="foot">${S.players.length<3?'<p class="note">Agrega al menos tres jugadores en una partida nueva para jugar con tus favoritas.</p>':''}
- <button class="btn go" data-a="playfavs" ${f.length&&S.players.length>=3?'':'disabled'}>Jugar solo con favoritas</button></div>`}
+ <div class="foot">${S.players.length<(S.cfg.duo?2:3)?'<p class="note">Agrega al menos tres jugadores en una partida nueva para jugar con tus favoritas.</p>':''}
+ <button class="btn go" data-a="playfavs" ${f.length&&S.players.length>=(S.cfg.duo?2:3)?'':'disabled'}>Jugar solo con favoritas</button></div>`}
 function render(){document.body.classList&&document.body.classList.toggle('light',!!S.ui.light);
  if(guest())guestView();
  const v=view,q=x=>document.querySelector&&document.querySelector(x),cb=q('.cbody'),sh=q('.sheet>div'),card=q('#card'),ae=document.activeElement,ins={};
@@ -2984,7 +3303,7 @@ function render(){document.body.classList&&document.body.classList.toggle('light
  $.innerHTML=netbar()+({home,setup,play,favs,lobby})[view]()+netSheet();
  if(v!==lastView){if(v!=='play')window.scrollTo&&window.scrollTo(0,0)}
  else if(document.querySelectorAll){
-  for(const id in ins){const i=document.getElementById(id);if(i&&ins[id][0]&&!i.value){i.value=ins[id][0];if(keep.f===id){i.focus({preventScroll:true});try{i.setSelectionRange(ins[id][1],ins[id][2])}catch(e){}}}}
+  for(const id in ins){const i=document.getElementById(id);if(!i)continue;if(ins[id][0]&&!i.value)i.value=ins[id][0];if(keep.f===id){i.focus({preventScroll:true});try{i.setSelectionRange(ins[id][1],ins[id][2])}catch(e){}}}
   const c2=q('#card'),b2=q('.cbody'),s2=q('.sheet>div');
   if(b2&&c2&&keep.cb!=null&&c2.dataset.k===keep.ck)b2.scrollTop=keep.cb;
   if(s2&&keep.sh!=null&&(nsheet||sheet)===keep.sk)s2.scrollTop=keep.sh;
@@ -2998,7 +3317,8 @@ function addPlayer(){const i=document.getElementById('pname'),v=i.value.trim();i
 function go(n){if(guest()){netAct(n<0?'prev':'next');return}const s=S.ses;s.idx=Math.max(0,s.idx+n);dir=n<0?'b':'';twist=false;fx('next');save();render()}
 const A={
  home(){sheet=false;view='home'},favs(){view='favs'},resume(){view='play';dir=''},
- setup(v){if(v!=='keep'){S.cfg.games=v?Object.fromEntries(Object.keys(G).map(g=>[g,g===v])):all(G)}view='setup'},
+ setup(v){if(v!=='keep'){S.cfg.games=v?Object.fromEntries(Object.keys(G).map(g=>[g,g===v])):all(G);if(v==='duo')S.cfg.duo=true;else if(NODUO.includes(v))S.cfg.duo=false}view='setup'},
+ duo(v){S.cfg.duo=!!v},
  addp:addPlayer,delp(v){S.players.splice(+v,1)},
  ui(v){S.ui[v]=!S.ui[v]},mode(v){S.cfg.mode=v},game(v){S.cfg.games[v]=!S.cfg.games[v]},allg(v){for(const g in G)S.cfg.games[g]=!!v},
  cat(v){S.cfg.cats[v]=!S.cfg.cats[v]},anon(){S.cfg.anon=!S.cfg.anon;dir='x'},lv(v){S.cfg.lv[v]=!S.cfg.lv[v]},adult(v){S.cfg.adult=+v},
@@ -3029,6 +3349,9 @@ const A={
  oadd(v){dir='x';const k=curKey();if(ORD.k!==k)ORD={k,l:[]};if(!ORD.l.includes(v))ORD.l.push(v);if(ORD.l.length===S.players.length)A.vote(ORD.l.join('|'))},
  oclr(){dir='x';ORD={k:curKey(),l:[]}},
  vote(v){dir='x';if(NET&&NET.role==='host')hostAct('vote',v,NET.name);else if(guest()&&NET.st==='on'){const k=RS.play&&RS.play.vote&&RS.play.vote.k;myVote={k,v};netSend({t:'act',a:'vote',v})}},
+ vote2(v){dir='x';if(NET&&NET.role==='host')hostAct('vote2',v,NET.name);else if(guest()&&NET.st==='on'){myVote2={k:curKey(),v:String(v)};netSend({t:'act',a:'vote2',v})}},
+ gset(v){dir='x';const i=v.indexOf('|');GS.l[+v.slice(0,i)]=v.slice(i+1)},gsend(){A.vote2(Array.from(GS.l,x=>x||'').join('|'))},
+ cq(v){dir='x';CQ.a=v;if(CQ.b!=null)A.vote(CQ.a+'|'+CQ.b)},cb(v){dir='x';CQ.b=v;if(CQ.a)A.vote(CQ.a+'|'+CQ.b)},
  reveal(){dir='x';if(guest())netSend({t:'act',a:'reveal'});else hostAct('reveal')},
  retry(){if(!NET)return;NET.tries=0;NET.err='';if(NET.role==='host')netHost(NET.code,NET.name);else{NET.st='wait';NET.gen=++gen;netJoin(NET.code,NET.name)}},
  join(){jc=normCode(document.getElementById('jcode').value);jn=document.getElementById('jname').value.trim();const c=jc,n=jn;
@@ -3112,10 +3435,13 @@ function onGuest(p,m){
  else if(m.t==='ping')fbSend(p.down,JSON.stringify({t:'pong'}));
  else if(m.t==='act'&&p.name)hostAct(m.a,m.v,p.name)}
 function hostAct(a,v,who){const s=S.ses;if(view!=='play'||!s||s.idx>=s.deck.length)return;const e=s.deck[s.idx];
- if(a==='vote'||a==='reveal'){const c=BY[s.deck[s.idx].i];if(!voting(c))return;const V=voteState();if(V.rev)return;dir='x';
-  if(a==='vote'){if(!validVote(c,String(v),who,e))return;V.v[who]=String(v);if(!needed(c,e).every(n=>n in V.v)){render();return}}
-  else if(!Object.keys(V.v).length)return;
-  V.rev=true;s.hist=(s.hist||[]).filter(h=>h.k!==V.k);s.hist.push({k:V.k,g:c.g,id:c.id,v:Object.assign({},V.v),anon:!!S.cfg.anon&&vtype(c)==='pick',p:e.p,x:null,ok:[]});save();fx('twist');render();return}
+ if(a==='vote'||a==='reveal'||a==='vote2'){const c=BY[e.i];if(!voting(c))return;const V=voteState(),t=vtype(c),two=t==='write'||t==='guess';dir='x';
+  if(a==='vote2'){if(!two||!V.rev||V.rev2||!validVote2(t,String(v),who,V))return;V.v2[who]=String(v);if(!voters().every(n=>n in V.v2)){render();return}V.rev2=true}
+  else if(V.rev){if(a!=='reveal'||!two||V.rev2)return;V.rev2=true}
+  else{if(a==='vote'){if(!validVote(c,String(v),who,e))return;V.v[who]=String(v);if(!needed(c,e).every(n=>n in V.v)){render();return}}
+   else if(!Object.keys(V.v).length)return;
+   V.rev=true;if(two){V.ord=shuffle(Object.keys(V.v));if(V.ord.length>1){fx('twist');render();return}V.rev2=true}}
+  s.hist=(s.hist||[]).filter(h=>h.k!==V.k);s.hist.push({k:V.k,g:c.g,id:c.id,v:t==='count'?cbets(V.v):Object.assign({},V.v),anon:V.anon,p:e.p,x:t==='count'?Object.values(V.v).filter(x=>x[0]==='s').length:null,ok:[],pts:two?score(t,V):null});save();fx('twist');render();return}
  if(a==='lie'||a==='mark'){const c=BY[e.i];if(!voting(c))return;const V=voteState();if(!V.rev)return;dir='x';
   if(a==='lie'){if(vtype(c)!=='lie'||V.x||!['1','2','3'].includes(String(v)))return;V.x=String(v);fx('twist')}
   else{if(vtype(c)!=='text'||!(v in V.v)||v===e.p)return;V.ok=V.ok.includes(v)?V.ok.filter(n=>n!==v):V.ok.concat(v)}
@@ -3141,7 +3467,22 @@ const VG={prob:{o:'players',i:'Cada uno elige a alguien en su móvil. Quien reci
  perd:{o:['Sí','Depende','No'],i:'Cada uno vota en su móvil. Después, revelen la circunstancia extra.'},
  dos:{t:'lie',o:['1','2','3'],i:'Di tus tres frases en voz alta, numeradas. Los demás votan en su móvil cuál es la mentira y luego revelas la verdad.'},
  conoce:{t:'text',i:'El protagonista escribe su respuesta en secreto y los demás lo que creen que dirá. Al revelar, marquen quién acertó.'},
- rank:{t:'order',i:'Cada uno ordena al grupo en su móvil, de más a menos. Sale el ranking combinado: discutan quién está mal puesto.'}};
+ rank:{t:'order',i:'Cada uno ordena al grupo en su móvil, de más a menos. Sale el ranking combinado: discutan quién está mal puesto.'},
+ may:{o:'may',i:'Cada uno vota lo que cree que elegirá la mayoría. Quien quede fuera de la mayoría pierde la ronda.'},
+ frase:{t:'write',i:'Cada uno escribe su final. Salen sin nombre y se vota el mejor.'},
+ conf:{t:'guess',i:'Cada uno escribe su confesión. Salen mezcladas y sin nombre: adivinen de quién es cada una.'},
+ cuantos:{t:'count',i:'Cada uno responde en secreto y apuesta cuántos dirán que sí. Gana quien más se acerque.'}};
+let myVote2={k:'',v:null},GS={k:'',l:[]},CQ={k:''};
+const cbets=v=>Object.fromEntries(Object.entries(v).map(([n,x])=>[n,+x.split('|')[1]]));
+/* puntos de la segunda ronda: votos recibidos (frase) o autores adivinados (confesiones) */
+function score(t,V){const p={},ord=V.ord||[],v2=V.v2||{};
+ for(const n in v2){if(t==='write'){const a=ord[+v2[n]];if(a)p[a]=(p[a]||0)+1}
+  else v2[n].split('|').forEach((g,i)=>{if(ord[i]!==n&&g===ord[i])p[n]=(p[n]||0)+1})}
+ return p}
+function validVote2(t,v,who,V){const ord=V.ord||[];
+ if(t==='write')return /^\d+$/.test(v)&&!!ord[+v]&&ord[+v]!==who;
+ const l=v.split('|');return l.length===ord.length&&l.every(n=>ord.includes(n))}
+const andL=l=>l.length>1?l.slice(0,-1).map(esc).join(', ')+' y '+esc(l[l.length-1]):esc(l[0]||'');
 const vtype=c=>VG[c.g].t||'pick';
 /* móviles conectados (quien lleva la sala sabe quiénes son; los invitados lo reciben) */
 const devs=()=>guest()?(RS&&RS.vs)||[]:voters();
@@ -3151,19 +3492,25 @@ const curKey=()=>{const s=S.ses,e=s&&s.deck[s.idx];return e?s.idx+':'+e.i:''};
 const needed=(c,e)=>vtype(c)==='lie'?voters().filter(n=>n!==e.p):voters();
 function validVote(c,v,who,e){const t=vtype(c);
  if(t==='lie')return who!==e.p&&['1','2','3'].includes(v);
- if(t==='text')return v.trim().length>0&&v.length<=80;
+ if(t==='text'||t==='write'||t==='guess')return v.trim().length>0&&v.length<=80;
+ if(t==='count')return /^[sn]\|\d{1,2}$/.test(v)&&+v.slice(2)<=voters().length;
  if(t==='order'){const l=v.split('|');return l.length===S.players.length&&S.players.every(p=>l.includes(p))}
  return vopts(c).some(o=>o[0]===v)}
 let VT={k:'',v:{},rev:false},myVote={k:'',v:null};
 const voting=c=>!!NET&&NET.st==='on'&&!!VG[c.g];
 const voters=()=>[NET.name].concat(Object.values(NET.peers||{}).filter(p=>p.name).map(p=>p.name)).filter((n,k,a)=>n&&a.indexOf(n)===k);
-function vopts(c){const o=VG[c.g].o;return o==='players'?S.players.map(p=>[p,p]):o==='pref'?c.o.map((t,k)=>[String(k),t]):o.map(x=>[x,x])}
+function vopts(c){const o=VG[c.g].o;return o==='players'?S.players.map(p=>[p,p]):o==='pref'?c.o.map((t,k)=>[String(k),t]):o==='may'?c.m.map((t,k)=>[String(k),t]):o.map(x=>[x,x])}
 function voteState(){const s=S.ses,e=s.deck[s.idx],k=s.idx+':'+e.i;
- if(guest()){const r=RS.play.vote||{k,n:0,who:[],rev:false};return {k:r.k,n:r.n,who:r.who,rev:r.rev,anon:r.anon,x:r.x||null,ok:r.ok||[],v:r.v||{},mine:r.rev&&!r.anon?(r.v||{})[NET.name]:myVote.k===r.k?myVote.v:undefined}}
- if(VT.k!==k)VT={k,v:{},rev:false,x:null,ok:[]};const c=BY[e.i];
- return Object.assign(VT,{n:needed(c,e).length,who:Object.keys(VT.v),mine:VT.v[NET.name],anon:!!S.cfg.anon&&vtype(c)==='pick'})}
-function voteSnap(){const s=S.ses,e=s.deck[s.idx];if(!e||!voting(BY[e.i]))return null;const V=voteState();
- return {k:V.k,n:V.n,who:V.who,rev:V.rev,anon:V.anon,x:V.x,ok:V.ok,v:V.rev?(V.anon?anonV(V.v):V.v):null}}
+ if(guest()){const r=RS.play.vote||{k,n:0,who:[],rev:false};return Object.assign({},r,{x:r.x||null,ok:r.ok||[],v:r.v||{},who2:r.who2||[],mine:r.rev&&!r.anon&&r.v?r.v[NET.name]:myVote.k===r.k?myVote.v:undefined,mine2:myVote2.k===r.k?myVote2.v:undefined})}
+ if(VT.k!==k)VT={k,v:{},rev:false,x:null,ok:[],v2:{},rev2:false,ord:null};const c=BY[e.i],t=vtype(c);
+ const o=Object.assign(VT,{n:needed(c,e).length,who:Object.keys(VT.v),mine:VT.v[NET.name],anon:!!S.cfg.anon&&t==='pick'&&c.g!=='may',who2:Object.keys(VT.v2),n2:voters().length,mine2:VT.v2[NET.name],ans:VT.ord?VT.ord.map(n=>VT.v[n]):null,auth:VT.ord?VT.ord.slice().sort():null});
+ if(t==='count'){o.bets=cbets(VT.v);o.yes=Object.values(VT.v).filter(x=>x[0]==='s').length}
+ return o}
+function voteSnap(){const s=S.ses,e=s.deck[s.idx];if(!e||!voting(BY[e.i]))return null;const V=voteState(),t=vtype(BY[e.i]),two=t==='write'||t==='guess';
+ const o={k:V.k,n:V.n,who:V.who,rev:V.rev,anon:V.anon,x:V.x,ok:V.ok,v:V.rev&&t!=='count'&&(!two||V.rev2)?(V.anon?anonV(V.v):V.v):null};
+ if(t==='count'&&V.rev){o.bets=V.bets;o.yes=V.yes}
+ if(two)Object.assign(o,{ans:V.rev?V.ans:null,auth:V.rev?V.auth:null,who2:V.who2,n2:V.n2,rev2:V.rev2,ord:V.rev2?V.ord:null,v2:V.rev2?V.v2:null});
+ return o}
 /* en anónimo solo viajan las respuestas, sin nombres */
 const anonV=v=>Object.fromEntries(Object.values(v).sort().map((x,k)=>['#'+k,x]));
 function tally(v){const c={},by={};for(const n in v){c[v[n]]=(c[v[n]]||0)+1;(by[v[n]]=by[v[n]]||[]).push(n)}const max=Math.max(0,...Object.values(c));return {c,by,max}}
@@ -3176,6 +3523,7 @@ function voteBox(c,V,vt,e){const t=vtype(c);if(t!=='pick')return voteBox2(c,V,e,
  let head='';
  if(c.g==='prob')head=top.length===1?'Le toca explicar a '+esc(top[0]):'Empate: '+top.map(esc).join(' y ');
  else if(c.g==='diez'){const ns=Object.values(V.v).map(Number);head='Media: '+(ns.reduce((a,b)=>a+b,0)/ns.length).toFixed(1).replace('.',',')}
+ else if(c.g==='may'){const out=Object.keys(V.v).filter(n=>vt.c[V.v[n]]!==vt.max);head=top.length===1?'Mayoría: '+esc(top[0])+(out.length?'. Fuera: '+names(out):'. Nadie queda fuera'):'Empate: no hay mayoría'}
  else if(c.g==='nunca')head=!vt.by['Yo sí']?'Nadie lo ha hecho. ¿Seguro?':V.anon?(vt.c['Yo sí']===1?'Una persona lo ha hecho':vt.c['Yo sí']+' personas lo han hecho'):'Lo ha hecho: '+vt.by['Yo sí'].map(esc).join(', ');
  const who=v=>V.anon?'':`<small>${vt.by[v].map(esc).join(', ')}</small>`;
  return `<div class="vote">${head?`<p class="vhead">${head}</p>`:''}${c.o?ops.map(([v,l],k)=>vt.by[v]?`<div class="vr"><b>${k?'Segunda':'Primera'}</b><span>${vt.c[v]}</span>${who(v)}</div>`:'').join(''):
@@ -3206,6 +3554,36 @@ function voteBox2(c,V,e,t){const me=NET.name,p=e.p,isP=me===p,info=`Han votado $
    ${V.ok.length?`<p class="vhead">${V.ok.length===1?'Acertó':'Acertaron'} ${V.ok.length>1?V.ok.slice(0,-1).map(esc).join(', ')+' y '+esc(V.ok[V.ok.length-1]):esc(V.ok[0])}</p>`:''}
    ${gs.map(n=>`<div class="vr ${V.ok.includes(n)?'ok':''}"><b>${esc(V.v[n])}</b><button class="mk" data-a="mark" data-v="${esc(n)}">${V.ok.includes(n)?'Acertó ✓':'¿Acertó?'}</button><small>${esc(n)}</small></div>`).join('')}
    <p class="note" style="color:inherit;opacity:.7">Toquen «¿Acertó?» en todas las que valgan: puede haber más de un ganador.</p></div>`}
+ if(t==='write'||t==='guess'){
+  if(!V.rev){const mine=V.mine||'';
+   return `<div class="vote"><span class="meta">${t==='write'?'Tu final para la frase. Saldrá sin tu nombre':'Tu confesión. Saldrá sin tu nombre'}</span>
+   <div class="vrow"><input id="vtext" class="vin" maxlength="80" autocomplete="off" placeholder="Escribe aquí" aria-label="Respuesta"><button class="cbtn" data-a="vtext">${mine?'Cambiar':'Enviar'}</button></div>
+   ${mine?`<p class="note" style="color:inherit;opacity:.7">Enviado: «${esc(mine)}»</p>`:''}
+   <div class="vinfo"><span>Han escrito ${V.who.length} de ${V.n}</span>${rv}</div></div>`}
+  const ans=V.ans||[],own=V.ord?V.ord.indexOf(me):ans.indexOf(myVote.k===V.k?myVote.v:null);
+  if(!V.rev2){const info2=`Han votado ${V.who2.length} de ${V.n2}`,rv2='<button class="cbtn" data-a="reveal">Revelar ya</button>';
+   if(t==='write')return `<div class="vote"><span class="meta">Vota el mejor final. El tuyo no vale</span>
+    <div class="stack">${ans.map((a,k)=>`<button class="vb tl ${V.mine2==k?'on':''}" data-a="vote2" data-v="${k}" ${k===own?'disabled style="opacity:.45"':''}>${esc(a)}${k===own?' <small>(el tuyo)</small>':''}</button>`).join('')}</div>
+    <div class="vinfo"><span>${info2}</span>${rv2}</div></div>`;
+   const gk=curKey();if(GS.k!==gk)GS={k:gk,l:V.mine2?V.mine2.split('|'):[]};if(own>=0)GS.l[own]=me;
+   const full=ans.every((a,k)=>GS.l[k]),sent=V.mine2!==undefined&&V.mine2===Array.from(GS.l,x=>x||'').join('|');
+   return `<div class="vote"><span class="meta">¿De quién es cada una? Toca un nombre en cada confesión</span>
+    ${ans.map((a,k)=>`<div class="gq"><p class="ans">${esc(a)}</p>${k===own?'<p class="note" style="color:inherit;opacity:.7">Esta es la tuya.</p>':`<div class="vgrid">${(V.auth||[]).filter(n=>n!==me||own<0).map(n=>`<button class="vb sm ${GS.l[k]===n?'on':''}" data-a="gset" data-v="${k}|${esc(n)}">${esc(n)}</button>`).join('')}</div>`}</div>`).join('')}
+    <div class="vinfo"><span>${sent?'Enviado. ':''}${info2}</span><span class="row">${full&&!sent?'<button class="cbtn" data-a="gsend">Enviar</button>':''}${rv2}</span></div></div>`}
+  const pts=score(t,V),ord=V.ord||[],max=Math.max(0,...Object.values(pts)),win=Object.keys(pts).filter(n=>pts[n]===max);
+  if(t==='write'){const rows=ord.map((n,k)=>[n,ans[k],pts[n]||0]).sort((a,b)=>b[2]-a[2]);
+   return `<div class="vote"><p class="vhead">${!max?'Nadie votó: decidan en voz alta':win.length===1?'Gana '+esc(win[0]):'Empate: ganan '+andL(win)}</p>
+   ${rows.map(([n,a,p])=>`<div class="vr ${max&&p===max?'top':''}"><b>${esc(a)}</b><span>${p}</span><small>${esc(n)}</small></div>`).join('')}</div>`}
+  return `<div class="vote"><p class="vhead">${!max?'Nadie adivinó ninguna':(win.length===1?'Mejor detective: ':'Mejores detectives: ')+andL(win)+' · '+max}</p>
+  ${ord.map((n,k)=>{const hit=Object.keys(V.v2||{}).filter(g=>g!==n&&V.v2[g].split('|')[k]===n);return `<div class="vr ${hit.length?'':'top'}"><b>${esc(ans[k])}</b><span>${hit.length}</span><small>Era de ${esc(n)}${hit.length?' · lo adivinó: '+names(hit):' · nadie lo adivinó'}</small></div>`}).join('')}</div>`}
+ if(t==='count'){const k=curKey(),N=devs().length;
+  if(!V.rev){if(CQ.k!==k){const m=V.mine?V.mine.split('|'):[];CQ={k,a:m[0],b:m[1]}}
+   return `<div class="vote"><span class="meta">En secreto: ¿y tú?</span><div class="vgrid">${[['s','Yo sí'],['n','Yo no']].map(([v,l])=>`<button class="vb ${CQ.a===v?'on':''}" data-a="cq" data-v="${v}">${l}</button>`).join('')}</div>
+   <span class="meta">¿Cuántos de los ${N} dirán que sí? Cuéntate</span><div class="vgrid n10">${Array.from({length:N+1},(_,i)=>`<button class="vb ${String(CQ.b)===String(i)?'on':''}" data-a="cb" data-v="${i}">${i}</button>`).join('')}</div>
+   <div class="vinfo"><span>${V.mine?'Guardado. ':''}${info}</span>${rv}</div></div>`}
+  const b=V.bets||{},ds=Object.keys(b).map(n=>[n,b[n],Math.abs(b[n]-V.yes)]).sort((x,y)=>x[2]-y[2]),best=ds.length?ds[0][2]:0;
+  return `<div class="vote"><p class="vhead">Dijeron que sí: ${V.yes} de ${ds.length}</p>${ds.map(([n,x,d])=>`<div class="vr ${d===best?'ok':''}"><b>${esc(n)}</b><span>${x}</span><small>${d?'se desvió por '+d:'¡exacto!'}</small></div>`).join('')}
+  <p class="note" style="color:inherit;opacity:.7">Nadie ve quién dijo que sí.</p></div>`}
  /* order */
  if(!V.rev){const k=curKey(),l=ORD.k===k?ORD.l:[],sent=V.mine?V.mine.split('|'):null,left=S.players.filter(n=>!l.includes(n));
   return `<div class="vote"><span class="meta">${sent&&!l.length?'Tu orden (enviado)':'Toca en orden, de más a menos'}</span>
@@ -3219,10 +3597,12 @@ function voteBox2(c,V,e,t){const me=NET.name,p=e.p,isP=me===p,info=`Han votado $
 
 /* premios al final, a partir de los votos revelados (las tarjetas anónimas no cuentan para premios personales) */
 function awards(){const h=(S.ses&&S.ses.hist)||[],out=[],cnt=()=>({}),top=(o,min)=>{const e=Object.entries(o).filter(x=>x[1]>=(min||1)).sort((a,b)=>b[1]-a[1]);if(!e.length)return null;const t=e.filter(x=>x[1]===e[0][1]).map(x=>x[0]);return t.length>3?null:[t.length>1?t.slice(0,-1).join(', ')+' y '+t[t.length-1]:t[0],e[0][1]]};
- const pv=cnt(),alone=cnt(),herd=cnt(),yes=cnt(),dz={},fool=cnt(),det=cnt(),knows=cnt();let una=null;
+ const pv=cnt(),alone=cnt(),herd=cnt(),yes=cnt(),dz={},fool=cnt(),det=cnt(),knows=cnt(),pen=cnt(),sher=cnt(),eye=cnt();let una=null;
  for(const x of h){const vs=Object.values(x.v),t=tally(x.v),n=vs.length,ty=VG[x.g]&&VG[x.g].t;
   if(ty==='lie'){if(x.x)for(const nm in x.v){if(x.v[nm]===x.x)det[nm]=(det[nm]||0)+1;else fool[x.p]=(fool[x.p]||0)+1}continue}
   if(ty==='text'){for(const nm of x.ok||[])knows[nm]=(knows[nm]||0)+1;continue}
+  if(ty==='write'||ty==='guess'){const o=ty==='write'?pen:sher;for(const nm in x.pts||{})o[nm]=(o[nm]||0)+x.pts[nm];continue}
+  if(ty==='count'){const ks=Object.keys(x.v);if(ks.length>1){const m=Math.min(...ks.map(nm=>Math.abs(x.v[nm]-x.x)));ks.forEach(nm=>{if(Math.abs(x.v[nm]-x.x)===m)eye[nm]=(eye[nm]||0)+1})}continue}
   if(ty)continue;
   if(x.g==='prob')for(const c of vs)pv[c]=(pv[c]||0)+1;
   if(n>=3&&t.max===n&&!una)una=x;
@@ -3239,10 +3619,13 @@ function awards(){const h=(S.ses&&S.ses.hist)||[],out=[],cnt=()=>({}),top=(o,min
  if(w=top(fool,2))out.push({c:G.dos.c,t:'Miente de maravilla',w:w[0]+' · engañó '+w[1]+' veces'});
  if(w=top(det,2))out.push({c:G.dos.c,t:'Detector de mentiras',w:w[0]+' · '+w[1]+' aciertos'});
  if(w=top(knows,2))out.push({c:G.conoce.c,t:'Quien mejor conoce al grupo',w:w[0]+' · acertó '+w[1]+' veces'});
+ if(w=top(pen,2))out.push({c:G.frase.c,t:'Pluma de oro',w:w[0]+' · '+w[1]+' votos a sus finales'});
+ if(w=top(sher,2))out.push({c:G.conf.c,t:'Detective de confesiones',w:w[0]+' · '+w[1]+' aciertos'});
+ if(w=top(eye,2))out.push({c:G.cuantos.c,t:'Mejor ojo para el grupo',w:w[0]+' · '+w[1]+' apuestas ganadas'});
  if(w=top(yes,2))out.push({c:G.nunca.c,t:'Ya lo ha hecho todo',w:w[0]+' · '+w[1]+' veces «Yo sí»'});
  const av=Object.fromEntries(Object.entries(dz).filter(x=>x[1].length>=2).map(x=>[x[0],x[1].reduce((a,b)=>a+b,0)/x[1].length]));
  if(w=top(av))out.push({c:G.diez.c,t:'Del 1 al 10, siempre por las nubes',w:w[0]+' · media de '+w[1].toFixed(1).replace('.',',')});
- if(una){const c=BY[una.id],a=Object.values(una.v)[0],tx=c.o?c.o[+a]:text(c).replace('{j}','alguien').slice(0,110)+' → '+a;out.push({c:G[c.g].c,t:'Todos estuvieron de acuerdo',w:tx})}
+ if(una){const c=BY[una.id],a=Object.values(una.v)[0],tx=c.o?c.o[+a]:c.m?c.x+' → '+c.m[+a]:text(c).replace('{j}','alguien').slice(0,110)+' → '+a;out.push({c:G[c.g].c,t:'Todos estuvieron de acuerdo',w:tx})}
  return out}
 
 /* invitado */
