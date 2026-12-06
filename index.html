@@ -1946,6 +1946,7 @@ conf:{n:'Confesiones anónimas',c:'#f08fd0',i:'Cada uno escribe su respuesta en 
 cuantos:{n:'¿Cuántos de aquí…?',c:'#8fe0d8',i:'Primero, cada uno apuesta en voz alta cuántos serán. Luego todos cierran los ojos, quien sí levanta la mano y una persona cuenta.'},
 frase:{n:'Termina la frase',c:'#ffd27a',i:'Cada uno dice su final. Voten cuál es el mejor: puede ganar más de uno.'},
 may:{n:'Mayoría',c:'#b6e36a',i:'A la cuenta de tres, cada uno muestra con los dedos la opción que cree que elegirá la mayoría. Quien quede fuera de la mayoría pierde.'},
+reto:{n:'Retos',c:'#ffa26b',t:'Le toca a',i:'Cumple el reto o pasa: nadie está obligado. Todo queda entre quienes están jugando.'},
 duo:{n:'Para dos',c:'#ff8fa0',t:'Responde',i:'Responde mirando a la otra persona. Después, cambien los papeles.'}
 };
 /* texto|nivel|categorías|adulto(0,1 sugerente,2 explícito)   ^ = giro   // = alternativa */
@@ -3302,6 +3303,58 @@ duo:`¿Qué fue lo primero que pensaste de mí?|1|r
 ¿Qué miedo tienes sobre nosotros?|4|d`
 };
 for(const g in D5)D[g]=D[g]?D[g]+'\n'+D5[g]:D5[g];
+/* retos: siempre entre quienes están jugando, nada de mensajes, llamadas ni publicaciones */
+D.reto=`Imita a alguien de esta mesa hasta que adivinen quién es|1|h
+Cuenta tu peor chiste con total seriedad|1|h
+Habla con acento extranjero durante las próximas tres tarjetas|1|h
+Enseña tu tiempo de pantalla de hoy|1|h
+Haz tu mejor imitación de un animal; los demás adivinan cuál|1|h
+Baila diez segundos sin música|1|hv
+Di el abecedario al revés hasta donde llegues|1|h
+Describe tu día como si fuera el tráiler de una película|1|h
+Canta el estribillo de la última canción que escuchaste|1|hv
+Dile un cumplido distinto a cada persona de la mesa|1|ha
+Cuenta una anécdota de tu infancia en 20 segundos|1|n
+Imita cómo te regañaban de niño|1|nf
+Vende el objeto que tengas más cerca como si fuera un anuncio de televisión|1|ht
+Mantén la cara seria mientras {j} intenta hacerte reír durante 20 segundos|1|h
+Haz de presentador de noticias y resume lo que ha pasado en esta partida|1|h
+Inventa un apodo para cada persona de la mesa|1|ha
+Describe a {j} en tres palabras; los demás deciden si acertaste|2|pa
+Imita a {j} pidiendo comida en un restaurante|2|h
+Deja que {j} te peine o te despeine como quiera|2|h
+Cuenta la historia más vergonzosa que te atrevas, en 30 segundos|2|h
+Enséñale a {j} tu mejor paso de baile hasta que lo repita|2|hv
+Di algo que admiras de cada persona de la mesa, sin repetir|2|ad
+Actúa cómo sería {j} como jefe|2|ht
+Brinda por alguien de la mesa y explica por qué|2|av
+Cuenta un viaje tuyo usando solo mímica; los demás adivinan el destino|2|v
+Dramatiza tu peor entrevista de trabajo|2|t
+Imita a un familiar tuyo; los demás adivinan el parentesco|2|f
+Habla sin usar la letra «a» hasta tu próximo turno|2|h
+Intercambia una prenda o un accesorio con {j} hasta el final de la partida|2|h
+Recita una canción de fiesta como si fuera un poema trágico|2|hv
+Dile a {j} el piropo más cursi que se te ocurra|2|hr
+Mantén contacto visual con {j} durante 30 segundos sin reírte|3|r
+Cuéntale a {j} algo que nunca le has dicho|3|ad
+Di qué fue lo primero que pensaste de cada persona de esta mesa|3|ap
+Deja que la mesa te haga una pregunta y respóndela sin esquivarla|3|d
+Imita cómo coquetea {j}|3|rh
+Confiesa quién de esta mesa te intimida más y por qué|3|ap
+Hazle a {j} una declaración de amor exagerada|3|rh
+Di un defecto tuyo y deja que la mesa añada otro|3|pd
+Reparte un premio imaginario a cada persona de la mesa|3|ha
+Baila lento con {j} durante 20 segundos|3|rx|1
+Describe tu beso ideal sin usar las manos|3|x|1
+Susúrrale a {j} la frase más seductora que se te ocurra|4|x|1
+Di quién de la mesa besa mejor, según tu intuición|4|x|1
+Recrea tu mejor técnica de ligue con {j}|4|xr|1
+Dile a {j}, mirándole a los ojos, lo que más te atrae de su forma de ser|4|rx|1
+Describe con detalle tu cita perfecta con alguien de esta mesa|4|xr|1
+Hazle a {j} un masaje de hombros de 30 segundos|4|x|1
+Cuenta la fantasía más atrevida que te animes a decir en voz alta|4|x|2
+Deja que la mesa te pregunte lo que quiera durante un minuto: solo puedes pasar una vez|4|d
+Di la verdad más incómoda que piensas sobre ti mismo|4|d`;
 const CARDS=[],BY={};
 for(const g in D)D[g].split('\n').forEach((ln,k)=>{const[t,l,c,a]=ln.split('|');const c0={id:g+k,g,l:+l,cats:[...c],a:+(a||0)};
  if(g==='pref')c0.o=t.split(' // ');else if(g==='may'){const[x,o]=t.split(' :: ');c0.x=x;c0.m=o.split(' // ')}else{const[x,tw]=t.split('^');c0.x=x;if(tw)c0.tw=tw}
@@ -3374,6 +3427,7 @@ conf:'<path d="M3 7.500c3-2 6-2 9 0 3-2 6-2 9 0 0 6.500-3 10-5.500 10-1.500 0-2.
 cuantos:'<path d="M5 4.500v15M9 4.500v15M13 4.500v15M17 4.500v15M2.500 16.500L20.500 7.500"/>',
 frase:'<path d="M3.500 20.500l1-4.500L15.500 5l3.500 3.500L8 19.500zM13 7.500l3.500 3.500"/><path d="M13.500 20.500h.01M17.500 20.500h.01M21.500 20.500h.01"/>',
 may:'<circle cx="12" cy="12" r="9"/><path d="M12 3v9l7.300 5.300"/>',
+reto:'<rect x="4" y="4" width="16" height="16" rx="3.500"/><path d="M8.500 8.500v.01M15.500 8.500v.01M12 12v.01M8.500 15.500v.01M15.500 15.500v.01"/>',
 duo:'<circle cx="8.500" cy="12" r="6"/><circle cx="15.500" cy="12" r="6"/>',
 c_h:'<circle cx="12" cy="12" r="9"/><path d="M8 14s1.500 2.500 4 2.500 4-2.500 4-2.500M9 9.500v.01M15 9.500v.01"/>',
 c_p:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/>',
@@ -3407,7 +3461,7 @@ for(const k in IC)IC[k]=IC[k].replace(/(\.\d)00/g,'$1');
 const ico=k=>sv(IC[k]||'');
 const flame=sv(IC.c_x);
 /* nombres cortos para las fichas */
-const SN={prob:'Más probable',nunca:'Yo nunca',pref:'¿Qué prefieres?',inc:'Incómodas',dil:'Dilema moral',dos:'2 verdades, 1 mentira',flag:'Red o green flag',diez:'Del 1 al 10',opi:'Opiniones',perd:'¿Lo perdonas?',conoce:'¿Me conoces?',rank:'El ranking',conf:'Confesiones',cuantos:'¿Cuántos de aquí?',frase:'Termina la frase',may:'Mayoría',duo:'Para dos'};
+const SN={prob:'Más probable',nunca:'Yo nunca',pref:'¿Qué prefieres?',inc:'Incómodas',dil:'Dilema moral',dos:'2 verdades, 1 mentira',flag:'Red o green flag',diez:'Del 1 al 10',opi:'Opiniones',perd:'¿Lo perdonas?',conoce:'¿Me conoces?',rank:'El ranking',conf:'Confesiones',cuantos:'¿Cuántos de aquí?',frase:'Termina la frase',may:'Mayoría',reto:'Retos',duo:'Para dos'};
 let stab=0;
 const chip=(a,v,on,label,cls='',st='')=>`<button class="chip ${cls} ${on?'on':''}" data-a="${a}" data-v="${v}" aria-pressed="${!!on}" ${st}>${label}</button>`;
 function lvAd(){const c=S.cfg;return `
