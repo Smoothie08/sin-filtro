@@ -711,6 +711,7 @@ function home(){const n=S.ses&&S.ses.idx<S.ses.deck.length;
  return `<header class="hero"><h1 class="logo"><span>Sin</span><span class="cens">Filtro</span></h1>
  <p class="tag">Una baraja para tres o más adultos. El teléfono muestra la tarjeta; lo demás lo ponen ustedes.</p></header>
  <div class="stack">${n?`<button class="btn go" data-a="resume">Continuar partida · ${S.ses.idx+1} de ${S.ses.deck.length}</button>`:''}
+ ${n&&!NET?`<button class="btn" data-a="reopen">${lastRoom()?'Continuar online · sala '+lastRoom():'Continuar esta partida online'}</button>`:''}
  <button class="btn ${n?'':'go'}" data-a="setup" data-v="">Partida nueva con todos los juegos</button>
  <button class="btn" data-a="favs">Favoritas (${S.favs.length})</button>
  ${NET?'':'<button class="btn" data-a="online">Jugar online: cada uno en su móvil</button>'}</div>
@@ -756,7 +757,7 @@ function play(){const s=S.ses;if(s.idx>=s.deck.length)return end();
  <div class="stack"><button class="btn go" data-a="apply">Seguir jugando</button><button class="btn" data-a="leave">Salir de la sala</button></div></div></div>`:''}
  ${sheet&&!guest()?`<div class="sheet" data-a="sheetbg"><div><div class="top"><h2>Pausa</h2><button class="ic" data-a="apply" aria-label="Cerrar">${I.x}</button></div>
  ${filters()}${prefs()}<p class="note">Quedan ${eligible(S.cfg,s.deck.slice(0,s.idx+1).map(x=>x.i).concat(s.skip)).length} tarjetas nuevas con estos filtros. Las que ya salieron no se repiten.</p>
- <div class="stack"><button class="btn go" data-a="apply">Seguir jugando</button><button class="btn" data-a="home">Salir al inicio (la partida queda guardada)</button><button class="btn" data-a="finish">Terminar partida</button></div></div></div>`:''}`}
+ <div class="stack"><button class="btn go" data-a="apply">Seguir jugando</button>${NET?'':`<button class="btn" data-a="reopen">${lastRoom()?'Seguir online · sala '+lastRoom():'Seguir esta partida online'}</button>`}<button class="btn" data-a="home">Salir al inicio (la partida queda guardada)</button><button class="btn" data-a="finish">Terminar partida</button></div></div></div>`:''}`}
 function end(){const s=S.ses;return `<div class="top"><h2>Fin de la baraja</h2></div>
  <p class="big">${s.deck.length}<br>tarjetas</p><p class="tag">${s.skip.length} omitidas · ${S.favs.length} favoritas guardadas. Lo que se dijo en la mesa no quedó registrado en ningún lado.</p>
  ${guest()?`<div class="stack" style="margin-top:auto"><p class="note">Quien creó la sala decide si hay otra ronda.</p><button class="btn" data-a="leave">Salir de la sala</button></div>`:`<div class="stack" style="margin-top:auto"><button class="btn go" data-a="again">Otra ronda sin repetir tarjetas</button><button class="btn" data-a="setup" data-v="keep">Cambiar la configuración</button><button class="btn" data-a="home">Inicio</button></div>`}`}
@@ -805,12 +806,16 @@ const A={
  sheet(){sheet=true;dir='x'},sheetbg(){},apply(){sheet=false;if(!guest())retail();dir='x'},
  online(){nsheet='online';dir='x'},room(){nsheet=NET?'room':'online';dir='x'},nclose(){nsheet=null;dir='x'},
  host(){jn=document.getElementById('jname').value.trim();if(!jn){joinErr='Escribe tu nombre para poder votar.';return}joinErr='';
-  try{localStorage.setItem(KEY+'-name',jn)}catch(e){}if(!S.players.includes(jn)&&S.players.length<12)S.players.push(jn);netHost(makeCode(),jn);nsheet='room';dir='x'},
+  try{localStorage.setItem(KEY+'-name',jn)}catch(e){}if(!S.players.includes(jn)&&S.players.length<12)S.players.push(jn);joinTurns(jn);netHost(makeCode(),jn);nsheet='room';dir='x'},
+ reopen(){let n=NET?NET.name:'';try{n=n||localStorage.getItem(KEY+'-name')||''}catch(e){}
+  if(!n){sheet=false;nsheet='online';joinErr='Escribe tu nombre y crea la sala.';return}
+  if(!S.players.includes(n)&&S.players.length<12)S.players.push(n);joinTurns(n);
+  netHost(lastRoom()||makeCode(),n,true);sheet=false;if(S.ses&&S.ses.idx<S.ses.deck.length){view='play';dir=''}nsheet='room'},
  vote(v){dir='x';if(NET&&NET.role==='host')hostAct('vote',v,NET.name);else if(guest()&&NET.st==='on'){const k=RS.play&&RS.play.vote&&RS.play.vote.k;myVote={k,v};netSend({t:'act',a:'vote',v})}},
  reveal(){dir='x';if(guest())netSend({t:'act',a:'reveal'});else hostAct('reveal')},
  retry(){if(!NET)return;NET.tries=0;NET.err='';if(NET.role==='host')netHost(NET.code,NET.name);else{NET.st='wait';NET.gen=++gen;netJoin(NET.code,NET.name)}},
  join(){jc=normCode(document.getElementById('jcode').value);jn=document.getElementById('jname').value.trim();const c=jc,n=jn;
-  if(!n||c.length<4){joinErr=!n?'Escribe tu nombre.':'El código tiene cinco letras.';return}joinErr='';localStorage.setItem(KEY+'-name',n);netJoin(c,n);nsheet=null;sheet=false},
+  if(!n||c.length<4){joinErr=!n?'Escribe tu nombre.':'El código tiene cinco letras.';return}joinErr='';localStorage.setItem(KEY+'-name',n);localStorage.setItem(KEY+'-jcode',c);netJoin(c,n);nsheet=null;sheet=false},
  leave(){netStop();nsheet=null;sheet=false},closeroom(){netStop();nsheet=null},
  copy(){const u=roomLink();try{navigator.clipboard.writeText(u);copied=true;setTimeout(()=>{copied=false;render()},1600)}catch(e){}},
  finish(){sheet=false;S.ses.deck.length=S.ses.idx+1;S.ses.idx++}
@@ -837,7 +842,8 @@ function makeCode(){const r=new Uint32Array(5);crypto.getRandomValues(r);return 
 const roomLink=()=>location.origin+location.pathname+'?sala='+NET.code;
 function fbSend(ref,str){FBX.d.set(FBX.d.push(ref),str).catch(()=>{})}
 function netSend(m){if(NET&&NET.up&&FBX)fbSend(NET.up,JSON.stringify(m))}
-function netKeep(){try{NET?sessionStorage.setItem(KEY+'-net',JSON.stringify({role:NET.role,code:NET.code,name:NET.name})):sessionStorage.removeItem(KEY+'-net')}catch(e){}}
+const lastRoom=()=>{try{return normCode(localStorage.getItem(KEY+'-room')||'')}catch(e){return ''}};
+function netKeep(){try{if(NET&&NET.role==='host')localStorage.setItem(KEY+'-room',NET.code);NET?sessionStorage.setItem(KEY+'-net',JSON.stringify({role:NET.role,code:NET.code,name:NET.name})):sessionStorage.removeItem(KEY+'-net')}catch(e){}}
 function errText(e){const m=String(e&&(e.code||e.message)||e);
  return /nosala/.test(m)?'No hay ninguna sala abierta con ese código.':/taken/.test(m)?'Ese código ya está en uso. Cierra y crea la sala otra vez.':/version/.test(m)?'Esa sala usa otra versión de SIN FILTRO. Abran todos el mismo archivo.':
  /permission|denied|admin-restricted|operation-not-allowed/i.test(m)?'El servidor de salas rechazó la conexión.':'No se pudo conectar. Revisa la conexión a internet.'}
@@ -849,7 +855,7 @@ function netStop(){if(!NET)return;const n=NET;offAll();clearTimeout(n.timer);NET
  if(n.role==='guest'){RS=null;S.ses=null;S.players=[];load();view='home';sheet=false;twist=false}}
 
 /* anfitrión */
-async function netHost(code,name){netStop();const g=++gen;NET={role:'host',code,name,st:'wait',peers:{},offs:[],gen:g};netKeep();render();
+async function netHost(code,name,reuse){netStop();const g=++gen;NET={role:'host',code,name,st:'wait',peers:{},offs:[],gen:g};netKeep();render();
  try{const{d,db,uid}=await fbInit();if(!alive(g))return;
   const room=d.ref(db,'rooms/'+rid(code));
   NET.offs.push(d.onValue(d.ref(db,'.info/connected'),async s=>{if(!alive(g))return;
@@ -857,7 +863,7 @@ async function netHost(code,name){netStop();const g=++gen;NET={role:'host',code,
    try{await claimRoom(d,room,uid);
     if(!alive(g)){d.remove(room).catch(()=>{});return}
     NET.room=room;watchLinks(d,room,g,uid);
-    NET.st='on';NET.err='';NET.last='';render()}catch(e){netFail(e,g)}}))
+    NET.st='on';NET.err='';NET.last='';render()}catch(e){if(reuse&&alive(g)&&/taken/.test(e&&e.message))netHost(makeCode(),name);else netFail(e,g)}}))
  }catch(e){netFail(e,g)}}
 /* las escuchas se rehacen cada vez que se recupera la sala: si la sala dejó de existir, el servidor las canceló */
 async function claimRoom(d,room,uid){try{await d.set(room,{host:uid})}catch(e){const o=(await d.get(d.child(room,'host'))).val();if(o!==uid)throw o?new Error('taken'):e}await d.onDisconnect(room).remove()}
@@ -877,7 +883,7 @@ function bcast(){try{sessionStorage.setItem(KEY+'-view',view)}catch(e){}if(NET.s
 function onGuest(p,m){
  if(m.t==='hello'){if(m.v!==NETV){fbSend(p.down,JSON.stringify({t:'reject',why:'version'}));return}
   p.name=String(m.name||'').trim().slice(0,18)||'Invitado';
-  if(!S.players.includes(p.name)&&S.players.length<12){S.players.push(p.name);save()}
+  if(!S.players.includes(p.name)&&S.players.length<12)S.players.push(p.name);joinTurns(p.name);save();
   fbSend(p.down,JSON.stringify(snapshot()));NET.last='';render()}
  else if(m.t==='act'&&p.name)hostAct(m.a,m.v,p.name)}
 function hostAct(a,v,who){const s=S.ses;if(view!=='play'||!s||s.idx>=s.deck.length)return;
@@ -891,6 +897,9 @@ function hostAct(a,v,who){const s=S.ses;if(view!=='play'||!s||s.idx>=s.deck.leng
  else if(a==='count')netCount()}
 function netCount(){if(NET&&NET.role==='host'&&NET.st==='on'){const m=JSON.stringify({t:'count'});for(const k in NET.peers)if(NET.peers[k].name)fbSend(NET.peers[k].down,m)}countdown()}
 
+/* quien entra a media partida también recibe turnos («Le toca a…», «Responde»…) en las tarjetas que faltan */
+function joinTurns(n){const s=S.ses;if(!s||!s.order||s.order.includes(n)||s.idx>=s.deck.length)return;
+ s.order.push(n);for(let i=s.idx+1;i<s.deck.length;i++)s.deck[i]=assign(BY[s.deck[i].i])}
 /* votos: en los juegos de señalar o levantar la mano, cada móvil vota y se revela a la vez */
 const VG={prob:{o:'players',i:'Cada uno elige a alguien en su móvil. Quien reciba más votos explica por qué se lo ganó.'},
  nunca:{o:['Yo sí','Yo no'],i:'Cada uno responde en su móvil. Al revelar, quien lo haya hecho cuenta la anécdota.'},
@@ -974,7 +983,7 @@ function lobby(){const st=NET?NET.st:'off';
  <p class="note">Todos ven la misma tarjeta. Cualquiera puede pasarla, omitirla o revelar el giro. En los juegos de señalar o levantar la mano, cada uno vota en su móvil. Tus favoritas se guardan en este móvil.</p>
  <div class="foot">${st==='off'?'<button class="btn go" data-a="retry">Reintentar</button>':''}<button class="btn" data-a="leave">Salir de la sala</button></div>`}
 function netSheet(){if(!nsheet)return '';const x=`<button class="ic" data-a="nclose" aria-label="Cerrar">${I.x}</button>`;let b;
- if(nsheet==='online'||!NET){let nm=jn;if(!nm)try{nm=localStorage.getItem(KEY+'-name')||''}catch(e){}
+ if(nsheet==='online'||!NET){let nm=jn;if(!nm)try{nm=localStorage.getItem(KEY+'-name')||''}catch(e){}if(!jc)try{jc=localStorage.getItem(KEY+'-jcode')||''}catch(e){}
   b=`<div class="top"><h2>Jugar online</h2>${x}</div>
   <p class="tag">Cada uno ve la tarjeta en su propio móvil y cualquiera puede pasarla. Hace falta internet.</p>
   <div class="sec"><span class="lbl">Tu nombre</span><div class="field"><input id="jname" maxlength="18" placeholder="Tu nombre" autocomplete="off" aria-label="Tu nombre" value="${esc(nm)}"></div>
