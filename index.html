@@ -55,7 +55,7 @@ body.light .btn.go{color:#fff}
 </style>
 <main id="app">
 <header class="hero"><h1 class="logo"><span>Sin</span><span class="cens">Filtro</span></h1>
-<p class="tag">Una baraja para tres o más adultos, con modo pareja para dos. El teléfono muestra la tarjeta; lo demás lo ponen ustedes.</p></header>
+<p class="tag">Preguntas sin vergüenza para tres o más. Con modo pareja.</p></header>
 </main>
 
 <style>
@@ -155,6 +155,98 @@ button.opt{text-align:left;width:100%;color:var(--paperink)}
 .pl .ic{width:38px;height:38px}
 .err{color:var(--hot);font-size:.9rem;font-weight:600}
 .field input.cd{text-transform:uppercase;letter-spacing:.14em;font-weight:700}
+
+/* ---------- rediseño: se ve como un juego y cabe en una pantalla ---------- */
+:root{--edge:#0a080e;--hotd:#b3243a}
+body.light{--edge:#c4b9a6;--hotd:#a51f33}
+html,body{overflow:hidden;overscroll-behavior:none}
+body{background:radial-gradient(110% 55% at 100% 0,color-mix(in srgb,#8b5cff 22%,transparent),transparent 62%),radial-gradient(90% 45% at 0 100%,color-mix(in srgb,var(--hot) 20%,transparent),transparent 62%),var(--ink);user-select:none;-webkit-user-select:none}
+input{user-select:text;-webkit-user-select:text}
+#app{height:100vh;height:100dvh;min-height:0;overflow:hidden;gap:12px;padding:14px 16px calc(14px + env(safe-area-inset-bottom))}
+.i{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ic .i{width:22px;height:22px}
+.hero{padding-top:0;display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.logo{font-size:clamp(2.7rem,15.5vw,4.3rem);line-height:.95;flex-direction:row;flex-wrap:wrap;gap:0 .2em}
+.tag{margin-top:6px;font-size:.9rem;max-width:none}
+.btn{border:0;min-height:52px;border-radius:16px;box-shadow:0 4px 0 var(--edge),inset 0 0 0 1px var(--line);transition:transform .07s,box-shadow .07s;margin-bottom:4px}
+.btn:active:not(:disabled),.gt:active,.ic:active{transform:translateY(3px);box-shadow:0 1px 0 var(--edge),inset 0 0 0 1px var(--line)}
+.btn.go{box-shadow:0 4px 0 var(--hotd);font-family:var(--display);font-weight:400;text-transform:uppercase;letter-spacing:.05em;font-size:1.25rem}
+.btn.go:active:not(:disabled){box-shadow:0 1px 0 var(--hotd)}
+.btn.xl{min-height:66px;font-size:1.8rem;gap:12px}
+.btn small{font-family:var(--body);font-size:.8rem;opacity:.75;font-weight:700;letter-spacing:0}
+.btn.sm{min-height:46px}
+.ic{box-shadow:0 3px 0 var(--edge);border-radius:14px}
+.stack{gap:8px}
+.duo2{display:grid;grid-template-columns:1.7fr 1fr;gap:8px}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.btn.col{flex-direction:column;gap:3px;font-size:.78rem;padding:6px 4px;min-height:58px}
+.btn.col .i{width:22px;height:22px}
+.frow{display:flex;gap:8px}.frow .btn{flex:1}.frow .go{flex:1.6}
+.gsec{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px}
+.ggrid{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:minmax(36px,60px);align-content:start;gap:8px 7px;overflow-y:auto;padding-bottom:4px}
+.gt{flex-direction:row;align-items:center;justify-content:flex-start;gap:6px;min-height:0;padding:4px 6px 4px 7px;border-radius:13px;background:var(--gc);color:#14111a;box-shadow:0 3px 0 color-mix(in srgb,var(--gc) 60%,#000);transition:transform .07s}
+.gt::before{display:none}
+.gt b{font-size:.74rem;letter-spacing:-.015em;line-height:1.08;font-weight:700;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;text-wrap:balance}
+.gt .i{width:20px;height:20px}
+.tri:has(>:nth-child(2):last-child){grid-template-columns:1fr 1fr}
+.gt.off{background:var(--panel);color:var(--mute);box-shadow:inset 0 0 0 1px var(--line)}
+.gt.all,.gt.th{--gc:var(--text);color:var(--ink)}
+.gt.th.off{color:var(--mute)}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;background:var(--panel);padding:5px;border-radius:17px;box-shadow:inset 0 0 0 1px var(--line)}
+.tab{display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 2px 6px;border-radius:12px;font-size:.7rem;font-weight:700;color:var(--mute);position:relative}
+.tab .i{width:20px;height:20px}
+.tab.on{background:var(--text);color:var(--ink)}
+.tab em{position:absolute;top:2px;left:calc(50% + 8px);font-style:normal;font-size:.62rem;background:var(--hot);color:#1a0508;border-radius:999px;min-width:17px;height:17px;display:grid;place-items:center;padding:0 4px}
+.tab em.z{background:var(--line);color:var(--mute)}
+.pane{flex:1;min-height:0;display:flex;flex-direction:column;gap:14px;overflow-y:auto}
+.sec{gap:8px}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}
+.seg .chip{justify-content:center;border-radius:12px;padding:4px 6px;min-height:44px;text-align:center;line-height:1.1;font-size:.82rem}
+.chip.colc{flex-direction:column;gap:3px;min-height:54px}
+.fl{display:flex}.fl .i{width:13px;height:13px;fill:currentColor;stroke:none}
+.chip .i{width:17px;height:17px}
+.foot{position:static;background:none;padding:0;gap:8px}
+.play{gap:12px}
+.bar{height:7px;border-radius:4px}.bar i{background:var(--hot);border-radius:4px}
+.deckw{flex:1;min-height:0;display:flex;position:relative;margin:0 5px 8px}
+.deckw::before,.deckw::after{content:"";position:absolute;inset:0;border-radius:22px;background:var(--paper)}
+.deckw::before{transform:rotate(-2.3deg) translateY(5px);opacity:.25}
+.deckw::after{transform:rotate(1.7deg) translateY(7px);opacity:.5}
+.card{position:relative;z-index:1;min-height:0;width:100%;box-shadow:0 12px 30px #0007}
+@keyframes in{from{transform:translateX(46px) rotate(5deg) scale(.96);opacity:0}}
+@keyframes inb{from{transform:translateX(-46px) rotate(-5deg) scale(.96);opacity:0}}
+.band{padding:10px 16px}
+.band .i{width:24px;height:24px}
+.band b{flex:1}
+.lvl{display:flex;gap:1px;flex:none}
+.lvl .i{width:15px;height:15px;stroke:none;fill:currentColor;opacity:.22}
+.lvl .f{opacity:1}
+.ctl{grid-template-columns:50px auto 50px minmax(0,1fr);gap:7px}
+.ctl .go{font-size:1.15rem;gap:4px}
+.ctl .ic{height:52px;margin-bottom:4px}
+.ctl .btn{padding:0 12px;min-width:0}
+.sheet>div{gap:14px;box-shadow:0 -10px 40px #0008}
+.endh{display:flex;align-items:center;gap:12px}
+.endh .i{width:46px;height:46px;color:#ffcf4a}
+.endh h2{font-size:2.1rem;line-height:1}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stats div{background:var(--panel);border-radius:14px;padding:10px 6px;text-align:center;box-shadow:inset 0 0 0 1px var(--line)}
+.stats b{display:block;font-family:var(--display);font-size:2rem;line-height:1.05;font-weight:400}
+.stats small{color:var(--mute);font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;font-weight:700}
+.grow{flex:1;min-height:0}
+.scroll{overflow-y:auto;min-height:0;flex:1;display:flex;flex-direction:column;gap:8px}
+.fav{flex:none}
+.fav .i{width:22px;height:22px;color:var(--gc);margin-top:2px}
+.lob{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;min-height:0}
+.lob>.i{width:64px;height:64px;color:var(--hot)}
+.lob .row{justify-content:center}
+.qr{width:min(180px,46vw);height:min(180px,46vw)}
+.code{font-size:3rem}
+.ggrid.tg{flex:none;grid-auto-rows:44px}
+.gt b{hyphens:auto;overflow-wrap:anywhere}
+@media (max-width:380px){.gt .i{width:17px;height:17px}.gt{gap:5px;padding:4px 5px}.gt b{font-size:.7rem}}
+@media (max-height:700px){:root{--qs:.84}.ggrid.tg{grid-auto-rows:36px}.chip.colc{min-height:46px}.seg .chip{min-height:38px}.pane{gap:9px}.sec{gap:6px}.opt{padding:9px 12px;font-size:1rem}.cbody{padding:14px 16px 12px;gap:10px}.how{font-size:.8rem;padding-top:8px}.sheet>div{gap:10px;padding-top:14px}.sheet .note{display:none}.band{padding:8px 14px}.tab{padding:5px 2px 4px}.top h2{font-size:1.5rem}.cbody{gap:8px}.ic{width:40px;height:40px}}
+@media (max-height:620px){#app{gap:8px;padding-top:10px}.btn.xl{min-height:54px;font-size:1.5rem}.tag{display:none}.btn.col{min-height:50px}}
 </style>
 
 <script>
@@ -3220,40 +3312,97 @@ const $=document.getElementById('app');
 const esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
 const svg=p=>`<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
 const I={back:svg('<path d="M15 5l-7 7 7 7"/>'),next:svg('<path d="M9 5l7 7-7 7"/>'),skip:svg('<path d="M5 5l8 7-8 7zM18 5v14"/>'),heart:svg('<path d="M12 20s-7-4.6-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.400-7 10-7 10z"/>'),menu:svg('<path d="M9 5v14M15 5v14"/>'),x:svg('<path d="M6 6l12 12M18 6L6 18"/>')};
+/* iconos propios: trazos simples en una retícula de 24 */
+const sv=p=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
+const IC={
+prob:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3"/>',
+nunca:'<circle cx="12" cy="12" r="9"/><path d="M5.7 5.7l12.600 12.600"/>',
+pref:'<path d="M12 21v-7M12 14L6 8V3.500M12 14l6-6V3.500M3.500 6L6 3.500 8.500 6M15.500 6L18 3.500 20.500 6"/>',
+inc:'<path d="M4 4.500h16v11.500H10.500L5.500 20v-4H4z"/><path d="M9.800 8.700a2.300 2.300 0 113.400 2c-.8.400-1.200.900-1.200 1.500M12 14.200v.01"/>',
+dil:'<path d="M12 4v16M7.500 20h9M5 7.500h14M5 7.500L2.500 13a2.700 2.700 0 005 0zM19 7.500L16.500 13a2.700 2.700 0 005 0z"/>',
+dos:'<path d="M3 6l2 2 3-3.500M3 12.500l2 2 3-3.500M3.500 17.500l3.500 3.500M7 17.500L3.500 21M12 6.500h9M12 12.500h9M12 19h9"/>',
+flag:'<path d="M5 21.500V3.500M5 4h13l-3 4.500 3 4.500H5"/>',
+diez:'<path d="M3.500 17a8.500 8.500 0 0117 0"/><path d="M12 17l4.500-6"/><circle cx="12" cy="17" r="1.300"/><path d="M12 8.500v1.500M6 12l1.200.900"/>',
+opi:'<path d="M3.500 10v4h3l7 4.500v-13L6.500 10zM17 9a4.200 4.200 0 010 6M19.500 6.500a8 8 0 010 11"/>',
+perd:'<path d="M12 20.500S4.500 16 4.500 10A4.200 4.200 0 0112 7.300 4.200 4.200 0 0119.500 10c0 6-7.500 10.500-7.500 10.500z"/><path d="M12 7.500l-2 3.500 3.500 1.500-1.800 3.500"/>',
+conoce:'<path d="M1.500 12S5.500 5.500 12 5.500 22.500 12 22.500 12 18.500 18.500 12 18.500 1.500 12 1.500 12z"/><circle cx="12" cy="12" r="3"/>',
+rank:'<path d="M2 20.500h20M3.500 20.500v-6h5.500v6M9 20.500V7.500h6v13M15 20.500v-9h5.500v9"/>',
+conf:'<path d="M3 7.500c3-2 6-2 9 0 3-2 6-2 9 0 0 6.500-3 10-5.500 10-1.500 0-2.500-1.600-3.500-1.600S10 17.500 8.500 17.500C6 17.500 3 14 3 7.500z"/><path d="M6.800 11.200h3M14.200 11.200h3"/>',
+cuantos:'<path d="M5 4.500v15M9 4.500v15M13 4.500v15M17 4.500v15M2.500 16.500L20.500 7.500"/>',
+frase:'<path d="M3.500 20.500l1-4.500L15.500 5l3.500 3.500L8 19.500zM13 7.500l3.500 3.500"/><path d="M13.500 20.500h.01M17.500 20.500h.01M21.500 20.500h.01"/>',
+may:'<circle cx="12" cy="12" r="9"/><path d="M12 3v9l7.300 5.300"/>',
+duo:'<circle cx="8.500" cy="12" r="6"/><circle cx="15.500" cy="12" r="6"/>',
+c_h:'<circle cx="12" cy="12" r="9"/><path d="M8 14s1.500 2.500 4 2.500 4-2.500 4-2.500M9 9.500v.01M15 9.500v.01"/>',
+c_p:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/>',
+c_r:'<path d="M12 20.500S4.500 16 4.500 10A4.200 4.200 0 0112 7.300 4.200 4.200 0 0119.500 10c0 6-7.500 10.500-7.500 10.500z"/>',
+c_x:'<path d="M12 2.500c1 4 5.500 6 5.500 11a5.500 5.500 0 01-11 0c0-2.200 1-3.500 2-4.500.5 1.500 1.200 2.200 2.200 2.200 0-3.200-1-5.200 1.300-8.700z"/>',
+c_e:'<circle cx="12" cy="12" r="9"/><path d="M15.800 8.200l-2.300 5.300-5.300 2.300 2.300-5.300z"/>',
+c_a:'<circle cx="9" cy="8" r="3.500"/><path d="M2.500 20a6.500 6.500 0 0113 0M16 4.800a3.500 3.500 0 010 6.400M18 14.300a6.500 6.500 0 013.500 5.700"/>',
+c_c:'<path d="M13 2L5 14h6l-1 8 9-12h-6z"/>',
+c_d:'<path d="M20.500 14.500A8.500 8.500 0 019.500 3.500a8.500 8.500 0 1011 11z"/>',
+c_t:'<path d="M3 8h18v11.500H3zM9 8V4.500h6V8M3 13h18"/>',
+c_f:'<path d="M3.500 11.500L12 4l8.500 7.500M6 10v10h12V10M10 20v-5.500h4V20"/>',
+c_n:'<ellipse cx="12" cy="9.500" rx="6" ry="6.500"/><path d="M12 16c0 2.200-2 2.200-2 5"/>',
+c_v:'<path d="M2.500 12.500L21.500 4l-6.500 17-3.500-7z"/><path d="M11.500 14l10-10"/>',
+play:'<path d="M7 4.500v15l12.500-7.500z" fill="currentColor"/>',
+wifi:'<path d="M2 9a15 15 0 0120 0M5.500 12.700a10 10 0 0113 0M9 16.200a5 5 0 016 0M12 19.500v.01"/>',
+heart:'<path d="M12 20.500S4.500 16 4.500 10A4.200 4.200 0 0112 7.300 4.200 4.200 0 0119.500 10c0 6-7.500 10.500-7.500 10.500z"/>',
+gear:'<path d="M4 7h9M18 7h2M4 17h2M11 17h9"/><circle cx="15.500" cy="7" r="2.500"/><circle cx="8.500" cy="17" r="2.500"/>',
+users:'<circle cx="9" cy="8" r="3.500"/><path d="M2.500 20a6.500 6.500 0 0113 0M16 4.800a3.500 3.500 0 010 6.400M18 14.300a6.500 6.500 0 013.500 5.700"/>',
+cards:'<rect x="8" y="3.500" width="12" height="16" rx="2.500"/><path d="M5 7v11a3 3 0 003 3h8"/>',
+trophy:'<path d="M8 3.500h8V9a4 4 0 01-8 0zM8 5.500H4.500A3.500 3.500 0 008 10M16 5.500h3.500A3.500 3.500 0 0116 10M12 13v4M8.500 20.500h7M10 17h4"/>',
+plus:'<path d="M12 5v14M5 12h14"/>',
+next:'<path d="M9 5l7 7-7 7"/>',
+skip:'<path d="M5 5l8 7-8 7zM18 5v14"/>',
+medal:'<circle cx="12" cy="14.500" r="5.500"/><path d="M8.500 10L6 3h4l2 4.500L14 3h4l-2.500 7"/>',
+sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/>',
+vol:'<path d="M4 10v4h3l5 4V6l-5 4zM16 9a4.200 4.200 0 010 6"/>',
+vib:'<rect x="8" y="3.500" width="8" height="17" rx="2"/><path d="M4 9v6M20 9v6"/>'
+};
+for(const k in IC)IC[k]=IC[k].replace(/(\.\d)00/g,'$1');
+const ico=k=>sv(IC[k]||'');
+const flame=sv(IC.c_x);
+/* nombres cortos para las fichas */
+const SN={prob:'Más probable',nunca:'Yo nunca',pref:'¿Qué prefieres?',inc:'Incómodas',dil:'Dilema moral',dos:'2 verdades, 1 mentira',flag:'Red o green flag',diez:'Del 1 al 10',opi:'Opiniones',perd:'¿Lo perdonas?',conoce:'¿Me conoces?',rank:'El ranking',conf:'Confesiones',cuantos:'¿Cuántos de aquí?',frase:'Termina la frase',may:'Mayoría',duo:'Para dos'};
+let stab=0;
 const chip=(a,v,on,label,cls='',st='')=>`<button class="chip ${cls} ${on?'on':''}" data-a="${a}" data-v="${v}" aria-pressed="${!!on}" ${st}>${label}</button>`;
-function filters(){const c=S.cfg;return `
- <div class="sec"><span class="lbl">Intensidad</span><div class="row">${[1,2,3,4].map(l=>chip('lv',l,c.lv[l],`<i>${l}</i>${LV[l]}`)).join('')}</div></div>
- <div class="sec"><span class="lbl">Contenido +18</span><div class="row">${AD.map((n,k)=>chip('adult',k,c.adult===k,n)).join('')}</div>
- <p class="note">Sugerente es atrevido sin lenguaje explícito. Explícito incluye preguntas sexuales directas.</p></div>
- <div class="sec"><span class="lbl">Votos en el móvil (online)</span><div class="row">${chip('anon',1,c.anon,'Votos anónimos')}</div>
- <p class="note">Al revelar se ve cuántos votos tiene cada opción, pero no quién votó qué.</p></div>`}
-function prefs(){const u=S.ui;return `<div class="sec"><span class="lbl">Ajustes</span><div class="row">${chip('ui','light',u.light,'Tema claro')}${chip('ui','sound',u.sound,'Sonidos')}${chip('ui','vib',u.vib,'Vibración')}</div></div>`}
+function lvAd(){const c=S.cfg;return `
+ <div class="sec"><span class="lbl">Intensidad</span><div class="seg">${[1,2,3,4].map(l=>chip('lv',l,c.lv[l],`<span class="fl">${flame.repeat(l)}</span>${LV[l]}`,'colc')).join('')}</div></div>
+ <div class="sec"><span class="lbl">Contenido +18</span><div class="seg">${AD.map((n,k)=>chip('adult',k,c.adult===k,n)).join('')}</div>
+ ${c.cats.x&&!c.adult?'<p class="note">El tema Picante necesita activar +18.</p>':c.adult?`<p class="note">${c.adult===1?'Atrevido, sin lenguaje explícito.':'Incluye preguntas sexuales directas.'}</p>`:''}</div>`}
+function anonSec(){return `<div class="sec"><span class="lbl">Votos en el móvil (online)</span><div class="seg">${chip('anon',1,S.cfg.anon,'Votos anónimos: se ve cuántos, no quién')}</div></div>`}
+function filters(){return lvAd()+anonSec()}
+function prefs(){const u=S.ui;return `<div class="sec"><span class="lbl">Ajustes</span><div class="seg">${chip('ui','light',u.light,ico('sun')+'Claro')}${chip('ui','sound',u.sound,ico('vol')+'Sonido')}${chip('ui','vib',u.vib,ico('vib')+'Vibrar')}</div></div>`}
 function home(){const n=S.ses&&S.ses.idx<S.ses.deck.length;
- return `<header class="hero"><h1 class="logo"><span>Sin</span><span class="cens">Filtro</span></h1>
- <p class="tag">Una baraja para tres o más adultos, con modo pareja para dos. El teléfono muestra la tarjeta; lo demás lo ponen ustedes.</p></header>
- <div class="stack">${n?`<button class="btn go" data-a="resume">Continuar partida · ${S.ses.idx+1} de ${S.ses.deck.length}</button>`:''}
- ${n&&!NET?`<button class="btn" data-a="reopen">${lastRoom()?'Continuar online · sala '+lastRoom():'Continuar esta partida online'}</button>`:''}
- <button class="btn ${n?'':'go'}" data-a="setup" data-v="">Partida nueva con todos los juegos</button>
- <button class="btn" data-a="favs">Favoritas (${S.favs.length})</button>
- ${NET?'':'<button class="btn" data-a="online">Jugar online: cada uno en su móvil</button>'}</div>
- <section class="sec"><span class="lbl">Los juegos</span><div class="games">${Object.keys(G).map(g=>
- `<button class="gt" style="--gc:${G[g].c}" data-a="setup" data-v="${g}"><b>${G[g].n}</b><small>${g==='duo'?'Modo pareja · ':''}${CARDS.filter(c=>c.g===g).length} tarjetas</small></button>`).join('')}</div>
- ${prefs()}<p class="note">Prototipo con ${CARDS.length} tarjetas originales. Todo se guarda solo en este dispositivo. El modo online solo envía la tarjeta en pantalla y los nombres.</p></section>`}
+ return `<header class="hero"><div><h1 class="logo"><span>Sin</span><span class="cens">Filtro</span></h1>
+ <p class="tag">Preguntas sin vergüenza para tres o más. Con modo pareja.</p></div>
+ <button class="ic" data-a="opts" aria-label="Ajustes">${ico('gear')}</button></header>
+ <div class="stack">${n?`<div class="duo2"><button class="btn go" data-a="resume">${ico('play')}Continuar <small>${S.ses.idx+1}/${S.ses.deck.length}</small></button><button class="btn" data-a="setup" data-v="">${ico('plus')}Nueva</button></div>`
+ :`<button class="btn go xl" data-a="setup" data-v="">${ico('play')}Jugar</button>`}
+ <div class="tri"><button class="btn col" data-a="${NET?'room':'online'}">${ico('wifi')}<span>${NET?'Sala '+NET.code:'Online'}</span></button>
+ <button class="btn col" data-a="favs">${ico('heart')}<span>Favoritas · ${S.favs.length}</span></button>
+ <button class="btn col" data-a="pareja">${ico('duo')}<span>Modo pareja</span></button></div></div>
+ <section class="gsec"><span class="lbl">O elige un solo juego · ${CARDS.length} tarjetas</span><div class="ggrid">${Object.keys(G).map(g=>
+ `<button class="gt" style="--gc:${G[g].c}" data-a="setup" data-v="${g}" aria-label="${G[g].n}: ${CARDS.filter(c=>c.g===g).length} tarjetas">${ico(g)}<b>${SN[g]}</b></button>`).join('')}<button class="gt all" data-a="setup" data-v="">${ico('cards')}<b>Todos mezclados</b></button></div></section>`}
 function setup(){const c=S.cfg,all0=eligible(c).length,n=eligible(c,seenEx()).length,pok=c.duo?S.players.length===2:S.players.length>=3,ok=pok&&n>0;
+ const gl=Object.keys(G).filter(g=>gameOk(g,c.duo)),gon=gl.filter(g=>c.games[g]).length,con=Object.keys(CAT).filter(k=>c.cats[k]).length;
+ const tabs=[['users','Jugadores',S.players.length,pok],['cards','Juegos',gon,gon],['c_x','Temas',con,con],['gear','Partida','',1]];
+ const panes=[()=>`<div class="sec"><span class="lbl">Formato</span><div class="seg">${chip('duo','',!c.duo,ico('users')+'Grupo · 3 o más')}${chip('duo','1',c.duo,ico('duo')+'Pareja · 2')}</div>${c.duo?'<p class="note">Solo salen tarjetas que funcionan entre dos, más el juego «Para dos».</p>':''}</div>
+  <div class="sec"><span class="lbl">${c.duo?'Jugadores (exactamente 2)':'Jugadores (mínimo 3)'}</span>
+  <div class="field"><input id="pname" maxlength="18" placeholder="Nombre" autocomplete="off" aria-label="Nombre del jugador"><button class="btn sm go" data-a="addp" aria-label="Agregar jugador">${ico('plus')}</button></div>
+  <div class="row">${S.players.map((p,k)=>`<button class="chip on" data-a="delp" data-v="${k}" aria-label="Quitar a ${esc(p)}">${esc(p)} <i>✕</i></button>`).join('')||'<span class="note">Escribe un nombre y toca +. Online, cada móvil que entra se suma solo.</span>'}</div></div>`,
+  ()=>`<div class="ggrid">${gl.map(g=>`<button class="gt ${c.games[g]?'':'off'}" style="--gc:${G[g].c}" data-a="game" data-v="${g}" aria-pressed="${!!c.games[g]}" aria-label="${G[g].n}">${ico(g)}<b>${SN[g]}</b></button>`).join('')}</div>
+  <div class="seg"><button class="chip" data-a="allg" data-v="1">Todos</button><button class="chip" data-a="allg" data-v="">Ninguno</button></div>`,
+  ()=>`<div class="sec"><span class="lbl">Temas</span><div class="ggrid tg">${Object.keys(CAT).map(k=>`<button class="gt th ${c.cats[k]?'':'off'}" data-a="cat" data-v="${k}" aria-pressed="${!!c.cats[k]}">${ico('c_'+k)}<b>${CAT[k]}</b></button>`).join('')}</div></div>${lvAd()}`,
+  ()=>`<div class="sec"><span class="lbl">Orden de las tarjetas</span><div class="seg">${chip('mode','mix',c.mode==='mix','Mezclado')}${chip('mode','prog',c.mode==='prog','De suave a intenso')}</div></div>
+  <div class="sec"><span class="lbl">Duración</span><div class="seg">${[15,30,50,0].map(v=>chip('count',v,c.count===v,v?v+' tarjetas':'Hasta agotar')).join('')}</div></div>
+  <div class="sec"><span class="lbl">Repetidas</span><div class="seg">${chip('norep',1,c.noRep!==false,'No repetir las ya vistas')}${S.seen.length?`<button class="chip" data-a="forget">Olvidar las ${S.seen.length} vistas</button>`:''}</div>
+  <p class="note">Este dispositivo recuerda las tarjetas que ya salieron. Has visto ${S.seen.length} de ${CARDS.length}.</p></div>${anonSec()}`];
  return `<div class="top"><button class="ic" data-a="home" aria-label="Volver al inicio">${I.back}</button><h2>Partida nueva</h2></div>
- <div class="sec"><span class="lbl">Formato</span><div class="row">${chip('duo','',!c.duo,'Grupo (3 o más)')}${chip('duo','1',c.duo,'Modo pareja (2)')}</div>${c.duo?'<p class="note">Solo salen tarjetas que funcionan entre dos, más el juego «Para dos».</p>':''}</div>
- <div class="sec"><span class="lbl">${c.duo?'Jugadores (exactamente 2)':'Jugadores (mínimo 3)'}</span><div class="row">${S.players.map((p,k)=>`<button class="chip on" data-a="delp" data-v="${k}" aria-label="Quitar a ${esc(p)}">${esc(p)} <i>✕</i></button>`).join('')}</div>
- <div class="field"><input id="pname" maxlength="18" placeholder="Nombre" autocomplete="off" aria-label="Nombre del jugador"><button class="btn sm" data-a="addp">Agregar</button></div></div>
- <div class="sec"><span class="lbl">Orden de las tarjetas</span><div class="row">${chip('mode','mix',c.mode==='mix','Mezclado')}${chip('mode','prog',c.mode==='prog','Progresivo: de suave a intenso')}</div></div>
- <div class="sec"><span class="lbl">Juegos</span><div class="row">${Object.keys(G).filter(g=>gameOk(g,c.duo)).map(g=>chip('game',g,c.games[g],G[g].n,'g',`style="--gc:${G[g].c}"`)).join('')}</div>
- <div class="row"><button class="chip" data-a="allg" data-v="1">Todos</button><button class="chip" data-a="allg" data-v="">Ninguno</button></div></div>
- <div class="sec"><span class="lbl">Temas</span><div class="row">${Object.keys(CAT).map(k=>chip('cat',k,c.cats[k],CAT[k])).join('')}</div></div>
- ${filters()}
- <div class="sec"><span class="lbl">Duración</span><div class="row">${[15,30,50,0].map(v=>chip('count',v,c.count===v,v?v+' tarjetas':'Hasta agotar')).join('')}</div></div>
- <div class="sec"><span class="lbl">Repetidas</span><div class="row">${chip('norep',1,c.noRep!==false,'No repetir las ya vistas')}${S.seen.length?`<button class="chip" data-a="forget">Olvidar las ${S.seen.length} vistas</button>`:''}</div>
- <p class="note">Este dispositivo recuerda las tarjetas que ya salieron, también en partidas anteriores. Has visto ${S.seen.length} de ${CARDS.length}.</p></div>
+ <div class="tabs" role="tablist">${tabs.map((t,k)=>`<button class="tab ${stab===k?'on':''}" role="tab" aria-selected="${stab===k}" data-a="stab" data-v="${k}">${ico(t[0])}${t[1]}${t[2]===''?'':`<em class="${t[3]?'':'z'}">${t[2]}</em>`}</button>`).join('')}</div>
+ <div class="pane scroll">${panes[stab]()}</div>
  <div class="foot"><p class="note">${n} tarjetas ${all0>n?'nuevas ':''}cumplen estos filtros${all0>n?' ('+(all0-n)+' ya vistas no saldrán)':''}${!n&&all0?'. Ya las viste todas: toca «Olvidar las vistas» o cambia los filtros':''}${pok?'':c.duo?'. El modo pareja es para dos jugadores exactos':'. Faltan jugadores'}${c.cats.x&&!c.adult?'. El tema Picante necesita activar +18':''}.</p>
- <button class="btn go" data-a="start" ${ok?'':'disabled'}>Empezar</button></div>`}
+ <div class="frow">${stab<3?`<button class="btn" data-a="snext">Siguiente${ico('next')}</button>`:''}<button class="btn go" data-a="start" ${ok?'':'disabled'}>${ico('play')}Empezar</button></div></div>`}
 function play(){const s=S.ses;if(s.idx>=s.deck.length)return end();
  const e=s.deck[s.idx],c=BY[e.i],g=G[c.g],fav=S.favs.includes(c.id);
  if(!guest()&&!S.seen.includes(c.id)){S.seen.push(c.id);save()}
@@ -3263,48 +3412,50 @@ function play(){const s=S.ses;if(s.idx>=s.deck.length)return end();
  let q;
  if(c.o&&V)q=`<div class="stack" style="margin:auto 0">${[0,1].map(k=>`<button class="opt ${V.mine==k?'on':''}" data-a="vote" data-v="${k}" ${V.rev?'disabled':''}>${vt?`<em>${vt.c[k]||0}</em>`:''}${esc(c.o[k])}</button>`).join('<div class="or">o</div>')}</div>`;
  else if(c.o)q=`<div class="stack" style="margin:auto 0"><div class="opt">${esc(c.o[0])}</div><div class="or">o</div><div class="opt">${esc(c.o[1])}</div></div>`;
- else if(c.m&&!V)q=`<p class="q" style="font-size:${fs}rem">${esc(c.x)}</p><div class="stack">${c.m.map((o,k)=>`<div class="opt"><em style="float:left;margin:0 10px 0 0">${k+1}</em>${esc(o)}</div>`).join('')}</div>`;
- else q=`<p class="q" style="font-size:${fs}rem">${sub(text(c))}</p>`;
+ else if(c.m&&!V)q=`<p class="q" style="font-size:calc(${fs}rem*var(--qs,1))">${esc(c.x)}</p><div class="stack">${c.m.map((o,k)=>`<div class="opt"><em style="float:left;margin:0 10px 0 0">${k+1}</em>${esc(o)}</div>`).join('')}</div>`;
+ else q=`<p class="q" style="font-size:calc(${fs}rem*var(--qs,1))">${sub(text(c))}</p>`;
  let extra='';
  if(c.g==='prob'||c.g==='flag'||c.g==='diez'||c.g==='may')extra=`<button class="cbtn" data-a="count">Contar 3, 2, 1</button>`;
  if(V)extra=voteBox(c,V,vt,e);
  if(c.tw)extra+=twist?`<p class="twist">${esc(c.tw)}</p>`:`<button class="cbtn" data-a="twist">${g.tw}</button>`;
  return `<div class="play"><div class="top"><button class="ic" data-a="sheet" aria-label="Pausa y ajustes">${I.menu}</button>
- <div class="prog"><span>Tarjeta ${s.idx+1} de ${s.deck.length}</span><div class="bar"><i style="width:${(s.idx+1)/s.deck.length*100}%"></i></div></div></div>
- <article class="card ${dir}" id="card" data-k="${s.idx}:${c.id}" style="--gc:${g.c}"><div class="band"><b>${g.n}</b><span class="dots" title="Intensidad ${c.l}: ${LV[c.l]}">${[1,2,3,4].map(l=>`<i class="${l<=c.l?'f':''}"></i>`).join('')}</span></div>
+ <div class="prog"><span>Tarjeta <b>${s.idx+1}</b> de ${s.deck.length}</span><div class="bar"><i style="width:${(s.idx+1)/s.deck.length*100}%"></i></div></div></div>
+ <div class="deckw"><article class="card ${dir}" id="card" data-k="${s.idx}:${c.id}" style="--gc:${g.c}"><div class="band">${ico(c.g)}<b>${g.n}</b><span class="lvl" title="Intensidad ${c.l}: ${LV[c.l]}">${[1,2,3,4].map(l=>flame.replace('class="i"','class="i '+(l<=c.l?'f':'')+'"')).join('')}</span></div>
  <div class="cbody"><span class="meta">${c.cats.map(k=>CAT[k]).join(' · ')}${c.a?' · +18':''}</span>
- ${e.p?`<p class="who"><small>${g.t}</small>${esc(e.p)}</p>`:''}${q}${extra}<p class="how">${V?VG[c.g].i:g.i}</p></div></article>
+ ${e.p?`<p class="who"><small>${g.t}</small>${esc(e.p)}</p>`:''}${q}${extra}<p class="how">${V?VG[c.g].i:g.i}</p></div></article></div>
  <div class="ctl"><button class="ic" data-a="prev" aria-label="Tarjeta anterior" ${s.idx?'':'disabled style="opacity:.35"'}>${I.back}</button>
- <button class="btn" data-a="skip">Omitir</button>
+ <button class="btn" data-a="skip">${ico('skip')}Omitir</button>
  <button class="ic ${fav?'on':''}" data-a="fav" aria-label="${fav?'Quitar de favoritas':'Guardar como favorita'}" aria-pressed="${fav}">${I.heart}</button>
- <button class="btn go" data-a="next">Siguiente</button></div></div>
+ <button class="btn go" data-a="next">Siguiente${ico('next')}</button></div></div>
  ${sheet&&guest()?`<div class="sheet" data-a="sheetbg"><div><div class="top"><h2>Pausa</h2><button class="ic" data-a="apply" aria-label="Cerrar">${I.x}</button></div>
  ${prefs()}<p class="note">Los filtros y la duración los elige quien creó la sala.</p>
  <div class="stack"><button class="btn go" data-a="apply">Seguir jugando</button><button class="btn" data-a="leave">Salir de la sala</button></div></div></div>`:''}
  ${sheet&&!guest()?`<div class="sheet" data-a="sheetbg"><div><div class="top"><h2>Pausa</h2><button class="ic" data-a="apply" aria-label="Cerrar">${I.x}</button></div>
  ${filters()}${prefs()}<p class="note">Quedan ${eligible(S.cfg,s.deck.slice(0,s.idx+1).map(x=>x.i).concat(s.skip,seenEx())).length} tarjetas nuevas con estos filtros. Las que ya salieron no se repiten.</p>
- <div class="stack"><button class="btn go" data-a="apply">Seguir jugando</button>${NET?'':`<button class="btn" data-a="reopen">${lastRoom()?'Seguir online · sala '+lastRoom():'Seguir esta partida online'}</button>`}<button class="btn" data-a="home">Salir al inicio (la partida queda guardada)</button><button class="btn" data-a="finish">Terminar partida</button></div></div></div>`:''}`}
-function end(){const s=S.ses;return `<div class="top"><h2>Fin de la baraja</h2></div>
- <p class="big">${s.deck.length}<br>tarjetas</p><p class="tag">${s.skip.length} omitidas · ${S.favs.length} favoritas guardadas. Lo que se dijo en la mesa no quedó registrado en ningún lado.</p>
- ${(()=>{const aw=guest()?(RS&&RS.play&&RS.play.aw)||[]:awards();return aw.length?`<section class="sec"><span class="lbl">Los premios de la noche</span>${aw.map(a=>`<div class="fav" style="--gc:${a.c}"><p><small>${esc(a.t)}</small>${esc(a.w)}</p></div>`).join('')}</section>`:''})()}
- ${guest()?`<div class="stack" style="margin-top:auto"><p class="note">Quien creó la sala decide si hay otra ronda.</p><button class="btn" data-a="leave">Salir de la sala</button></div>`:`<div class="stack" style="margin-top:auto"><button class="btn go" data-a="again">Otra ronda sin repetir tarjetas</button><button class="btn" data-a="setup" data-v="keep">Cambiar la configuración</button><button class="btn" data-a="home">Inicio</button></div>`}`}
-function favs(){const f=S.favs.map(i=>BY[i]).filter(Boolean);
+ <div class="stack"><button class="btn go" data-a="apply">${ico('play')}Seguir jugando</button>
+ <div class="tri">${NET?'':`<button class="btn col" data-a="reopen">${ico('wifi')}<span>${lastRoom()?'Sala '+lastRoom():'Seguir online'}</span></button>`}<button class="btn col" data-a="home">${ico('c_f')}<span>Inicio (se guarda)</span></button><button class="btn col" data-a="finish">${ico('flag')}<span>Terminar</span></button></div></div></div></div>`:''}`}
+function end(){const s=S.ses,aw=guest()?(RS&&RS.play&&RS.play.aw)||[]:awards();
+ return `<div class="endh">${ico('trophy')}<h2>Fin de la baraja</h2></div>
+ <div class="stats"><div><b>${s.deck.length}</b><small>tarjetas</small></div><div><b>${s.skip.length}</b><small>omitidas</small></div><div><b>${S.favs.length}</b><small>favoritas</small></div></div>
+ ${aw.length?`<section class="sec grow"><span class="lbl">Los premios de la noche</span><div class="scroll">${aw.map(a=>`<div class="fav" style="--gc:${a.c}">${ico('medal')}<p><small>${esc(a.t)}</small>${esc(a.w)}</p></div>`).join('')}</div></section>`:'<p class="tag" style="flex:1">Lo que se dijo en la mesa no quedó registrado en ningún lado. Online, aquí salen los premios de la noche.</p>'}
+ ${guest()?`<div class="stack"><p class="note">Quien creó la sala decide si hay otra ronda.</p><button class="btn" data-a="leave">Salir de la sala</button></div>`:`<div class="stack"><button class="btn go" data-a="again">${ico('play')}Otra ronda</button><div class="frow"><button class="btn" data-a="setup" data-v="keep">${ico('gear')}Configurar</button><button class="btn" data-a="home">Inicio</button></div></div>`}`}
+function favs(){const f=S.favs.map(i=>BY[i]).filter(Boolean),min=S.cfg.duo?2:3;
  return `<div class="top"><button class="ic" data-a="home" aria-label="Volver al inicio">${I.back}</button><h2>Favoritas</h2></div>
- ${f.length?f.map(c=>`<div class="fav" style="--gc:${G[c.g].c}"><p><small>${G[c.g].n}</small>${esc(text(c)).replace('{j}','alguien')}</p><button class="ic" data-a="unfav" data-v="${c.id}" aria-label="Quitar de favoritas">${I.x}</button></div>`).join('')
- :'<p class="tag">Todavía no hay favoritas. Durante la partida, toca el corazón para guardar una tarjeta.</p>'}
- <div class="foot">${S.players.length<(S.cfg.duo?2:3)?'<p class="note">Agrega al menos tres jugadores en una partida nueva para jugar con tus favoritas.</p>':''}
- <button class="btn go" data-a="playfavs" ${f.length&&S.players.length>=(S.cfg.duo?2:3)?'':'disabled'}>Jugar solo con favoritas</button></div>`}
+ <div class="scroll">${f.length?f.map(c=>`<div class="fav" style="--gc:${G[c.g].c}">${ico(c.g)}<p><small>${G[c.g].n}</small>${esc(text(c)).replace('{j}','alguien')}</p><button class="ic" data-a="unfav" data-v="${c.id}" aria-label="Quitar de favoritas">${I.x}</button></div>`).join('')
+ :'<p class="tag">Todavía no hay favoritas. Durante la partida, toca el corazón para guardar una tarjeta.</p>'}</div>
+ <div class="foot">${S.players.length<min?'<p class="note">Agrega jugadores en una partida nueva para jugar con tus favoritas.</p>':''}
+ <button class="btn go" data-a="playfavs" ${f.length&&S.players.length>=min?'':'disabled'}>${ico('play')}Jugar solo favoritas</button></div>`}
 function render(){document.body.classList&&document.body.classList.toggle('light',!!S.ui.light);
  if(guest())guestView();
  const v=view,q=x=>document.querySelector&&document.querySelector(x),cb=q('.cbody'),sh=q('.sheet>div'),card=q('#card'),ae=document.activeElement,ins={};
  /* al redibujar la misma pantalla (llega un jugador, un voto…) se conserva el desplazamiento, el foco y lo escrito */
- const keep={y:window.scrollY||0,cb:cb&&cb.scrollTop,ck:card&&card.dataset.k,sh:sh&&sh.scrollTop,sk:nsheet||sheet,f:ae&&ae.id};
+ const keep={y:window.scrollY||0,cb:cb&&cb.scrollTop,ck:card&&card.dataset.k,sh:sh&&sh.scrollTop,sk:nsheet||sheet,f:ae&&ae.id,sc:q('.scroll')&&q('.scroll').scrollTop,st:stab};
  if(document.querySelectorAll)document.querySelectorAll('input[id]').forEach(i=>ins[i.id]=[i.value,i.selectionStart,i.selectionEnd]);
  $.innerHTML=netbar()+({home,setup,play,favs,lobby})[view]()+netSheet();
  if(v!==lastView){if(v!=='play')window.scrollTo&&window.scrollTo(0,0)}
  else if(document.querySelectorAll){
   for(const id in ins){const i=document.getElementById(id);if(!i)continue;if(ins[id][0]&&!i.value)i.value=ins[id][0];if(keep.f===id){i.focus({preventScroll:true});try{i.setSelectionRange(ins[id][1],ins[id][2])}catch(e){}}}
-  const c2=q('#card'),b2=q('.cbody'),s2=q('.sheet>div');
+  const c2=q('#card'),b2=q('.cbody'),s2=q('.sheet>div'),s3=q('.scroll');if(s3&&keep.sc&&keep.st===stab)s3.scrollTop=keep.sc;
   if(b2&&c2&&keep.cb!=null&&c2.dataset.k===keep.ck)b2.scrollTop=keep.cb;
   if(s2&&keep.sh!=null&&(nsheet||sheet)===keep.sk)s2.scrollTop=keep.sh;
   if(Math.abs((window.scrollY||0)-keep.y)>1)window.scrollTo(0,keep.y)}
@@ -3317,8 +3468,9 @@ function addPlayer(){const i=document.getElementById('pname'),v=i.value.trim();i
 function go(n){if(guest()){netAct(n<0?'prev':'next');return}const s=S.ses;s.idx=Math.max(0,s.idx+n);dir=n<0?'b':'';twist=false;fx('next');save();render()}
 const A={
  home(){sheet=false;view='home'},favs(){view='favs'},resume(){view='play';dir=''},
- setup(v){if(v!=='keep'){S.cfg.games=v?Object.fromEntries(Object.keys(G).map(g=>[g,g===v])):all(G);if(v==='duo')S.cfg.duo=true;else if(NODUO.includes(v))S.cfg.duo=false}view='setup'},
- duo(v){S.cfg.duo=!!v},
+ setup(v){if(v!=='keep'){S.cfg.games=v?Object.fromEntries(Object.keys(G).map(g=>[g,g===v])):all(G);if(v==='duo')S.cfg.duo=true;else if(NODUO.includes(v))S.cfg.duo=false;stab=0}view='setup'},
+ duo(v){S.cfg.duo=!!v},stab(v){stab=+v;dir='x'},snext(){stab=Math.min(3,stab+1)},opts(){nsheet='opts'},
+ pareja(){S.cfg.games=all(G);S.cfg.duo=true;stab=0;view='setup'},
  addp:addPlayer,delp(v){S.players.splice(+v,1)},
  ui(v){S.ui[v]=!S.ui[v]},mode(v){S.cfg.mode=v},game(v){S.cfg.games[v]=!S.cfg.games[v]},allg(v){for(const g in G)S.cfg.games[g]=!!v},
  cat(v){S.cfg.cats[v]=!S.cfg.cats[v]},anon(){S.cfg.anon=!S.cfg.anon;dir='x'},lv(v){S.cfg.lv[v]=!S.cfg.lv[v]},adult(v){S.cfg.adult=+v},
@@ -3336,7 +3488,7 @@ const A={
  online(){nsheet='online';dir='x'},room(){nsheet=NET?'room':'online';dir='x'},nclose(){nsheet=null;dir='x'},
  host(){jn=document.getElementById('jname').value.trim();if(!jn){joinErr='Escribe tu nombre para poder votar.';return}joinErr='';
   try{localStorage.setItem(KEY+'-name',jn)}catch(e){}if(!S.players.includes(jn)&&S.players.length<12)S.players.push(jn);joinTurns(jn);netHost(makeCode(),jn);nsheet='room';dir='x'},
- reopen(){let n=NET?NET.name:'';try{n=n||localStorage.getItem(KEY+'-name')||''}catch(e){}
+ reopen(){let n=NET?NET.name:'';const ji=document.getElementById('jname');try{if(!n&&ji&&ji.value.trim()){n=ji.value.trim();localStorage.setItem(KEY+'-name',n)}n=n||localStorage.getItem(KEY+'-name')||''}catch(e){}
   if(!n){sheet=false;nsheet='online';joinErr='Escribe tu nombre y crea la sala.';return}
   if(!S.players.includes(n)&&S.players.length<12)S.players.push(n);joinTurns(n);
   netHost(lastRoom()||makeCode(),n,'resume');sheet=false;if(S.ses&&S.ses.idx<S.ses.deck.length){view='play';dir=''}nsheet='room'},
@@ -3690,7 +3842,7 @@ function qrSvg(t){if(qrc.t===t)return qrc.h;let h='';try{const q=qrcode(0,'M');q
 /* jugadores de la partida con su estado; quien lleva la sala puede quitar a quien se va */
 function plist(){const on=voters();return `<div class="sec"><span class="lbl">Jugadores</span><div class="plist">${S.players.map(n=>{const st=n===NET.name?'este móvil':on.includes(n)?'conectado':NET.seen&&NET.seen[n]?'desconectado':'sin móvil';
  return `<div class="pl"><i class="dot ${st==='desconectado'?'':st==='sin móvil'?'':'on'}" style="${st==='sin móvil'?'background:transparent;border:2px solid var(--line)':''}"></i><span>${esc(n)} <small>· ${st}</small></span>${n===NET.name?'':`<button class="ic" data-a="kick" data-v="${esc(n)}" aria-label="Quitar a ${esc(n)} de la partida">${I.x}</button>`}</div>`}).join('')}</div>
- <p class="note">Cada móvil que entra se suma a los jugadores. Quitar a alguien lo saca de los turnos que faltan${S.players.length?'':''}.</p></div>`}
+</div>`}
 function netbar(){if(!NET)return '';const n=Object.values(NET.peers||{}).filter(p=>p.name).length;
  const t=NET.st==='off'?'Sin conexión':NET.st==='wait'?(NET.role==='guest'&&NET.tries>3?'Esperando a quien creó la sala…':NET.ever||NET.role==='host'&&NET.room?'Reconectando…':'Conectando…'):NET.role==='host'?(n?n+(n===1?' móvil conectado':' móviles conectados'):'Esperando jugadores'):'Conectado';
  if(NET.note&&!NET.noteT){NET.noteT=setTimeout(()=>{if(NET){NET.note='';render()}},7000)}
@@ -3698,17 +3850,22 @@ function netbar(){if(!NET)return '';const n=Object.values(NET.peers||{}).filter(
  return `<button class="netbar" data-a="room"><i class="dot ${NET.st==='on'?'on':NET.st==='wait'?'wait':''}"></i><span>Sala <b>${NET.code}</b> · ${t}</span>${I.next}</button>`}
 function lobby(){const st=NET?NET.st:'off';
  return `<div class="top"><h2>Sala ${NET?NET.code:''}</h2></div>
- <p class="tag">${st==='on'?'Ya estás dentro. Cuando quien creó la sala empiece la partida, la tarjeta aparecerá aquí.':st==='off'?esc(NET&&NET.err||'Sin conexión.'):NET&&NET.tries>3?'Quien creó la sala no está conectado ahora mismo (quizá tiene el móvil bloqueado). Entrarás solo en cuanto vuelva.':'Conectando con la sala…'}</p>
- <div class="sec"><span class="lbl">Jugadores</span><div class="row">${S.players.map(p=>`<span class="chip ${NET&&p===NET.name?'on':''}">${esc(p)}</span>`).join('')||'<span class="note">Todavía nadie.</span>'}</div></div>
- <p class="note">Todos ven la misma tarjeta. Cualquiera puede pasarla, omitirla o revelar el giro. En los juegos de señalar o levantar la mano, cada uno vota en su móvil. Tus favoritas se guardan en este móvil.</p>
+ <div class="lob">${ico(st==='on'?'cards':'wifi')}
+ <p class="tag">${st==='on'?'Ya estás dentro. Cuando empiece la partida, la tarjeta aparecerá aquí.':st==='off'?esc(NET&&NET.err||'Sin conexión.'):NET&&NET.tries>3?'Quien creó la sala no está conectado ahora mismo (quizá tiene el móvil bloqueado). Entrarás solo en cuanto vuelva.':'Conectando con la sala…'}</p>
+ <div class="row">${S.players.map(p=>`<span class="chip ${NET&&p===NET.name?'on':''}">${esc(p)}</span>`).join('')||'<span class="note">Todavía nadie.</span>'}</div>
+ <p class="note">Todos ven la misma tarjeta y cualquiera puede pasarla. Los votos se hacen en cada móvil.</p></div>
  <div class="foot">${st==='off'?'<button class="btn go" data-a="retry">Reintentar</button>':''}<button class="btn" data-a="leave">Salir de la sala</button></div>`}
 function netSheet(){if(!nsheet)return '';const x=`<button class="ic" data-a="nclose" aria-label="Cerrar">${I.x}</button>`;let b;
- if(nsheet==='online'||!NET){let nm=jn;if(!nm)try{nm=localStorage.getItem(KEY+'-name')||''}catch(e){}if(!jc)try{jc=localStorage.getItem(KEY+'-jcode')||''}catch(e){}
+ if(nsheet==='opts')b=`<div class="top"><h2>Ajustes</h2>${x}</div>${prefs()}
+  <p class="note">${CARDS.length} tarjetas originales en ${Object.keys(G).length} juegos. Todo se guarda solo en este dispositivo. El modo online solo envía la tarjeta en pantalla, los nombres y los votos.</p>
+  <button class="btn go" data-a="nclose">Listo</button>`;
+ else if(nsheet==='online'||!NET){let nm=jn;if(!nm)try{nm=localStorage.getItem(KEY+'-name')||''}catch(e){}if(!jc)try{jc=localStorage.getItem(KEY+'-jcode')||''}catch(e){}
   b=`<div class="top"><h2>Jugar online</h2>${x}</div>
   <p class="tag">Cada uno ve la tarjeta en su propio móvil y cualquiera puede pasarla. Hace falta internet.</p>
   <div class="sec"><span class="lbl">Tu nombre</span><div class="field"><input id="jname" maxlength="18" placeholder="Tu nombre" autocomplete="off" aria-label="Tu nombre" value="${esc(nm)}"></div>
   ${joinErr?`<p class="err">${esc(joinErr)}</p>`:''}</div>
-  <div class="sec"><span class="lbl">Crear una sala</span><p class="note">Este móvil elige los juegos y los filtros. Quienes se unan se suman a los jugadores.</p><button class="btn go" data-a="host">Crear sala</button></div>
+  <div class="sec"><span class="lbl">Crear una sala</span><p class="note">Este móvil elige los juegos y los filtros. Quienes se unan se suman a los jugadores.</p><button class="btn go" data-a="host">${ico('wifi')}Crear sala</button>
+  ${S.ses&&S.ses.idx<S.ses.deck.length?`<button class="btn" data-a="reopen">${lastRoom()?'Continuar la partida · sala '+lastRoom():'Continuar la partida actual online'}</button>`:''}</div>
   <div class="sec"><span class="lbl">Unirse a una sala</span>
   <div class="field"><input id="jcode" class="cd" maxlength="8" placeholder="Código" autocomplete="off" autocapitalize="characters" aria-label="Código de la sala" value="${esc(jc)}"><button class="btn sm" data-a="join">Unirse</button></div></div>`}
  else{const h=NET.role==='host',ps=h?voters().map((p,k)=>k?p:p+' (tú)'):S.players,web=/^https?:$/.test(location.protocol);
@@ -3716,9 +3873,9 @@ function netSheet(){if(!nsheet)return '';const x=`<button class="ic" data-a="ncl
   <p class="code">${NET.code}</p>${web&&NET.st==='on'?qrSvg(roomLink()):''}
   ${NET.st==='off'?`<p class="err">${esc(NET.err||'Sin conexión.')}</p>`:`<p class="note" style="text-align:center">${h?(web?'Que escaneen el QR con la cámara, o comparte el enlace.':'Que abran este mismo archivo en su móvil, toquen «Jugar online» y escriban el código.'):'Conectado como '+esc(NET.name)+'.'}</p>`}
   ${h?plist():`<div class="sec"><span class="lbl">Jugadores</span><div class="row">${ps.map(p=>`<span class="chip">${esc(p)}</span>`).join('')||'<span class="note">Todavía nadie.</span>'}</div></div>`}
-  <div class="stack">${NET.st==='off'?'<button class="btn go" data-a="retry">Reintentar</button>':''}
-  ${h&&web&&NET.st==='on'?`<button class="btn" data-a="copy">${copied?'Enlace copiado':'Copiar enlace de la sala'}</button>`:''}
-  ${h?'<button class="btn" data-a="closeroom">Cerrar la sala</button>':'<button class="btn" data-a="leave">Salir de la sala</button>'}</div>`}
+  ${NET.st==='off'?'<button class="btn go" data-a="retry">Reintentar</button>':''}
+  <div class="frow">${h&&web&&NET.st==='on'?`<button class="btn" data-a="copy">${copied?'Copiado ✓':'Copiar enlace'}</button>`:''}
+  ${h?'<button class="btn" data-a="closeroom">Cerrar sala</button>':'<button class="btn" data-a="leave">Salir de la sala</button>'}</div>`}
  return `<div class="sheet" data-a="nsheetbg"><div>${b}</div></div>`}
 if(typeof document.addEventListener==='function'){
 document.addEventListener('click',ev=>{const b=ev.target.closest('[data-a]');if(!b||b.disabled)return;const a=b.dataset.a;
