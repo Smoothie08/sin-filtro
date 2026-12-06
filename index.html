@@ -744,7 +744,7 @@ function play(){const s=S.ses;if(s.idx>=s.deck.length)return end();
  if(c.tw)extra+=twist?`<p class="twist">${esc(c.tw)}</p>`:`<button class="cbtn" data-a="twist">${g.tw}</button>`;
  return `<div class="play"><div class="top"><button class="ic" data-a="sheet" aria-label="Pausa y ajustes">${I.menu}</button>
  <div class="prog"><span>Tarjeta ${s.idx+1} de ${s.deck.length}</span><div class="bar"><i style="width:${(s.idx+1)/s.deck.length*100}%"></i></div></div></div>
- <article class="card ${dir}" id="card" style="--gc:${g.c}"><div class="band"><b>${g.n}</b><span class="dots" title="Intensidad ${c.l}: ${LV[c.l]}">${[1,2,3,4].map(l=>`<i class="${l<=c.l?'f':''}"></i>`).join('')}</span></div>
+ <article class="card ${dir}" id="card" data-k="${s.idx}:${c.id}" style="--gc:${g.c}"><div class="band"><b>${g.n}</b><span class="dots" title="Intensidad ${c.l}: ${LV[c.l]}">${[1,2,3,4].map(l=>`<i class="${l<=c.l?'f':''}"></i>`).join('')}</span></div>
  <div class="cbody"><span class="meta">${c.cats.map(k=>CAT[k]).join(' · ')}${c.a?' · +18':''}</span>
  ${e.p?`<p class="who"><small>${g.t}</small>${esc(e.p)}</p>`:''}${q}${extra}<p class="how">${V?VG[c.g].i:g.i}</p></div></article>
  <div class="ctl"><button class="ic" data-a="prev" aria-label="Tarjeta anterior" ${s.idx?'':'disabled style="opacity:.35"'}>${I.back}</button>
@@ -768,13 +768,24 @@ function favs(){const f=S.favs.map(i=>BY[i]).filter(Boolean);
  <button class="btn go" data-a="playfavs" ${f.length&&S.players.length>=3?'':'disabled'}>Jugar solo con favoritas</button></div>`}
 function render(){document.body.classList&&document.body.classList.toggle('light',!!S.ui.light);
  if(guest())guestView();
- const v=view;$.innerHTML=netbar()+({home,setup,play,favs,lobby})[view]()+netSheet();
- if(v!=='play'&&v!==lastView)window.scrollTo&&window.scrollTo(0,0);lastView=v;
+ const v=view,q=x=>document.querySelector&&document.querySelector(x),cb=q('.cbody'),sh=q('.sheet>div'),card=q('#card'),ae=document.activeElement,ins={};
+ /* al redibujar la misma pantalla (llega un jugador, un voto…) se conserva el desplazamiento, el foco y lo escrito */
+ const keep={y:window.scrollY||0,cb:cb&&cb.scrollTop,ck:card&&card.dataset.k,sh:sh&&sh.scrollTop,sk:nsheet||sheet,f:ae&&ae.id};
+ if(document.querySelectorAll)document.querySelectorAll('input[id]').forEach(i=>ins[i.id]=[i.value,i.selectionStart,i.selectionEnd]);
+ $.innerHTML=netbar()+({home,setup,play,favs,lobby})[view]()+netSheet();
+ if(v!==lastView){if(v!=='play')window.scrollTo&&window.scrollTo(0,0)}
+ else if(document.querySelectorAll){
+  for(const id in ins){const i=document.getElementById(id);if(i&&ins[id][0]&&!i.value){i.value=ins[id][0];if(keep.f===id){i.focus({preventScroll:true});try{i.setSelectionRange(ins[id][1],ins[id][2])}catch(e){}}}}
+  const c2=q('#card'),b2=q('.cbody'),s2=q('.sheet>div');
+  if(b2&&c2&&keep.cb!=null&&c2.dataset.k===keep.ck)b2.scrollTop=keep.cb;
+  if(s2&&keep.sh!=null&&(nsheet||sheet)===keep.sk)s2.scrollTop=keep.sh;
+  if(Math.abs((window.scrollY||0)-keep.y)>1)window.scrollTo(0,keep.y)}
+ lastView=v;
  if(NET&&NET.role==='host')bcast()}
 let lastView='';
 function countdown(){const o=document.createElement('div');o.className='count';document.body.appendChild(o);let n=3;
  const tick=()=>{if(n>0){o.textContent=n--;snd('tick');vib(30);setTimeout(tick,750)}else if(n===0){o.classList.add('w');o.textContent='¡Ya!';snd('go');vib(150);n--;setTimeout(tick,900)}else o.remove()};tick()}
-function addPlayer(){const i=document.getElementById('pname'),v=i.value.trim();if(!v||S.players.includes(v)||S.players.length>=12)return;S.players.push(v);save();render();document.getElementById('pname').focus()}
+function addPlayer(){const i=document.getElementById('pname'),v=i.value.trim();if(!v||S.players.includes(v)||S.players.length>=12)return;S.players.push(v);i.value='';save();render();document.getElementById('pname').focus()}
 function go(n){if(guest()){netAct(n<0?'prev':'next');return}const s=S.ses;s.idx=Math.max(0,s.idx+n);dir=n<0?'b':'';twist=false;fx('next');save();render()}
 const A={
  home(){sheet=false;view='home'},favs(){view='favs'},resume(){view='play';dir=''},
@@ -926,7 +937,7 @@ function lost(g){if(!alive(g))return;offAll();if(NET.path&&FBX)FBX.d.remove(NET.
  if(++NET.tries>20){NET.st='off';NET.err='Se perdió la conexión con la sala.';render();return}
  NET.st='wait';const gg=NET.gen=++gen;render();setTimeout(()=>alive(gg)&&netJoin(NET.code,NET.name),3000)}
 function onHost(m){
- if(m.t==='state'){const o=RS&&RS.play,n=m.play;
+ if(m.t==='state'){const js=JSON.stringify(m);if(RS&&NET.st==='on'&&js===NET.rs)return;NET.rs=js;const o=RS&&RS.play,n=m.play;
   dir=!o||!n?'':n.idx>o.idx?'':n.idx<o.idx?'b':o.e&&n.e&&o.e.i===n.e.i?'x':'';
   if(o&&n&&o.e&&n.e&&o.e.i!==n.e.i)fx('next');
   else if(o&&n&&o.vote&&n.vote&&n.vote.rev&&!o.vote.rev&&o.vote.k===n.vote.k)fx('twist');
