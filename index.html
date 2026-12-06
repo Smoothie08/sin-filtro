@@ -10,7 +10,14 @@
 <meta name="apple-mobile-web-app-title" content="Sin Filtro">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icons/icon-192.png">
+<link rel="icon" sizes="32x32" href="icons/icon-32.png">
+<link rel="icon" sizes="192x192" href="icons/icon-192.png">
+<meta name="description" content="25 juegos de cartas para decirlo todo: preguntas, votos, retos e historias. Para grupos y parejas, con salas online.">
+<meta property="og:title" content="SIN FILTRO">
+<meta property="og:description" content="25 juegos de cartas para decirlo todo. Para grupos y parejas, con salas online.">
+<meta property="og:image" content="https://smoothie08.github.io/sin-filtro/icons/og.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -337,6 +344,7 @@ html.tv .toast{bottom:2rem}
 :fullscreen .tvs .btn{display:none}
 html.tv .tvl .btn{white-space:nowrap;flex:none}
 @media (max-width:380px){.ctl .go{font-size:1rem}}
+.cbtn .i{width:17px;height:17px;vertical-align:-3px;margin-right:6px}
 </style>
 
 <script>
@@ -3873,6 +3881,15 @@ cards:'<rect x="8" y="3.500" width="12" height="16" rx="2.500"/><path d="M5 7v11
 trophy:'<path d="M8 3.500h8V9a4 4 0 01-8 0zM8 5.500H4.500A3.500 3.500 0 008 10M16 5.500h3.500A3.500 3.500 0 0116 10M12 13v4M8.500 20.500h7M10 17h4"/>',
 plus:'<path d="M12 5v14M5 12h14"/>',
 minus:'<path d="M5 12h14"/>',
+ice:'<path d="M12 2.500v19M3.800 7.200l16.400 9.600M20.200 7.200L3.800 16.800M9.500 4.500L12 7l2.500-2.500M9.500 19.500L12 17l2.500 2.500"/>',
+bulb:'<path d="M9 17.500h6M10 20.500h4M12 3a6 6 0 00-3.500 10.900c.6.500 1 1.200 1 2.100h5c0-.9.4-1.600 1-2.100A6 6 0 0012 3z"/>',
+skull:'<path d="M12 3a7.500 7.500 0 00-4.500 13.500V20h9v-3.500A7.500 7.500 0 0012 3zM10.500 20v-2M13.500 20v-2"/><circle cx="9" cy="11.500" r="1.500"/><circle cx="15" cy="11.500" r="1.500"/>',
+toast:'<path d="M5 3.500h5l-.5 5a2 2 0 01-4 0zM7.500 10.500V19M5 19h5M14 3.500h5l-.5 5a2 2 0 01-4 0zM16.500 10.500V19M14 19h5"/>',
+ring:'<circle cx="12" cy="15" r="6"/><path d="M9.500 6L12 3l2.500 3L12 9z"/>',
+exit:'<path d="M14 4.500h4.500v15H14M10.500 8l-4 4 4 4M6.500 12H15"/>',
+link:'<path d="M10 14a4 4 0 005.700 0l3-3a4 4 0 00-5.700-5.700l-1 1M14 10a4 4 0 00-5.700 0l-3 3a4 4 0 005.700 5.700l1-1"/>',
+clock:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.500 2M9.500 2.500h5"/>',
+full:'<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
 tv:'<rect x="2.5" y="4.5" width="19" height="12.5" rx="2"/><path d="M8 20.500h8M12 17v3.500"/>',
 next:'<path d="M9 5l7 7-7 7"/>',
 skip:'<path d="M5 5l8 7-8 7zM18 5v14"/>',
@@ -3891,15 +3908,15 @@ const SN={prob:'Más probable',nunca:'Yo nunca',pref:'¿Qué prefieres?',inc:'In
 let stab=0,htab=0;
 /* modos de partida: mezclas ya armadas */
 const MODES=[
- {k:'hielo',n:'Romper el hielo',d:'Suave y rápido para empezar',ic:'c_h',c:'#ffd27a',g:['prob','nunca','pref','flag','diez','may','sifuera','opi'],lv:[1,2]},
- {k:'creativo',n:'Creativos',d:'Escribir, inventar y contar historias',ic:'frase',c:'#8ad6c0',g:['titular','cuento','hist','sifuera','frase','pred','abogado']},
+ {k:'hielo',n:'Romper el hielo',d:'Suave y rápido para empezar',ic:'ice',c:'#ffd27a',g:['prob','nunca','pref','flag','diez','may','sifuera','opi'],lv:[1,2]},
+ {k:'creativo',n:'Creativos',d:'Escribir, inventar y contar historias',ic:'bulb',c:'#8ad6c0',g:['titular','cuento','hist','sifuera','frase','pred','abogado']},
  {k:'conocer',n:'¿Nos conocemos?',d:'Adivinar qué piensa cada uno',ic:'conoce',c:'#6fa8ff',g:['conoce','dos','rank','cuantos','conf','escala','sifuera','pred']},
  {k:'debate',n:'Para discutir',d:'Opiniones, dilemas y bandos',ic:'opi',c:'#ff9466',g:['opi','dil','perd','abogado','flag','may','pref']},
- {k:'piedad',n:'Sin piedad',d:'Incómodas y retos',ic:'c_x',c:'#ff6b5e',g:['inc','conf','reto','dil','perd','cuantos','dos'],lv:[2,3,4]},
+ {k:'piedad',n:'Sin piedad',d:'Incómodas y retos',ic:'skull',c:'#ff6b5e',g:['inc','conf','reto','dil','perd','cuantos','dos'],lv:[2,3,4]},
  {k:'rapida',n:'Rápida',d:'15 tarjetas de votar y listo',ic:'c_c',c:'#f2e24a',g:['prob','nunca','pref','flag','diez','opi','may'],count:15},
  {k:'familia',n:'Familiar',d:'Suave y sin picante',ic:'c_f',c:'#9be08a',g:['prob','nunca','pref','diez','may','sifuera','titular','cuento','frase','pred','escala','rank','hist'],lv:[1,2],adult:0},
- {k:'cita',n:'Primera cita',d:'Para dos que se están conociendo',ic:'duo',c:'#f7a8d8',duo:1,g:['duo','pref','nunca','diez','flag','opi','dil','sifuera','conoce'],lv:[1,2],adult:0},
- {k:'aniv',n:'Aniversario',d:'Para dos con historia juntos',ic:'heart',c:'#c9a4ff',duo:1,g:['duo','conoce','dos','inc','dil','perd','pref','nunca','hist','reto'],lv:[1,2,3]}];
+ {k:'cita',n:'Primera cita',d:'Para dos que se están conociendo',ic:'toast',c:'#f7a8d8',duo:1,g:['duo','pref','nunca','diez','flag','opi','dil','sifuera','conoce'],lv:[1,2],adult:0},
+ {k:'aniv',n:'Aniversario',d:'Para dos con historia juntos',ic:'ring',c:'#c9a4ff',duo:1,g:['duo','conoce','dos','inc','dil','perd','pref','nunca','hist','reto'],lv:[1,2,3]}];
 const chip=(a,v,on,label,cls='',st='')=>`<button class="chip ${cls} ${on?'on':''}" data-a="${a}" data-v="${v}" aria-pressed="${!!on}" ${st}>${label}</button>`;
 function lvAd(){const c=S.cfg;return `
  <div class="sec"><span class="lbl">Intensidad</span><div class="seg">${[1,2,3,4].map(l=>chip('lv',l,c.lv[l],`<span class="fl">${flame.repeat(l)}</span>${LV[l]}`,'colc')).join('')}</div></div>
@@ -3957,7 +3974,7 @@ function play(){const s=S.ses;if(s.idx>=s.deck.length)return end();
  if(V)extra=voteBox(c,V,vt,e);
  if(POP.k==='end')POP={k:'',t:0};
  const ck=s.idx+':'+e.i;
- if(c.g==='abogado')extra=`<button class="cbtn" data-a="timer">${TM.k===ck&&TM.end>Date.now()?`<span id="tm">${Math.ceil((TM.end-Date.now())/1000)}</span> s · parar`:'Cronómetro de 30 s'}</button>`+extra;
+ if(c.g==='abogado')extra=`<button class="cbtn" data-a="timer">${TM.k===ck&&TM.end>Date.now()?`<span id="tm">${Math.ceil((TM.end-Date.now())/1000)}</span> s · parar`:ico('clock')+'Cronómetro de 30 s'}</button>`+extra;
  if(c.g==='escala'){const ns=e.n||{},me=NET&&NET.st==='on'?NET.name:null,dv=me?devs():[],rest=Object.keys(ns).filter(n=>!dv.includes(n));
   extra=twist?`<div class="vote"><p class="vhead">De menor a mayor</p><div class="olist">${Object.entries(ns).sort((a,b)=>a[1]-b[1]).map(([n,x])=>`<span>${esc(n)} <small style="opacity:.6;font-weight:600">· ${x}</small></span>`).join('')}</div></div>`
   :`<div class="vote">${me&&ns[me]?`<p class="ans"><small>Tu número secreto</small>${ns[me]}</p>`:''}
@@ -3979,7 +3996,7 @@ function play(){const s=S.ses;if(s.idx>=s.deck.length)return end();
  ${e.p?`<p class="who"><small>${g.t}</small>${esc(e.p)}</p>`:''}${q}${extra}<p class="how">${V?VG[c.g].i:g.i}</p></div></article></div>
  ${PEEK.k===ck&&e.n?`<button class="peek" data-a="${PEEK.s?'unpeek':'peek2'}">${PEEK.s?`<small>Solo para ${esc(PEEK.n)}</small><b>${e.n[PEEK.n]}</b><small>Toca para ocultar</small>`:`<small>Pasa el móvil a</small><b class="nm">${esc(PEEK.n)}</b><small>Toca cuando nadie más mire</small>`}</button>`:''}
  ${tt?`<p class="toast" role="status">${esc(tt)}</p>`:''}
- ${tv?`<aside class="tvs"><span class="lbl">Únete con tu móvil</span>${/^https?:$/.test(location.protocol)?qrSvg(roomLink()):''}<p class="code">${NET.code}</p><div class="row">${S.players.map(p=>`<span class="chip ${p===e.p?'on':''}">${esc(p)}</span>`).join('')}</div><button class="btn sm" data-a="full">Pantalla completa</button></aside>`:''}
+ ${tv?`<aside class="tvs"><span class="lbl">Únete con tu móvil</span>${/^https?:$/.test(location.protocol)?qrSvg(roomLink()):''}<p class="code">${NET.code}</p><div class="row">${S.players.map(p=>`<span class="chip ${p===e.p?'on':''}">${esc(p)}</span>`).join('')}</div><button class="btn sm" data-a="full">${ico('full')}Pantalla completa</button></aside>`:''}
  ${multi&&!tv?`<div class="mm"><button data-a="more">${ico('plus')}Más de este juego</button><button data-a="less">${ico('minus')}Menos de este</button></div>`:''}
  <div class="ctl"><button class="ic" data-a="prev" aria-label="Tarjeta anterior" ${s.idx?'':'disabled style="opacity:.35"'}>${I.back}</button>
  <button class="btn" data-a="skip">${ico('skip')}Omitir</button>
@@ -3987,7 +4004,7 @@ function play(){const s=S.ses;if(s.idx>=s.deck.length)return end();
  <button class="btn go" data-a="next">Siguiente${ico('next')}</button></div></div>
  ${sheet&&guest()?`<div class="sheet" data-a="sheetbg"><div><div class="top"><h2>Pausa</h2><button class="ic" data-a="apply" aria-label="Cerrar">${I.x}</button></div>
  ${prefs()}<p class="note">Los filtros y la duración los elige quien creó la sala.</p>
- <div class="stack"><button class="btn go" data-a="apply">Seguir jugando</button><button class="btn" data-a="leave">Salir de la sala</button></div></div></div>`:''}
+ <div class="stack"><button class="btn go" data-a="apply">Seguir jugando</button><button class="btn" data-a="leave">${ico('exit')}Salir de la sala</button></div></div></div>`:''}
  ${sheet&&!guest()?`<div class="sheet" data-a="sheetbg"><div><div class="top"><h2>Pausa</h2><button class="ic" data-a="apply" aria-label="Cerrar">${I.x}</button></div>
  ${filters()}${prefs()}<p class="note">Quedan ${eligible(scfg(),s.deck.slice(0,s.idx+1).map(x=>x.i).concat(s.skip,seenEx())).length} tarjetas nuevas con estos filtros. Las que ya salieron no se repiten.</p>
  <div class="stack"><button class="btn go" data-a="apply">${ico('play')}Seguir jugando</button>
@@ -3998,7 +4015,7 @@ function end(){const s=S.ses,{aw,bs}=endData();
  return `<div class="endh">${ico('trophy')}<h2>Fin de la baraja</h2></div>
  <div class="stats"><div><b>${s.deck.length}</b><small>tarjetas</small></div><div><b>${s.skip.length}</b><small>omitidas</small></div><div><b>${S.favs.length}</b><small>favoritas</small></div></div>
  ${aw.length||bs.length?`<section class="sec grow"><div class="scroll">${bs.length?`<span class="lbl">Lo mejor de la noche</span>`+bs.map(a=>`<div class="fav" style="--gc:${a.c}">${ico('star')}<p><small>${esc(a.t)}</small>${esc(a.w)}</p></div>`).join(''):''}${aw.length?'<span class="lbl">Los premios de la noche</span>':''}${aw.map(a=>`<div class="fav" style="--gc:${a.c}">${ico('medal')}<p><small>${esc(a.t)}</small>${esc(a.w)}</p></div>`).join('')}</div></section>`:'<p class="tag" style="flex:1">Lo que se dijo en la mesa no quedó registrado en ningún lado. Online, aquí salen los premios de la noche.</p>'}
- ${guest()?`<div class="stack"><p class="note">Quien creó la sala decide si hay otra ronda.</p><div class="tri">${sh}<button class="btn col" data-a="leave">${ico('next')}<span>Salir de la sala</span></button></div></div>`:`<div class="stack"><button class="btn go" data-a="again">${ico('play')}Otra ronda</button><div class="tri">${sh}<button class="btn col" data-a="setup" data-v="keep">${ico('gear')}<span>Configurar</span></button><button class="btn col" data-a="home">${ico('c_f')}<span>Inicio</span></button></div></div>`}`}
+ ${guest()?`<div class="stack"><p class="note">Quien creó la sala decide si hay otra ronda.</p><div class="tri">${sh}<button class="btn col" data-a="leave">${ico('exit')}<span>Salir de la sala</span></button></div></div>`:`<div class="stack"><button class="btn go" data-a="again">${ico('play')}Otra ronda</button><div class="tri">${sh}<button class="btn col" data-a="setup" data-v="keep">${ico('gear')}<span>Configurar</span></button><button class="btn col" data-a="home">${ico('c_f')}<span>Inicio</span></button></div></div>`}`}
 function favs(){const f=S.favs.map(i=>BY[i]).filter(Boolean),min=S.cfg.duo?2:3;
  return `<div class="top"><button class="ic" data-a="home" aria-label="Volver al inicio">${I.back}</button><h2>Favoritas</h2></div>
  <div class="scroll">${f.length?f.map(c=>`<div class="fav" style="--gc:${G[c.g].c}">${ico(c.g)}<p><small>${G[c.g].n}</small>${esc(text(c)).replace('{j}','alguien')}</p><button class="ic" data-a="unfav" data-v="${c.id}" aria-label="Quitar de favoritas">${I.x}</button></div>`).join('')
@@ -4502,13 +4519,13 @@ function lobby(){const st=NET?NET.st:'off';
  if(tvm())return `<div class="lob tvl">${st==='on'?`<span class="lbl">Únete con tu móvil</span>${/^https?:$/.test(location.protocol)?qrSvg(roomLink()):''}<p class="code">${NET.code}</p>
  <div class="row">${S.players.map(p=>`<span class="chip on">${esc(p)}</span>`).join('')||'<span class="note">Todavía nadie.</span>'}</div><p class="tag">Cuando empiece la partida, la tarjeta aparecerá aquí en grande.</p>`
  :`${ico('tv')}<p class="tag">${st==='off'?esc(NET&&NET.err||'Sin conexión.'):'Conectando con la sala '+NET.code+'…'}</p>`}
- <div class="frow">${st==='off'?'<button class="btn go" data-a="retry">Reintentar</button>':''}<button class="btn" data-a="full">Pantalla completa</button><button class="btn" data-a="leave">Salir</button></div></div>`;
+ <div class="frow">${st==='off'?'<button class="btn go" data-a="retry">Reintentar</button>':''}<button class="btn" data-a="full">${ico('full')}Pantalla completa</button><button class="btn" data-a="leave">${ico('exit')}Salir</button></div></div>`;
  return `<div class="top"><h2>Sala ${NET?NET.code:''}</h2></div>
  <div class="lob">${ico(st==='on'?'cards':'wifi')}
  <p class="tag">${st==='on'?'Ya estás dentro. Cuando empiece la partida, la tarjeta aparecerá aquí.':st==='off'?esc(NET&&NET.err||'Sin conexión.'):NET&&NET.tries>3?'Quien creó la sala no está conectado ahora mismo (quizá tiene el móvil bloqueado). Entrarás solo en cuanto vuelva.':'Conectando con la sala…'}</p>
  <div class="row">${S.players.map(p=>`<span class="chip ${NET&&p===NET.name?'on':''}">${esc(p)}</span>`).join('')||'<span class="note">Todavía nadie.</span>'}</div>
  <p class="note">Todos ven la misma tarjeta y cualquiera puede pasarla. Los votos se hacen en cada móvil.</p></div>
- <div class="foot">${st==='off'?'<button class="btn go" data-a="retry">Reintentar</button>':''}<button class="btn" data-a="leave">Salir de la sala</button></div>`}
+ <div class="foot">${st==='off'?'<button class="btn go" data-a="retry">Reintentar</button>':''}<button class="btn" data-a="leave">${ico('exit')}Salir de la sala</button></div>`}
 function netSheet(){if(!nsheet)return '';const x=`<button class="ic" data-a="nclose" aria-label="Cerrar">${I.x}</button>`;let b;
  if(nsheet==='opts')b=`<div class="top"><h2>Ajustes</h2>${x}</div>${prefs()}
   <p class="note">${CARDS.length} tarjetas originales en ${Object.keys(G).length} juegos. Todo se guarda solo en este dispositivo. El modo online solo envía la tarjeta en pantalla, los nombres y los votos.</p>
@@ -4529,8 +4546,8 @@ function netSheet(){if(!nsheet)return '';const x=`<button class="ic" data-a="ncl
   ${NET.st==='off'?`<p class="err">${esc(NET.err||'Sin conexión.')}</p>`:`<p class="note" style="text-align:center">${h?(web?'Que escaneen el QR con la cámara, o comparte el enlace.':'Que abran este mismo archivo en su móvil, toquen «Jugar online» y escriban el código.'):(NET.tv?'Esta pantalla muestra la partida.':'Conectado como '+esc(NET.name)+'.')}</p>`}
   ${h?plist():`<div class="sec"><span class="lbl">Jugadores</span><div class="row">${ps.map(p=>`<span class="chip">${esc(p)}</span>`).join('')||'<span class="note">Todavía nadie.</span>'}</div></div>`}
   ${NET.st==='off'?'<button class="btn go" data-a="retry">Reintentar</button>':''}
-  <div class="frow">${h&&web&&NET.st==='on'?`<button class="btn" data-a="copy">${copied===true?'Copiado ✓':'Copiar enlace'}</button><button class="btn" data-a="copytv">${ico('tv')}${copied===2?'Copiado ✓':'Enlace tele'}</button>`:''}
-  ${h?'<button class="btn" data-a="closeroom">Cerrar sala</button>':'<button class="btn" data-a="leave">Salir de la sala</button>'}</div>`}
+  <div class="frow">${h&&web&&NET.st==='on'?`<button class="btn" data-a="copy">${ico('link')}${copied===true?'Copiado ✓':'Copiar enlace'}</button><button class="btn" data-a="copytv">${ico('tv')}${copied===2?'Copiado ✓':'Enlace tele'}</button>`:''}
+  ${h?`<button class="btn" data-a="closeroom">${ico('exit')}Cerrar sala</button>`:`<button class="btn" data-a="leave">${ico('exit')}Salir de la sala</button>`}</div>`}
  return `<div class="sheet" data-a="nsheetbg"><div>${b}</div></div>`}
 if(typeof document.addEventListener==='function'){
 document.addEventListener('click',ev=>{const b=ev.target.closest('[data-a]');if(!b||b.disabled)return;const a=b.dataset.a;
