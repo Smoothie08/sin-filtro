@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SIN FILTRO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Plan: un solo mundo oscuro (de noche, entre amigos). La tarjeta es papel claro sobre tinta; cada juego tiñe la franja superior. Título con barra de censura que se retira. */
+:root{color-scheme:dark;--ink:#14111a;--panel:#221c2c;--line:#3a3247;--paper:#f3eee4;--paperink:#1b1722;--text:#f0ebf6;--mute:#a199b0;--hot:#ff4d5e;
+--display:'Anton','Arial Narrow',Impact,sans-serif;--body:'Instrument Sans',system-ui,-apple-system,'Segoe UI',sans-serif}
+body.light{color-scheme:light;--ink:#ece6da;--panel:#fbf8f1;--line:#cdc4b4;--paper:#1b1722;--paperink:#f3eee4;--text:#1b1722;--mute:#665e72;--hot:#e23a4f}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:var(--ink);color:var(--text);font-family:var(--body);font-size:16px;line-height:1.45;-webkit-tap-highlight-color:transparent}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid var(--hot);outline-offset:2px}
+#app{max-width:520px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;padding:20px 18px 24px;gap:22px}
+h1,h2{font-family:var(--display);font-weight:400;letter-spacing:.02em;text-transform:uppercase;text-wrap:balance}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.hero{padding-top:14px}
+.logo{font-size:clamp(4rem,23vw,7.4rem);line-height:.9;display:flex;flex-direction:column;align-items:flex-start}
+.logo span{position:relative;display:inline-block}
+.logo .cens::after{content:"";position:absolute;inset:6% -3% 2%;background:var(--hot);transform-origin:right;transform:scaleX(0);animation:uncens .9s .35s cubic-bezier(.7,0,.2,1) backwards}
+@keyframes uncens{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+.tag{color:var(--mute);margin-top:12px;max-width:34ch}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:0 20px;border-radius:14px;font-weight:700;font-size:1.05rem;background:var(--panel);border:1px solid var(--line);width:100%}
+.btn.go{background:var(--hot);border-color:var(--hot);color:#1a0508}
+body.light .btn.go{color:#fff}
+.btn:disabled{opacity:.4}
+.btn.sm{min-height:44px;font-size:.95rem;width:auto}
+.stack{display:flex;flex-direction:column;gap:10px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.lbl{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);font-weight:600}
+.games{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gt{text-align:left;background:var(--panel);border-radius:12px;padding:12px 12px 12px 16px;position:relative;overflow:hidden;min-height:76px;display:flex;flex-direction:column;justify-content:space-between;gap:6px}
+.gt::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--gc)}
+.gt b{font-size:.95rem;line-height:1.2}
+.gt small{color:var(--mute);font-size:.78rem}
+.note{font-size:.8rem;color:var(--mute)}
+</style>
+<main id="app">
+<header class="hero"><h1 class="logo"><span>Sin</span><span class="cens">Filtro</span></h1>
+<p class="tag">Una baraja para tres o más adultos. El teléfono muestra la tarjeta; lo demás lo ponen ustedes.</p></header>
+</main>
+
+<style>
+.top{display:flex;align-items:center;gap:12px}
+.top h2{font-size:1.7rem;flex:1}
+.ic{width:44px;height:44px;border-radius:12px;background:var(--panel);border:1px solid var(--line);display:grid;place-items:center;flex:none}
+.ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.chip{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:transparent;font-weight:600;font-size:.9rem;color:var(--mute);display:inline-flex;align-items:center;gap:8px}
+.chip.on{background:var(--text);color:var(--ink);border-color:var(--text)}
+.chip.g.on{background:var(--gc);border-color:var(--gc);color:#14111a}
+.chip i{font-style:normal;opacity:.6}
+.field{display:flex;gap:8px}
+.field input{flex:1;min-width:0;min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--panel);padding:0 14px}
+.sec{display:flex;flex-direction:column;gap:10px}
+.foot{position:sticky;bottom:0;margin-top:auto;padding:12px 0 4px;background:linear-gradient(transparent,var(--ink) 30%);display:flex;flex-direction:column;gap:8px}
+/* juego */
+.play{flex:1;display:flex;flex-direction:column;gap:14px;min-height:0}
+.prog{flex:1;display:flex;flex-direction:column;gap:6px;font-size:.82rem;color:var(--mute);font-variant-numeric:tabular-nums}
+.bar{height:4px;border-radius:2px;background:var(--panel);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--text)}
+.card{flex:1;background:var(--paper);color:var(--paperink);border-radius:22px;display:flex;flex-direction:column;overflow:hidden;min-height:340px;animation:in .28s cubic-bezier(.2,.8,.2,1)}
+.card.b{animation-name:inb}
+.card.x{animation:none}
+@keyframes in{from{transform:translateX(36px) rotate(1.5deg);opacity:.2}}
+@keyframes inb{from{transform:translateX(-36px) rotate(-1.5deg);opacity:.2}}
+.band{color:#1b1722;background:var(--gc);padding:12px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.band b{font-family:var(--display);font-weight:400;text-transform:uppercase;letter-spacing:.03em;font-size:1.15rem;line-height:1.1}
+.dots{display:flex;gap:4px;flex:none}
+.dots i{width:9px;height:9px;border-radius:50%;border:2px solid currentColor}
+.dots i.f{background:currentColor}
+.cbody{flex:1;padding:20px 20px 16px;display:flex;flex-direction:column;gap:14px;overflow-y:auto}
+.meta{font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700;opacity:.6}
+.who{font-family:var(--display);text-transform:uppercase;font-size:1.5rem;line-height:1.1}
+.who small{display:block;font-family:var(--body);font-size:.74rem;letter-spacing:.1em;font-weight:700;opacity:.6;margin-bottom:2px}
+.q{font-weight:600;line-height:1.22;margin:auto 0;text-wrap:balance}
+.opt{border:2px solid var(--paperink);border-radius:14px;padding:14px;font-weight:600;font-size:1.12rem;line-height:1.25}
+.or{text-align:center;font-family:var(--display);font-size:1.1rem}
+.how{font-size:.88rem;opacity:.75;border-top:1px solid color-mix(in srgb,currentColor 16%,transparent);padding-top:12px}
+.twist{background:var(--paperink);color:var(--paper);border-radius:12px;padding:12px 14px;font-weight:600}
+.cbtn{align-self:flex-start;min-height:42px;padding:0 16px;border-radius:999px;background:var(--paperink);color:var(--paper);font-weight:700;font-size:.9rem}
+.ctl{display:grid;grid-template-columns:54px 1fr 54px 1.6fr;gap:8px}
+.ctl .ic{width:auto;height:54px}
+.ic.on{color:var(--hot);border-color:var(--hot)}
+.ic.on svg{fill:var(--hot)}
+.count{position:fixed;inset:0;background:var(--hot);color:#1a0508;display:grid;place-items:center;font-family:var(--display);font-size:38vw;line-height:1;z-index:9;text-align:center;text-transform:uppercase}
+.count.w{font-size:16vw}
+.sheet{position:fixed;inset:0;background:#0009;z-index:8;display:flex;align-items:flex-end;justify-content:center}
+.sheet>div{background:var(--ink);border:1px solid var(--line);border-radius:22px 22px 0 0;padding:20px 18px 24px;width:100%;max-width:520px;display:flex;flex-direction:column;gap:18px;max-height:92%;overflow-y:auto}
+.fav{background:var(--panel);border-radius:12px;padding:12px 12px 12px 16px;display:flex;gap:10px;align-items:flex-start;position:relative;overflow:hidden}
+.fav::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--gc)}
+.fav p{flex:1;font-size:.95rem}
+.fav small{display:block;color:var(--mute);font-size:.75rem;margin-bottom:2px}
+.big{font-family:var(--display);font-size:4.2rem;line-height:1;text-transform:uppercase}
+/* online */
+.netbar{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 14px;border-radius:12px;background:var(--panel);border:1px solid var(--line);font-size:.9rem;font-weight:600;text-align:left;width:100%}
+.netbar span{flex:1}
+.netbar b{letter-spacing:.12em}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--mute);flex:none}
+.dot.on{background:#5fd4a2}
+.dot.wait{background:#ffb341;animation:blink 1s infinite alternate}
+@keyframes blink{to{opacity:.3}}
+.code{font-family:var(--display);font-size:3.6rem;line-height:1;letter-spacing:.14em;text-align:center}
+.netbar svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:.6}
+.vote{display:flex;flex-direction:column;gap:10px}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
+.vgrid.n10{grid-template-columns:repeat(5,1fr)}
+.vb{min-height:46px;border-radius:12px;border:2px solid var(--paperink);font-weight:700;padding:6px 10px;color:var(--paperink);line-height:1.2;overflow-wrap:anywhere}
+.vb.on,.opt.on{background:var(--paperink);color:var(--paper)}
+button.opt{text-align:left;width:100%;color:var(--paperink)}
+.opt em{float:right;font-style:normal;font-family:var(--display);font-size:1.3rem;margin-left:8px}
+.vinfo{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:.85rem;font-weight:600}
+.vinfo .cbtn{align-self:auto;flex:none}
+.vhead{font-family:var(--display);text-transform:uppercase;font-size:1.25rem;line-height:1.15}
+.vr{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:8px 12px;border-radius:12px;background:color-mix(in srgb,var(--paperink) 8%,transparent);align-items:center}
+.vr.top{background:var(--paperink);color:var(--paper)}
+.vr b{overflow-wrap:anywhere}
+.vr span{font-family:var(--display);font-size:1.3rem}
+.vr small{grid-column:1/-1;opacity:.75;font-size:.78rem}
+.err{color:var(--hot);font-size:.9rem;font-weight:600}
+.field input.cd{text-transform:uppercase;letter-spacing:.14em;font-weight:700}
+</style>
+
+<script>
+const LV=['','Romper el hielo','En confianza','Sin filtro','Caos'];
+const CAT={h:'Humor',p:'Personalidad',r:'Relaciones',x:'Picante',e:'Ética y moral',a:'Amistad',c:'Polémica',d:'Profundas'};
+const AD=['Sin +18','Sugerente','Explícito'];
+const G={
+prob:{n:'¿Quién es más probable que…?',c:'#ff6b5e',i:'A la cuenta de tres, todos señalan. Quien reciba más dedos explica por qué se lo ganó.'},
+nunca:{n:'Yo nunca nunca',c:'#ffb341',i:'Quien sí lo haya hecho levanta la mano. Las anécdotas son bienvenidas.'},
+pref:{n:'¿Qué prefieres?',c:'#f2e24a',i:'Todos eligen y defienden su elección.'},
+inc:{n:'Preguntas incómodas',c:'#ff7fb4',t:'Responde',i:'Responde con sinceridad. Puedes pasar sin penalización.'},
+dil:{n:'El dilema moral',c:'#9d8cff',i:'Cada quien decide y lo justifica. Después, revelen el giro.',tw:'Revelar el giro'},
+dos:{n:'Dos verdades y una mentira',c:'#5fd4a2',t:'Le toca a',i:'Di tres afirmaciones: dos verdades y una mentira. Los demás votan cuál es la falsa.'},
+flag:{n:'Red flag o green flag',c:'#7fe06a',i:'A la cuenta de tres: pulgar arriba (green), pulgar abajo (red) o mano plana (depende).'},
+diez:{n:'Del 1 al 10',c:'#56c8f0',i:'Todos muestran su número con los dedos a la vez. Los extremos explican.'},
+opi:{n:'Opiniones impopulares',c:'#ff9466',i:'De acuerdo, en desacuerdo o a medias. Quien quede solo defiende su postura.'},
+perd:{n:'¿Perdonarías esto?',c:'#c9a2ff',i:'Sí, no o depende. Después, revelen la circunstancia extra.',tw:'Añadir una circunstancia'},
+conoce:{n:'¿Cuánto me conoces?',c:'#6fa8ff',t:'Protagonista',i:'Los demás dicen qué creen que responderá. Luego llega la respuesta real.'},
+rank:{n:'El ranking',c:'#e6c9a0',i:'Pónganse de acuerdo en un solo orden, de más a menos. Discutir es el juego.'}
+};
+/* texto|nivel|categorías|adulto(0,1 sugerente,2 explícito)   ^ = giro   // = alternativa */
+const D={
+prob:`conteste un mensaje tres días después con un «jaja»|1|h
+llore con un comercial de comida para perros|1|hp
+se pierda usando el GPS|1|h
+termine la noche siendo amigo íntimo del taxista|1|h
+le diga «te quiero» por error al repartidor|1|h
+dure menos en un apocalipsis zombi|1|h
+revise el teléfono de su pareja mientras duerme|2|r
+vuelva con un ex después de jurar que jamás|2|r
+cancele un plan diez minutos antes con una excusa inventada|2|ap
+guarde rencor diez años por algo mínimo|2|p
+se haga famoso por algo vergonzoso|2|h
+espíe a la nueva pareja de un ex hasta llegar a las fotos de 2014|2|rh
+mienta sobre cuántas parejas ha tenido|3|rx|1
+tenga una cuenta falsa para espiar a alguien|3|rp
+se enamore de la persona equivocada sabiendo que lo es|3|rd
+coquetee con alguien solo para conseguir algo|3|rp|1
+haya mandado una foto atrevida al chat equivocado|3|xh|1
+tenga sexo en un lugar público|3|x|2
+se acueste con el ex de un amigo|4|xra|2
+guarde un secreto capaz de romper este grupo|4|ad
+desaparezca un día sin avisar y empiece otra vida|4|d
+proponga un trío|4|x|2`,
+nunca:`he fingido estar en una llamada para evitar a alguien|1|h
+me he reído en un momento totalmente inapropiado|1|h
+he dicho «ya voy saliendo» sin haberme bañado|1|h
+he regalado algo que me habían regalado|1|h
+he devuelto el saludo a alguien que no me saludaba a mí|1|h
+he buscado mis síntomas en internet y me he convencido de que me moría|1|hp
+he revisado el teléfono de otra persona sin permiso|2|r
+he dicho «te amo» sin sentirlo|2|rd
+he llorado a escondidas en el trabajo o en clase|2|d
+le he escrito a un ex pasado de copas|2|rh
+he mentido en una entrevista de trabajo|2|pe
+he hablado mal de alguien de esta mesa|3|a
+he besado a alguien para darle celos a otra persona|3|r|1
+he tenido un sueño subido de tono con alguien que conozco|3|x|1
+he salido con dos personas a la vez sin que lo supieran|3|re
+he sido «el otro» o «la otra»|3|re
+he fingido un orgasmo|3|x|2
+he tenido sexo en la primera cita|3|x|2
+me he sentido atraído por la pareja de un amigo|4|xra|1
+he mandado fotos íntimas|4|x|2
+he deseado en secreto que a un amigo le fuera mal|4|ad
+he hecho algo que, si se supiera, cambiaría cómo me ven aquí|4|d`,
+pref:`Leer mentes sin poder apagarlo nunca // Que todos lean la tuya, pero solo los lunes|1|h
+Tener hipo el resto de tu vida // Sentir siempre que vas a estornudar y no poder|1|h
+Que tu historial de búsqueda sea público // Que tu mamá lea todos tus chats|1|h
+Cantar cada vez que entras a un lugar // Bailar cada vez que te despides|1|h
+Un año sin música // Un año sin postres|1|hp
+Saber cuándo vas a morir // Saber cómo|2|d
+Que te amen más de lo que tú amas // Amar más de lo que te aman|2|rd
+Ganar el doble en un trabajo que odias // Ganar la mitad en uno que amas|2|pd
+Que tu pareja sea mejor amiga de su ex // Que nunca te presente a sus amigos|2|r
+Decir siempre todo lo que piensas // No poder opinar nunca más|2|p
+Un amigo brutalmente honesto // Uno que siempre te da la razón|2|a
+Volver a los 15 sabiendo lo que sabes // Saltar a los 50 con diez millones en el banco|2|d
+Perder todos tus recuerdos hasta hoy // No poder crear recuerdos nuevos|3|d
+Enterarte de una infidelidad por un amigo // No enterarte nunca|3|rae
+Que tu pareja lea tu diario // Que lea todos los chats con tus amigos|3|ra
+Una relación tranquila sin pasión // Pasión intensa con celos constantes|3|r|1
+Una noche con tu amor platónico y que todos se enteren // Nunca, y que nadie sepa que te gustaba|3|xh|1
+Que tus padres lean tus mensajes más subidos de tono // Leer tú los de ellos|3|xh|1
+Mal sexo con el amor de tu vida // Sexo increíble con alguien que no soportas|3|x|2
+No volver a besar // No volver a tener sexo|4|x|2
+Salvar a tu mascota // Salvar a un desconocido|4|e
+Saber todo lo que tus amigos dicen de ti // Que ellos sepan todo lo que tú dices de ellos|4|a`,
+inc:`¿Cuál es la mentira más tonta que has sostenido demasiado tiempo?|1|h
+¿Qué es lo más vergonzoso que hay en tu teléfono ahora mismo?|1|h
+¿Qué apodo tuviste que ojalá nadie de aquí supiera?|1|h
+¿Cuál fue tu peor cita y por qué no te fuiste antes?|2|rh
+¿Qué opinión te callas porque sabes que caería mal?|2|pc
+¿Con quién de esta mesa te costó más hacerte amigo al principio?|2|a
+¿Cuál es tu peor defecto como pareja, según tus ex?|2|rp
+¿Cuándo fue la última vez que lloraste y por qué?|2|d
+¿Qué es lo más bajo que has hecho por celos?|3|r
+¿A quién le debes una disculpa que nunca has dado?|3|d
+¿Qué mentira le sigues sosteniendo a tu familia?|3|d
+¿Qué es lo que más envidias de {j}?|3|ap
+Si pudieras borrar un año entero de tu vida, ¿cuál sería?|3|d
+¿Qué te atrae físicamente de una persona y te da pena admitir?|3|x|1
+¿Con cuál de tus ex volverías una sola noche?|3|xr|1
+¿Alguna vez te gustó alguien que no debía gustarte? Sin nombres… o con ellos.|3|r|1
+¿Cuál ha sido tu experiencia sexual más desastrosa?|3|xh|2
+¿Qué fantasía nunca le has contado a una pareja?|4|x|2
+¿Qué es lo más atrevido que has hecho en la cama, o fuera de ella?|4|x|2
+¿Qué es lo que nunca le perdonarías a alguien de esta mesa?|4|a
+¿De qué decisión te arrepientes y sigues sin superar?|4|d
+¿Qué piensas de ti que te da miedo que los demás también piensen?|4|d`,
+dil:`Encuentras una billetera con mucho efectivo y la identificación del dueño. Nadie te vio. ¿Qué haces?^El dueño es alguien que una vez te humilló en público.|1|e
+Un amigo borracho insiste en manejar. Solo puedes impedirlo quitándole las llaves a la fuerza. ¿Lo haces?^Jura que no te volverá a hablar si lo haces.|2|ea
+Tu mejor amigo invirtió sus ahorros en un negocio que claramente va a fracasar y te pide tu opinión sincera. ¿Se la das?^Antes de invertir te preguntó y le dijiste que era buena idea.|2|ea
+Ves a la pareja de un amigo besando a otra persona. ¿Se lo cuentas?^Hace un mes tu amigo te dijo: «si algún día pasa, prefiero no saberlo».|2|ear
+Puedes conseguir el trabajo de tus sueños mintiendo en un dato del currículum que nadie va a verificar. ¿Mientes?^La otra finalista necesita el puesto mucho más que tú.|2|e
+Puedes borrar de tu memoria el peor día de tu vida. ¿Lo haces?^Con el recuerdo se va también todo lo que aprendiste ese día.|2|d
+Encuentras el diario de un amigo abierto en una página donde aparece tu nombre. ¿Lees?^La primera línea dice: «Nunca me he atrevido a decirle que…»|2|ea
+Un tren va a atropellar a cinco desconocidos. Puedes desviarlo, pero matará a una persona. ¿Lo desvías?^Esa persona es alguien de esta mesa.|3|e
+Tu hermano te confiesa que hace años cometió un delito y nunca lo atraparon. ¿Guardas el secreto?^Un inocente está pagando por eso.|3|e
+Te ofrecen diez millones por no volver a hablar jamás con tu mejor amigo. ¿Aceptas?^Tu amigo recibió la misma oferta y ya aceptó.|3|ea
+Tu pareja te fue infiel una sola vez hace diez años y nunca lo supiste. ¿Querrías enterarte hoy?^Saberlo destruiría también a otra familia.|3|er
+Descubres que tu empresa oculta algo que perjudica a sus clientes. Denunciar te cuesta el empleo. ¿Denuncias?^Tu mejor amigo trabaja ahí y también lo perdería.|3|e
+Puedes saber con certeza si tu pareja actual es la definitiva. ¿Quieres saberlo?^La respuesta es no, pero serán diez años felices.|3|rd
+Puedes leer todos los mensajes que tu pareja ha enviado en su vida sin que lo sepa. ¿Los lees?^Tu pareja tiene la misma opción con los tuyos.|3|er
+Alguien que te gusta mucho te corresponde, pero tiene pareja. Dice que la dejará por ti. ¿Sigues adelante?^Su pareja es conocida tuya.|3|er|1
+Cinco pacientes morirán sin trasplante. En la sala de espera hay una persona sana y compatible con todos. Nadie lo haría… pero ¿por qué no, si desviaste el tren?^La persona sana es un asesino condenado.|4|e
+Criaste a un hijo durante diez años y descubres que no es biológicamente tuyo. ¿Cambia algo?^El padre biológico quiere conocerlo.|4|erd
+Mentir bajo juramento salvaría a un amigo que sabes culpable de algo menor. ¿Mientes?^Él ya mintió una vez por ti.|4|ea
+Te ofrecen veinte años más de vida, pero se le restan a un desconocido al azar. ¿Aceptas?^El desconocido tiene 85 años… o 5. No sabrás cuál.|4|e
+Tu pareja propone abrir la relación. Tú no quieres, pero sientes que si dices que no se irá. ¿Qué respondes?^Ya tiene a alguien en mente.|4|rx|1`,
+dos:`tu infancia|1|h
+cosas raras que has comido|1|h
+lugares donde te has quedado dormido|1|h
+tu peor trabajo o tu peor jefe|1|h
+famosos (o casi famosos) que has conocido|1|h
+cosas que rompiste y ocultaste|1|h
+talentos inútiles que tienes|1|p
+tus miedos más absurdos|2|p
+tu época escolar|2|h
+viajes que salieron mal|2|h
+tus primeras veces: el primer beso, el primer sueldo, la primera borrachera|2|r
+mentiras que les dijiste a tus padres|2|h
+cosas que has hecho pasado de copas|2|h
+lo que de verdad piensas de tu trabajo|2|p
+tus ex|3|r
+lo que has hecho por despecho|3|r
+cosas ilegales, o casi, que has hecho|3|e
+tus citas más raras|3|r|1
+lugares donde has besado a alguien|3|x|1
+secretos que le guardas a alguien de esta mesa|4|a
+tu vida sexual|4|x|2
+lugares insólitos donde has tenido sexo, o casi|4|x|2`,
+flag:`Le pone nombre a su auto y le habla|1|h
+Responde los mensajes en segundos, siempre|1|r
+Llora con películas animadas|1|p
+No le gusta ningún animal|1|p
+Te corrige la ortografía en plena discusión|1|h
+No tiene ni una foto con amigos en sus redes|2|rp
+Sigue siendo muy amigo de todos sus ex|2|r
+Trata al mesero distinto que a ti|2|rp
+A los 30, su mamá todavía le agenda las citas médicas|2|hp
+Dice «todas mis ex estaban locas»|2|r
+Te presenta a su familia en la segunda cita|2|r
+Divide la cuenta al centavo|2|hp
+Le da «me gusta» a fotos viejas de su ex «sin querer»|2|rh
+No tiene pasatiempos: solo trabaja|2|p
+Se describe como «brutalmente honesto»|2|p
+Te pide la clave del teléfono «porque no hay nada que esconder»|3|r
+Nunca pide perdón, pero cambia la conducta|3|rp
+Comparten ubicación en tiempo real las 24 horas|3|r
+Va a terapia y cita a su terapeuta en cada pelea|3|rp
+Tras seis meses saliendo, dice que no cree en las etiquetas|3|r|1
+Quiere hablar de lo que le gusta en la cama desde la primera cita|3|x|2
+Guarda fotos íntimas de sus ex «de recuerdo»|4|xe|2`,
+diez:`¿Qué tan grave es dejar en visto a propósito?|1|h
+¿Qué tan bien manejas? Después, el grupo te califica.|1|hp
+¿Qué tan normal es hablar solo en voz alta?|1|h
+¿Qué tan aceptable es llegar media hora tarde a todo?|1|p
+¿Qué tan dramático es {j} cuando se enferma?|1|ha
+¿Qué tan celoso eres? Después, el grupo dice el número real.|2|rp
+¿Qué tan grave es revisarle el teléfono a tu pareja?|2|re
+¿Qué tan importante es el dinero al elegir pareja?|2|rc
+¿Qué tan bien guardas secretos? El grupo confirma o desmiente.|2|a
+¿Qué tan difícil eres de aguantar en un mal día?|2|p
+¿Qué tan grave es mentir para no herir?|2|e
+¿Qué tan normal es no querer tener hijos?|2|c
+¿Qué tan feliz estás con tu vida hoy?|3|d
+¿Qué tan grave es un beso pasado de copas si tienes pareja?|3|re
+¿Qué tan normal es seguir pensando en un ex después de años?|3|rd
+¿Qué tan cerca estás de ser quien querías ser a los 15?|3|d
+¿Qué tan probable es que este grupo siga unido en veinte años?|3|ad
+¿Qué tan importante es el sexo en una relación?|3|x|1
+¿Qué tan bien crees que besas?|3|x|1
+¿Qué tan bueno te consideras en la cama? Sin falsa modestia.|4|x|2
+¿Qué tan aceptable es fantasear con otra persona teniendo pareja?|4|x|2
+¿Qué tan honesto has sido en lo que va de esta partida?|4|a`,
+opi:`La piña en la pizza está bien y la gente exagera|1|h
+Los cumpleaños de adultos están sobrevalorados|1|h
+Llegar puntual a una fiesta es de mala educación|1|h
+Las mascotas no son hijos|2|c
+Ser amigo de un ex casi nunca es sincero|2|r
+El amor a primera vista es atracción con buena publicidad|2|r
+Trabajar en lo que amas es un privilegio, no una meta realista|2|cd
+Quien dice «yo soy muy directo» suele ser solo grosero|2|p
+El dinero sí compra la felicidad, y bastante|2|c
+Hay que decirle a un amigo que su pareja nos cae mal|2|a
+Se puede amar a dos personas a la vez|3|r
+Una infidelidad emocional es peor que una física|3|r
+La mayoría tiene hijos sin pensarlo de verdad|3|c
+Las amistades de la infancia duran por costumbre, no por afinidad|3|a
+Quien revisa el teléfono de su pareja ya perdió la relación|3|r
+La honestidad total en pareja es una mala idea|3|r
+Casi toda amistad entre un hombre y una mujer esconde el interés de alguno|3|rc
+La monogamia no es natural: es un acuerdo|3|rc|1
+La compatibilidad sexual pesa tanto como el amor|3|x|1
+El tamaño sí importa|3|x|2
+Perdonar una infidelidad es falta de amor propio|4|rc
+La familia no merece lealtad incondicional|4|cd`,
+perd:`Tu amigo olvidó tu cumpleaños por completo.^Cumplías 30, hubo fiesta y no fue.|1|a
+Un amigo publicó una foto tuya horrible y se negó a borrarla.|1|ha
+Un amigo le contó a la persona que te gusta que te gustaba, «para ayudarte».|1|ha
+Tu pareja le contó a su mejor amigo un secreto tuyo muy íntimo.^Su amigo ya lo repitió.|2|ra
+Un amigo te dejó plantado para irse con alguien que acababa de conocer.^Ese día ibas a contarle algo importante.|2|a
+Tu hermano te pidió dinero prestado, nunca lo devolvió y se fue de vacaciones.|2|e
+Tu pareja te mintió sobre cuánto gana desde que se conocieron.|2|re
+Tu pareja fingió durante meses que le gustaba algo de ti que en realidad no soporta.|2|r
+Tu pareja siguió hablando con su ex a escondidas, «solo como amigos».^Borraba los mensajes.|3|r
+Un amigo besó a tu ex un mes después de que terminaron.^Te lo contó él mismo al día siguiente.|3|ar
+Tus padres te ocultaron durante años algo importante sobre la familia.^Lo hicieron porque tú se lo pediste de niño.|3|d
+Un amigo habló mal de ti a tus espaldas y te llegó la captura de pantalla.^Todo lo que dijo era verdad.|3|a
+Un amigo se quedó con el crédito de una idea tuya en el trabajo.^Gracias a eso lo ascendieron.|3|ae
+Tu amigo no fue al funeral de alguien de tu familia.^Dijo que no soporta los funerales.|3|ad
+Tu pareja leyó todo tu teléfono mientras dormías.^Y encontró algo.|3|r
+Tu pareja le escribió mensajes subidos de tono a otra persona, pero nunca se vieron.^Fue durante una crisis entre ustedes.|3|rx|1
+Tu pareja todavía guarda fotos íntimas de su ex.^Dice que había olvidado que existían.|3|x|2
+Tu pareja te fue infiel una sola vez, pasada de copas, y te lo confesó llorando.^Fue con alguien que conoces.|4|r
+Tu mejor amigo sabía que tu pareja te engañaba y no dijo nada.^Tu pareja le había jurado que ya había terminado.|4|ar
+Tu pareja ha fingido en la cama durante toda la relación.^Dice que lo hizo para no herirte.|4|x|2`,
+conoce:`¿Qué pedirías en un restaurante si no pudieras ver el menú?|1|h
+¿Cuál es tu miedo más irracional?|1|p
+¿Qué canción pones cuando nadie te escucha?|1|h
+¿Qué harías primero si ganaras la lotería?|1|h
+¿Qué comida no puedes ni oler?|1|h
+¿Cuál es tu peor hábito, según tú?|2|p
+¿Qué te hace enojar más rápido?|2|p
+¿A quién de esta mesa llamarías a las tres de la mañana?|2|a
+¿Qué es innegociable para ti en una pareja?|2|r
+¿Qué trabajo harías si el dinero no importara?|2|d
+¿Qué mentira dices con más frecuencia?|2|p
+¿Qué te avergüenza más de quien eras hace diez años?|2|h
+¿Qué es lo primero que miras en alguien que te atrae?|2|rx|1
+¿De qué te arrepientes más?|3|d
+¿Cuál es tu mayor inseguridad?|3|dp
+¿Perdonarías una infidelidad: sí, no o depende?|3|r
+¿Cuál fue tu relación más importante?|3|rd
+¿Qué harías en tu último día de vida?|3|d
+¿Cuál es tu tipo, físicamente y sin diplomacia?|3|x|1
+¿Qué opinas en secreto de la pareja (o del último ex) de {j}?|4|ar
+¿Qué es lo que más te excita?|4|x|2
+¿Has tenido más o menos parejas sexuales de lo que este grupo cree?|4|x|2`,
+rank:`quién sobreviviría más tiempo en una isla desierta|1|h
+quién tarda más en arreglarse|1|h
+quién maneja peor|1|h
+quién tiene más probabilidades de hacerse millonario|1|p
+quién es más dramático|1|hp
+quién moriría primero en una película de terror|1|h
+quién guarda peor los secretos|2|a
+quién da los mejores consejos y no sigue ninguno|2|ap
+quién es más celoso|2|r
+quién miente mejor|2|p
+quién es más rencoroso|2|p
+quién sería mejor padre o madre|2|d
+quién terminará antes en un escándalo|2|h
+quién tiene peor gusto eligiendo pareja|3|r
+quién es más difícil de conocer de verdad|3|d
+quién cambiaría más si tuviera mucho dinero|3|pe
+quién es mejor amigo cuando las cosas van mal|3|a
+quién coquetea más sin darse cuenta (o dándose mucha cuenta)|3|rx|1
+quién besa mejor, según la intuición del grupo|3|x|1
+quién tiene más probabilidades de ser infiel|4|re
+quién necesita más la aprobación de los demás|4|pd
+quién tiene la vida sexual más interesante|4|x|2`
+};
+const D2={
+prob:`olvide el cumpleaños de su propia pareja|1|hr
+se ría solo recordando un chiste de hace una semana|1|h
+adopte cinco gatos y diga que fue sin querer|1|h
+discuta con un desconocido en internet hasta las tres de la mañana|1|hp
+llegue tarde a su propia boda|1|h
+gaste el sueldo completo en la primera semana|1|p
+envíe un audio de siete minutos para decir «ok»|1|h
+entre en una estafa piramidal convencido de que esta vez sí funciona|2|hp
+renuncie al trabajo por un impulso|2|p
+se case con alguien que conoció hace tres meses|2|r
+diga «estoy bien» estando claramente mal|2|pd
+tenga un chat grupal donde falta alguien de esta mesa|2|a
+niegue algo aunque existan capturas de pantalla|3|p
+perdone lo imperdonable por no quedarse solo|3|rd
+termine una relación por mensaje|3|r
+haya sentido algo por alguien de esta mesa|3|ra|1
+bese a alguien esta misma noche|3|x|1
+tenga una aventura de oficina|3|xr|2
+tenga un amante sin que ninguno de nosotros lo sospeche|4|xr|2
+se quede con una herencia sin repartirla|4|e`,
+nunca:`he fingido que me sabía una canción y la he cantado mal|1|h
+me he escondido en mi casa para no abrirle a una visita|1|h
+le he dicho «mamá» o «papá» a un profesor|1|h
+he asentido en una reunión sin entender nada|1|h
+he usado la misma ropa tres días seguidos|1|h
+me he quedado dormido en una cita|1|hr
+he inventado una enfermedad para no ir a trabajar|2|pe
+he leído los mensajes de un grupo y he fingido no haberlos visto|2|a
+he vuelto a mirar el perfil de alguien que me rompió el corazón|2|rd
+he terminado una amistad sin dar explicaciones|2|a
+he sentido celos de un amigo de mi pareja|2|r
+he coqueteado para conseguir un descuento o un favor|2|h|1
+he dicho que estaba soltero sin estarlo|3|re
+me he enamorado de alguien con pareja|3|rd
+he desaparecido sin explicación después de varias citas|3|r
+he besado a un amigo y luego hicimos como si nada|3|ra|1
+he besado a más de una persona en la misma noche|3|x|1
+he tenido una aventura de una noche de la que me arrepiento|3|x|2
+he tenido algo con alguien del trabajo|3|xr|2
+he pensado en dejarlo todo y no se lo he dicho a nadie|4|d`,
+pref:`Solo poder susurrar // Solo poder gritar|1|h
+Narrar en voz alta todo lo que haces // Que un narrador cuente todo lo que piensas|1|h
+Llegar siempre veinte minutos antes // Llegar siempre diez minutos tarde|1|p
+No volver a usar el teléfono de noche // No volver a tomar café|1|hp
+Ser el más inteligente del grupo // Ser el más querido|2|p
+Que tu ex sea tu jefe // Que tu jefe sea tu suegro|2|hr
+Una boda enorme que no quieres // Ninguna celebración|2|r
+Tener siempre la razón y que nadie te crea // Equivocarte siempre y que todos te sigan|2|p
+Una casa enorme lejos de todos // Un cuarto pequeño al lado de tus amigos|2|ad
+Ser famoso sin vida privada // Ser anónimo y no dejar huella|2|d
+Conocer el futuro de tu relación // Conocer todo el pasado de tu pareja|3|r
+Ser recordado por algo que no hiciste // Ser olvidado por todo lo que sí hiciste|3|d
+Perder a tu mejor amigo por decirle una verdad // Conservarlo con una mentira|3|ae
+Que tu pareja gane muchísimo más que tú // Que dependa de ti económicamente|3|rc
+Diez años con el amor de tu vida y perderlo // No conocerlo nunca|3|rd
+Una pareja muy atractiva que te aburre // Una que te fascina y no te atrae|3|rx|1
+Una pareja con un pasado muy movido // Una sin ninguna experiencia|3|x|1
+Saber quién de esta mesa ha hablado mal de ti // Quedarte con la duda|4|a
+Vivir sin amor de pareja // Vivir sin amigos|4|d
+Sexo a diario con la misma persona de por vida // Una vez al año con quien quieras|4|x|2
+Que tu pareja conozca todas tus fantasías // Conocer tú todas las suyas|4|x|2`,
+inc:`¿Qué es lo más caro que has comprado y nunca has usado?|1|h
+¿Qué talento dices tener y en realidad no tienes?|1|hp
+¿Qué mensaje enviaste por error y todavía te persigue?|1|h
+¿Qué es lo más infantil que sigues haciendo?|1|hp
+¿A quién de aquí le pedirías dinero prestado y a quién jamás?|2|a
+¿Qué fue lo último que buscaste en internet y no quieres que veamos?|2|h
+¿Cuál es tu mayor miedo en una relación?|2|rd
+¿Qué te gustaría que te dijeran más seguido?|2|d
+¿Quién fue tu primer amor y qué sabes hoy de esa persona?|2|r
+¿Qué te molesta de {j} y nunca se lo has dicho?|3|a
+¿Cuál es la crítica que más te ha dolido porque era cierta?|3|pd
+¿Por qué terminó de verdad tu última relación?|3|r
+¿Qué harías distinto si nadie de tu familia fuera a enterarse?|3|d
+¿Qué amistad perdiste por tu culpa?|3|ad
+¿En qué momento te has sentido un fraude?|3|d
+¿Cuál es el beso que más te arrepientes de haber dado?|3|rx|1
+¿Qué es lo más atrevido que has escrito en un mensaje?|3|x|1
+¿Qué es lo que más disfrutas en la cama y te cuesta pedir?|4|x|2
+¿Cuál es el lugar más arriesgado donde has tenido sexo?|4|x|2
+¿Qué secreto tuyo conoce una sola persona en el mundo? No digas el secreto: di quién.|4|d`,
+dil:`Te dan cambio de más en una tienda pequeña. ¿Lo devuelves?^El dueño te cobró de más la semana pasada.|1|e
+Un amigo te enseña con orgullo algo que hizo y es francamente malo. ¿Le dices la verdad?^Mañana lo presenta ante mucha gente.|1|ea
+La noche anterior al examen final te llegan las respuestas. ¿Las miras?^Todos tus compañeros ya las vieron.|1|e
+Un amigo te pide una recomendación para un puesto en el que crees que lo hará mal. ¿La escribes?^Si no consigue el trabajo, pierde su casa.|2|ea
+Ves a un desconocido robar comida en un supermercado. ¿Lo delatas?^Lleva también dos botellas de licor caro.|2|e
+Tu pareja no soporta a tu mejor amigo y te pide que lo veas menos. ¿Cedes?^Tu amigo le faltó el respeto primero.|2|ra
+Descubres que un compañero que hace lo mismo que tú gana el doble. ¿Reclamas?^Te enteraste leyendo algo que no debías.|2|e
+Puedes delatar a un compañero que hace trampa y quedarte con su ascenso. ¿Lo haces?^Fue quien te consiguió el trabajo.|3|e
+Una amiga te confiesa que le es infiel a su novio, que también es tu amigo. ¿De qué lado estás?^Él le fue infiel primero y tú lo sabías.|3|ear
+Un familiar te deja toda su herencia a ti y nada a tus hermanos. ¿La repartes?^Tus hermanos nunca lo visitaron.|3|e
+Tu mejor amigo se casa en dos días con alguien que tú sabes que no lo quiere. ¿Hablas?^Tu única prueba es una conversación que escuchaste a escondidas.|3|ea
+Te ofrecen el éxito profesional que siempre quisiste a cambio de no tener nunca una relación estable. ¿Aceptas?^Puedes romper el trato, pero lo pierdes todo.|3|d
+Un amigo te pide que le mientas a su pareja para cubrirlo una noche. ¿Lo cubres?^Su pareja te lo pregunta directamente, mirándote a los ojos.|3|ea
+Podrías recuperar a un ex que todavía amas, pero tendrías que romper su relación actual. ¿Lo intentas?^Esa persona te ha dicho que hoy es feliz.|3|er
+Puedes vivir la vida perfecta dentro de una simulación sin saber que lo es. ¿Te conectas?^Tus seres queridos se quedan afuera.|3|d
+Te llega por error un mensaje íntimo destinado a otra persona. ¿Lo lees completo?^Es de la pareja de un amigo, y no era para tu amigo.|3|er|1
+Puedes evitar una tragedia que matará a cien desconocidos, pero perderás a la persona que más quieres. ¿Lo haces?^Nadie sabrá nunca que pudiste elegir.|4|e
+Descubres que tu padre tiene otra familia. ¿Se lo dices a tu madre?^Ella lo sabe hace años y eligió callar.|4|ed
+Queda una sola dosis de un medicamento y dos personas la necesitan: un niño desconocido y un familiar anciano. ¿A quién se la das?^El familiar es quien te crió.|4|e
+Tu pareja te pregunta si alguna vez te ha atraído alguien de su círculo. La respuesta es sí. ¿Qué dices?^Es su hermano o su hermana.|4|rx|1`,
+dos:`tus mascotas, actuales o pasadas|1|h
+tus hábitos al dormir|1|h
+accidentes y cicatrices|1|h
+cosas que coleccionaste|1|h
+tu historial en la cocina|1|h
+lo que hacías a los quince años|1|h
+cosas que has perdido|1|h
+tu relación con el dinero|2|p
+tus supersticiones y manías|2|p
+vergüenzas que pasaste en público|2|h
+cosas que has hecho por amor|2|r
+tus vecinos o compañeros de vivienda|2|h
+veces que te salvaste de milagro|2|h
+lo que hay en tu historial de búsqueda|3|h
+tus peores decisiones|3|d
+peleas que has tenido|3|p
+personas que te han gustado en secreto|3|r|1
+besos que no debiste dar|3|x|1
+cosas que nunca le contaste a una pareja|4|r
+tus experiencias más atrevidas|4|x|2`,
+flag:`Aplaude cuando el avión aterriza|1|h
+Duerme con calcetines|1|h
+Tiene 14,000 correos sin leer|1|hp
+Le habla a su mascota como a un bebé|1|h
+Publica cada cosa que come|1|h
+No ha leído un libro desde el colegio|2|p
+Llama a su mamá todos los días|2|rp
+Nunca ha vivido solo|2|p
+Te dice «te amo» a la segunda semana|2|r
+Su grupo de amigos de toda la vida no deja entrar a nadie nuevo|2|a
+Se lleva mejor con sus ex suegros que con sus ex|2|rh
+Es amable con todo el mundo menos con su familia|3|p
+No discute nunca: se queda callado y se va|3|rp
+Recuerda cada error tuyo con fecha exacta|3|rp
+Cambia de personalidad según con quién esté|3|p
+Te pide que borres las fotos con tus ex|3|r
+Dice que no es celoso, pero pregunta quién es cada persona que te escribe|3|r
+Coquetea con todo el mundo «porque así es su forma de ser»|3|r|1
+Lleva la cuenta exacta de con cuántas personas ha estado|3|x|2
+Compara lo que haces en la cama con lo que hacían sus ex|4|x|2`,
+diez:`¿Qué tan grave es contar el final de una serie?|1|h
+¿Qué tan bien cocinas? El grupo decide si es cierto.|1|h
+¿Qué tan adicto eres al teléfono?|1|p
+¿Qué tan aceptable es comer de la nevera ajena sin preguntar?|1|ha
+¿Qué tan bien baila {j}?|1|ha
+¿Qué tan orgulloso eres a la hora de pedir perdón?|2|p
+¿Qué tan grave es olvidar un aniversario?|2|r
+¿Qué tan importante es que tu pareja les caiga bien a tus amigos?|2|ra
+¿Qué tan dispuesto estarías a mudarte de país por amor?|2|rd
+¿Qué tan bien manejas el dinero?|2|p
+¿Qué tan cómodo estás con el silencio?|2|pd
+¿Qué tan grave es seguir a tu ex en redes?|2|r
+¿Qué tan sincero eres cuando te preguntan «¿cómo estás?»|3|d
+¿Qué tan satisfecho estás con tu trabajo?|3|d
+¿Qué tan grave es coquetear por mensajes teniendo pareja?|3|re|1
+¿Qué tan atractivo te consideras? El grupo opina después.|3|x|1
+¿Qué tan importante es la atracción física para que te enamores?|3|rx|1
+¿Qué tan abierto eres a probar cosas nuevas en la cama?|4|x|2
+¿Qué tan satisfecho estás con tu vida sexual actual?|4|x|2
+¿Qué tan preparado estás para que este grupo lo sepa todo de ti?|4|ad`,
+opi:`El desayuno es la comida más sobrevalorada del día|1|h
+Las series largas ya no valen el tiempo que piden|1|h
+Los regalos por obligación deberían desaparecer|1|h
+Un audio de más de un minuto es una falta de respeto|1|h
+Viajar no te hace más interesante|2|c
+Las redes sociales han mejorado las amistades más de lo que las han dañado|2|ac
+Nadie es amigo de verdad de sus compañeros de trabajo|2|a
+Es mejor estar solo que conformarse con alguien|2|rd
+Los polos opuestos no se atraen: se desgastan|2|r
+Una pareja debe tener cuentas bancarias separadas|2|rc
+Decir «te amo» demasiado le quita valor|2|r
+Casarse ya no tiene sentido|3|rc
+Los celos, en pequeña dosis, son una muestra de amor|3|r
+Es válido terminar una amistad porque cambiaste de etapa|3|a
+No se le debe lealtad a un amigo que hace algo malo|3|ae
+La gente no cambia: solo aprende a disimular|3|pd
+Ser fiel es una decisión, no un sentimiento|3|r
+La atracción física se puede construir con el tiempo|3|rx|1
+Una relación puede sobrevivir sin sexo|3|x|2
+Saber cuántas parejas ha tenido el otro no le aporta nada a una relación|3|x|2
+Los padres también deben pedirles perdón a sus hijos|4|d`,
+perd:`Un amigo se comió lo último que quedaba y dijo que no fue él.|1|h
+Tu pareja vio sin ti el final de la serie que seguían juntos.|1|hr
+Un amigo canceló tu plan de cumpleaños el mismo día.^Lo viste en las historias de otra fiesta.|2|a
+Tu pareja olvidó su aniversario.^Es el segundo año seguido.|2|r
+Un amigo contó en público una anécdota vergonzosa tuya.^Estaba presente alguien a quien querías impresionar.|2|ah
+Un amigo no te invitó a su boda.^Dice que el presupuesto no alcanzaba.|2|a
+Un amigo le contó a otro algo que le habías confiado en secreto.|2|a
+Tu pareja criticó a tu familia delante de ellos.^Tenía razón en todo.|3|r
+Tu mejor amigo se hizo muy cercano a alguien que te hizo daño.|3|a
+Fuiste aval de un amigo, dejó de pagar y te tocó a ti.|3|ae
+Tu pareja tomó una decisión grande (mudanza, trabajo, dinero) sin consultarte.|3|r
+Tu pareja te dijo en una pelea lo que más te duele oír.^Al día siguiente no lo recordaba.|3|rd
+Tu pareja te ocultó que se vio a solas con su ex.^No pasó nada, según ambos.|3|r
+Tu hermano les contó a tus padres algo que le confiaste.^Lo hizo porque estaba preocupado por ti.|3|d
+Tu pareja mantiene un perfil activo en una aplicación de citas.^Dice que era solo curiosidad.|3|r|1
+Un amigo coqueteó con tu pareja delante de ti.^Tu pareja le siguió el juego.|3|ar|1
+Tu pareja les contó a sus amigos detalles de su vida íntima contigo.|3|x|2
+Un amigo desapareció cuando más lo necesitabas y volvió meses después como si nada.^Estaba pasando por algo peor que tú.|4|ad
+Tu pareja te confiesa que al principio estaba contigo por interés.^Hoy te ama de verdad.|4|rd
+Tu pareja pensó en otra persona estando contigo, y te lo dijo.|4|x|2`,
+conoce:`¿Cuál es tu pedido de comida a domicilio más frecuente?|1|h
+¿Qué serie o película has visto más veces?|1|h
+¿Qué harías con un día libre sin obligaciones?|1|h
+¿Qué te pone de mal humor por la mañana?|1|p
+¿Eres de llegar temprano o de llegar tarde?|1|p
+¿Qué compras aunque no lo necesites?|1|h
+¿Qué superpoder elegirías?|1|h
+¿Cuál es tu mayor orgullo?|2|d
+¿Cuando te enojas mucho, gritas, callas o te vas?|2|p
+¿Qué defecto no soportas en los demás?|2|p
+¿Quién de esta mesa crees que te conoce mejor?|2|a
+¿Cuál es tu idea de una cita perfecta?|2|r|1
+¿A qué edad fuiste más feliz?|3|d
+¿Qué te hace sentir querido?|3|rd
+¿Qué te haría terminar una amistad de inmediato?|3|a
+¿Qué cambiarías de tu forma de ser?|3|dp
+¿Prefieres una verdad dolorosa o que te la ahorren?|3|d
+¿Qué te atrae más: la inteligencia, el humor o el físico?|3|x|1
+¿Luz encendida o apagada?|4|x|2
+¿Qué es lo que nunca harías en la cama?|4|x|2`,
+rank:`quién contesta más rápido los mensajes|1|h
+quién come más|1|h
+quién es más tacaño|1|hp
+quién se ríe más fuerte|1|h
+quién llegaría más lejos en un concurso de talentos|1|h
+quién es más desordenado|1|p
+quién aguantaría más tiempo sin teléfono|1|p
+quién es más terco|2|p
+quién se enamora más rápido|2|r
+quién es más chismoso|2|a
+quién gasta más de lo que tiene|2|p
+quién tiene más probabilidades de volver con un ex|2|r
+quién pide perdón con más facilidad|2|p
+quién aguanta menos una crítica|3|p
+quién ha cambiado más desde que se conocen|3|d
+quién oculta mejor lo que siente|3|d
+quién es más exigente al elegir pareja|3|r
+quién tiene más historias sin contar|3|d
+quién es más atrevido cuando nadie lo ve|3|x|1
+quién ha roto más corazones|3|rx|1
+quién tiene la mente más sucia|4|x|2`
+};
+for(const g in D2)D[g]+='\n'+D2[g];
+const CARDS=[],BY={};
+for(const g in D)D[g].split('\n').forEach((ln,k)=>{const[t,l,c,a]=ln.split('|');const c0={id:g+k,g,l:+l,cats:[...c],a:+(a||0)};
+ if(g==='pref')c0.o=t.split(' // ');else{const[x,tw]=t.split('^');c0.x=x;if(tw)c0.tw=tw}
+ CARDS.push(c0);BY[c0.id]=c0});
+const text=c=>c.g==='prob'?'¿Quién es más probable que '+c.x+'?':c.g==='nunca'?'Yo nunca nunca '+c.x:c.g==='dos'?'Tres afirmaciones sobre '+c.x:c.g==='rank'?'Ordenen al grupo: '+c.x:c.o?c.o.join(' / '):c.x;
+
+/* ---------- motor ---------- */
+const all=o=>Object.fromEntries(Object.keys(o).map(k=>[k,true]));
+let S={players:[],cfg:{games:all(G),cats:all(CAT),lv:{1:true,2:true,3:true,4:false},adult:0,count:30,mode:'mix'},favs:[],ses:null,ui:{light:false,sound:true,vib:true}};
+let view='home',dir='',sheet=false,twist=false;
+const KEY='sinfiltro-v1';
+function save(){try{if(guest()){const st=JSON.parse(localStorage.getItem(KEY))||{};st.favs=S.favs;st.ui=S.ui;localStorage.setItem(KEY,JSON.stringify(st))}else localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.cfg){S=Object.assign(S,s);S.ui=Object.assign({light:false,sound:true,vib:true},s.ui);S.cfg.games=Object.assign(all(G),s.cfg.games)}}catch(e){}}
+let ac=null;
+const TONES={tap:[[520,.04]],card:[[380,.05],[560,.06]],fav:[[660,.07],[990,.1]],tick:[[880,.09]],go:[[1175,.3]],reveal:[[330,.08],[262,.16]]};
+function snd(k){if(!S.ui.sound)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();let t=ac.currentTime;
+ for(const[f,d]of TONES[k]){const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.16,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d+.02);t+=d}}catch(e){}}
+function vib(p){if(!S.ui.vib)return;try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
+const FX={next:['card',12],prev:['card',12],skip:['card',[8,30,8]],fav:['fav',[10,40,20]],unfav:['tap',8],twist:['reveal',40],start:['go',60],again:['go',60],playfavs:['go',60]};
+function fx(a){const f=FX[a]||['tap',8];snd(f[0]);vib(f[1])}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function eligible(cfg,ex){ex=new Set(ex||[]);return CARDS.filter(c=>cfg.games[c.g]&&cfg.lv[c.l]&&c.a<=cfg.adult&&c.cats.some(k=>cfg.cats[k])&&!ex.has(c.id))}
+/* reparte los juegos sin repetir el mismo dos veces seguidas mientras haya alternativa */
+function interleave(cs){const by={};shuffle(cs).forEach(c=>(by[c.g]=by[c.g]||[]).push(c));const out=[];let last=null;
+ for(;;){const ks=Object.keys(by).filter(k=>by[k].length);if(!ks.length)break;
+  let op=ks.filter(k=>k!==last);if(!op.length)op=ks;
+  let r=Math.random()*op.reduce((s,k)=>s+by[k].length,0),k;for(k of op){r-=by[k].length;if(r<0)break}
+  out.push(by[k].pop());last=k}
+ return out}
+function pick(cfg,ex,n){let sel=interleave(eligible(cfg,ex));if(n)sel=sel.slice(0,n);
+ if(cfg.mode==='prog')sel=[1,2,3,4].flatMap(l=>interleave(sel.filter(c=>c.l===l)));return sel}
+function assign(c){const s=S.ses,e={i:c.id};
+ if(G[c.g].t)e.p=s.order[s.tc++%s.order.length];
+ if(text(c).includes('{j}')){const o=s.order.filter(n=>n!==e.p);e.j=o[Math.floor(Math.random()*o.length)]}
+ return e}
+function startGame(cards){S.ses={order:shuffle(S.players),tc:0,deck:[],idx:0,skip:[]};S.ses.deck=cards.map(assign);twist=false;dir='';view='play';save()}
+function retail(){const s=S.ses,seen=s.deck.slice(0,s.idx+1),left=s.deck.length-seen.length;
+ const tail=pick(S.cfg,seen.map(e=>e.i).concat(s.skip),S.cfg.count?left:0);s.deck=seen.concat(tail.map(assign));save()}
+
+/* ---------- interfaz ---------- */
+const $=document.getElementById('app');
+const esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+const svg=p=>`<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
+const I={back:svg('<path d="M15 5l-7 7 7 7"/>'),next:svg('<path d="M9 5l7 7-7 7"/>'),skip:svg('<path d="M5 5l8 7-8 7zM18 5v14"/>'),heart:svg('<path d="M12 20s-7-4.6-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.400-7 10-7 10z"/>'),menu:svg('<path d="M9 5v14M15 5v14"/>'),x:svg('<path d="M6 6l12 12M18 6L6 18"/>')};
+const chip=(a,v,on,label,cls='',st='')=>`<button class="chip ${cls} ${on?'on':''}" data-a="${a}" data-v="${v}" aria-pressed="${!!on}" ${st}>${label}</button>`;
+function filters(){const c=S.cfg;return `
+ <div class="sec"><span class="lbl">Intensidad</span><div class="row">${[1,2,3,4].map(l=>chip('lv',l,c.lv[l],`<i>${l}</i>${LV[l]}`)).join('')}</div></div>
+ <div class="sec"><span class="lbl">Contenido +18</span><div class="row">${AD.map((n,k)=>chip('adult',k,c.adult===k,n)).join('')}</div>
+ <p class="note">Sugerente es atrevido sin lenguaje explícito. Explícito incluye preguntas sexuales directas.</p></div>`}
+function prefs(){const u=S.ui;return `<div class="sec"><span class="lbl">Ajustes</span><div class="row">${chip('ui','light',u.light,'Tema claro')}${chip('ui','sound',u.sound,'Sonidos')}${chip('ui','vib',u.vib,'Vibración')}</div></div>`}
+function home(){const n=S.ses&&S.ses.idx<S.ses.deck.length;
+ return `<header class="hero"><h1 class="logo"><span>Sin</span><span class="cens">Filtro</span></h1>
+ <p class="tag">Una baraja para tres o más adultos. El teléfono muestra la tarjeta; lo demás lo ponen ustedes.</p></header>
+ <div class="stack">${n?`<button class="btn go" data-a="resume">Continuar partida · ${S.ses.idx+1} de ${S.ses.deck.length}</button>`:''}
+ <button class="btn ${n?'':'go'}" data-a="setup" data-v="">Partida nueva con todos los juegos</button>
+ <button class="btn" data-a="favs">Favoritas (${S.favs.length})</button>
+ ${NET?'':'<button class="btn" data-a="online">Jugar online: cada uno en su móvil</button>'}</div>
+ <section class="sec"><span class="lbl">Los doce juegos</span><div class="games">${Object.keys(G).map(g=>
+ `<button class="gt" style="--gc:${G[g].c}" data-a="setup" data-v="${g}"><b>${G[g].n}</b><small>${CARDS.filter(c=>c.g===g).length} tarjetas</small></button>`).join('')}</div>
+ ${prefs()}<p class="note">Prototipo con ${CARDS.length} tarjetas originales. Todo se guarda solo en este dispositivo. El modo online solo envía la tarjeta en pantalla y los nombres.</p></section>`}
+function setup(){const c=S.cfg,n=eligible(c).length,ok=S.players.length>=3&&n>0;
+ return `<div class="top"><button class="ic" data-a="home" aria-label="Volver al inicio">${I.back}</button><h2>Partida nueva</h2></div>
+ <div class="sec"><span class="lbl">Jugadores (mínimo 3)</span><div class="row">${S.players.map((p,k)=>`<button class="chip on" data-a="delp" data-v="${k}" aria-label="Quitar a ${esc(p)}">${esc(p)} <i>✕</i></button>`).join('')}</div>
+ <div class="field"><input id="pname" maxlength="18" placeholder="Nombre" autocomplete="off" aria-label="Nombre del jugador"><button class="btn sm" data-a="addp">Agregar</button></div></div>
+ <div class="sec"><span class="lbl">Orden de las tarjetas</span><div class="row">${chip('mode','mix',c.mode==='mix','Mezclado')}${chip('mode','prog',c.mode==='prog','Progresivo: de suave a intenso')}</div></div>
+ <div class="sec"><span class="lbl">Juegos</span><div class="row">${Object.keys(G).map(g=>chip('game',g,c.games[g],G[g].n,'g',`style="--gc:${G[g].c}"`)).join('')}</div>
+ <div class="row"><button class="chip" data-a="allg" data-v="1">Todos</button><button class="chip" data-a="allg" data-v="">Ninguno</button></div></div>
+ <div class="sec"><span class="lbl">Temas</span><div class="row">${Object.keys(CAT).map(k=>chip('cat',k,c.cats[k],CAT[k])).join('')}</div></div>
+ ${filters()}
+ <div class="sec"><span class="lbl">Duración</span><div class="row">${[15,30,50,0].map(v=>chip('count',v,c.count===v,v?v+' tarjetas':'Hasta agotar')).join('')}</div></div>
+ <div class="foot"><p class="note">${n} tarjetas cumplen estos filtros${S.players.length<3?'. Faltan jugadores':''}${c.cats.x&&!c.adult?'. El tema Picante necesita activar +18':''}.</p>
+ <button class="btn go" data-a="start" ${ok?'':'disabled'}>Empezar</button></div>`}
+function play(){const s=S.ses;if(s.idx>=s.deck.length)return end();
+ const e=s.deck[s.idx],c=BY[e.i],g=G[c.g],fav=S.favs.includes(c.id);
+ const sub=t=>esc(t).replace('{j}',esc(e.j||'alguien'));
+ const len=text(c).length,fs=len<55?2.05:len<110?1.65:len<170?1.38:1.2;
+ const V=voting(c)&&voteState(),vt=V&&V.rev?tally(V.v):null;
+ let q;
+ if(c.o&&V)q=`<div class="stack" style="margin:auto 0">${[0,1].map(k=>`<button class="opt ${V.mine==k?'on':''}" data-a="vote" data-v="${k}" ${V.rev?'disabled':''}>${vt?`<em>${vt.c[k]||0}</em>`:''}${esc(c.o[k])}</button>`).join('<div class="or">o</div>')}</div>`;
+ else if(c.o)q=`<div class="stack" style="margin:auto 0"><div class="opt">${esc(c.o[0])}</div><div class="or">o</div><div class="opt">${esc(c.o[1])}</div></div>`;
+ else q=`<p class="q" style="font-size:${fs}rem">${sub(text(c))}</p>`;
+ let extra='';
+ if(c.g==='prob'||c.g==='flag'||c.g==='diez')extra=`<button class="cbtn" data-a="count">Contar 3, 2, 1</button>`;
+ if(V)extra=voteBox(c,V,vt);
+ if(c.tw)extra+=twist?`<p class="twist">${esc(c.tw)}</p>`:`<button class="cbtn" data-a="twist">${g.tw}</button>`;
+ return `<div class="play"><div class="top"><button class="ic" data-a="sheet" aria-label="Pausa y ajustes">${I.menu}</button>
+ <div class="prog"><span>Tarjeta ${s.idx+1} de ${s.deck.length}</span><div class="bar"><i style="width:${(s.idx+1)/s.deck.length*100}%"></i></div></div></div>
+ <article class="card ${dir}" id="card" style="--gc:${g.c}"><div class="band"><b>${g.n}</b><span class="dots" title="Intensidad ${c.l}: ${LV[c.l]}">${[1,2,3,4].map(l=>`<i class="${l<=c.l?'f':''}"></i>`).join('')}</span></div>
+ <div class="cbody"><span class="meta">${c.cats.map(k=>CAT[k]).join(' · ')}${c.a?' · +18':''}</span>
+ ${e.p?`<p class="who"><small>${g.t}</small>${esc(e.p)}</p>`:''}${q}${extra}<p class="how">${V?VG[c.g].i:g.i}</p></div></article>
+ <div class="ctl"><button class="ic" data-a="prev" aria-label="Tarjeta anterior" ${s.idx?'':'disabled style="opacity:.35"'}>${I.back}</button>
+ <button class="btn" data-a="skip">Omitir</button>
+ <button class="ic ${fav?'on':''}" data-a="fav" aria-label="${fav?'Quitar de favoritas':'Guardar como favorita'}" aria-pressed="${fav}">${I.heart}</button>
+ <button class="btn go" data-a="next">Siguiente</button></div></div>
+ ${sheet&&guest()?`<div class="sheet" data-a="sheetbg"><div><div class="top"><h2>Pausa</h2><button class="ic" data-a="apply" aria-label="Cerrar">${I.x}</button></div>
+ ${prefs()}<p class="note">Los filtros y la duración los elige quien creó la sala.</p>
+ <div class="stack"><button class="btn go" data-a="apply">Seguir jugando</button><button class="btn" data-a="leave">Salir de la sala</button></div></div></div>`:''}
+ ${sheet&&!guest()?`<div class="sheet" data-a="sheetbg"><div><div class="top"><h2>Pausa</h2><button class="ic" data-a="apply" aria-label="Cerrar">${I.x}</button></div>
+ ${filters()}${prefs()}<p class="note">Quedan ${eligible(S.cfg,s.deck.slice(0,s.idx+1).map(x=>x.i).concat(s.skip)).length} tarjetas nuevas con estos filtros. Las que ya salieron no se repiten.</p>
+ <div class="stack"><button class="btn go" data-a="apply">Seguir jugando</button><button class="btn" data-a="home">Salir al inicio (la partida queda guardada)</button><button class="btn" data-a="finish">Terminar partida</button></div></div></div>`:''}`}
+function end(){const s=S.ses;return `<div class="top"><h2>Fin de la baraja</h2></div>
+ <p class="big">${s.deck.length}<br>tarjetas</p><p class="tag">${s.skip.length} omitidas · ${S.favs.length} favoritas guardadas. Lo que se dijo en la mesa no quedó registrado en ningún lado.</p>
+ ${guest()?`<div class="stack" style="margin-top:auto"><p class="note">Quien creó la sala decide si hay otra ronda.</p><button class="btn" data-a="leave">Salir de la sala</button></div>`:`<div class="stack" style="margin-top:auto"><button class="btn go" data-a="again">Otra ronda sin repetir tarjetas</button><button class="btn" data-a="setup" data-v="keep">Cambiar la configuración</button><button class="btn" data-a="home">Inicio</button></div>`}`}
+function favs(){const f=S.favs.map(i=>BY[i]).filter(Boolean);
+ return `<div class="top"><button class="ic" data-a="home" aria-label="Volver al inicio">${I.back}</button><h2>Favoritas</h2></div>
+ ${f.length?f.map(c=>`<div class="fav" style="--gc:${G[c.g].c}"><p><small>${G[c.g].n}</small>${esc(text(c)).replace('{j}','alguien')}</p><button class="ic" data-a="unfav" data-v="${c.id}" aria-label="Quitar de favoritas">${I.x}</button></div>`).join('')
+ :'<p class="tag">Todavía no hay favoritas. Durante la partida, toca el corazón para guardar una tarjeta.</p>'}
+ <div class="foot">${S.players.length<3?'<p class="note">Agrega al menos tres jugadores en una partida nueva para jugar con tus favoritas.</p>':''}
+ <button class="btn go" data-a="playfavs" ${f.length&&S.players.length>=3?'':'disabled'}>Jugar solo con favoritas</button></div>`}
+function render(){document.body.classList&&document.body.classList.toggle('light',!!S.ui.light);
+ if(guest())guestView();
+ const v=view;$.innerHTML=netbar()+({home,setup,play,favs,lobby})[view]()+netSheet();
+ if(v!=='play'&&v!==lastView)window.scrollTo&&window.scrollTo(0,0);lastView=v;
+ if(NET&&NET.role==='host')bcast()}
+let lastView='';
+function countdown(){const o=document.createElement('div');o.className='count';document.body.appendChild(o);let n=3;
+ const tick=()=>{if(n>0){o.textContent=n--;snd('tick');vib(30);setTimeout(tick,750)}else if(n===0){o.classList.add('w');o.textContent='¡Ya!';snd('go');vib(150);n--;setTimeout(tick,900)}else o.remove()};tick()}
+function addPlayer(){const i=document.getElementById('pname'),v=i.value.trim();if(!v||S.players.includes(v)||S.players.length>=12)return;S.players.push(v);save();render();document.getElementById('pname').focus()}
+function go(n){if(guest()){netAct(n<0?'prev':'next');return}const s=S.ses;s.idx=Math.max(0,s.idx+n);dir=n<0?'b':'';twist=false;fx('next');save();render()}
+const A={
+ home(){sheet=false;view='home'},favs(){view='favs'},resume(){view='play';dir=''},
+ setup(v){if(v!=='keep'){S.cfg.games=v?Object.fromEntries(Object.keys(G).map(g=>[g,g===v])):all(G)}view='setup'},
+ addp:addPlayer,delp(v){S.players.splice(+v,1)},
+ ui(v){S.ui[v]=!S.ui[v]},mode(v){S.cfg.mode=v},game(v){S.cfg.games[v]=!S.cfg.games[v]},allg(v){for(const g in G)S.cfg.games[g]=!!v},
+ cat(v){S.cfg.cats[v]=!S.cfg.cats[v]},lv(v){S.cfg.lv[v]=!S.cfg.lv[v]},adult(v){S.cfg.adult=+v},
+ start(){startGame(pick(S.cfg,[],S.cfg.count))},
+ again(){const used=S.ses.deck.map(e=>e.i).concat(S.ses.skip);let cs=pick(S.cfg,used,S.cfg.count);if(!cs.length)cs=pick(S.cfg,[],S.cfg.count);if(cs.length)startGame(cs);else view='setup'},
+ playfavs(){startGame(shuffle(S.favs.map(i=>BY[i]).filter(Boolean)))},
+ next(){go(1);return 1},prev(){go(-1);return 1},
+ skip(){const s=S.ses,e=s.deck.splice(s.idx,1)[0];s.skip.push(e.i);const pool=eligible(S.cfg,s.deck.map(x=>x.i).concat(s.skip));
+  if(pool.length)s.deck.push(assign(pool[Math.floor(Math.random()*pool.length)]));dir='';twist=false},
+ fav(){const id=S.ses.deck[S.ses.idx].i,k=S.favs.indexOf(id);k<0?S.favs.push(id):S.favs.splice(k,1);dir='x'},
+ unfav(v){S.favs=S.favs.filter(i=>i!==v)},
+ twist(){twist=true;dir='x'},count(v){if(v===undefined){netCount();return 1}S.cfg.count=+v},
+ sheet(){sheet=true;dir='x'},sheetbg(){},apply(){sheet=false;if(!guest())retail();dir='x'},
+ online(){nsheet='online';dir='x'},room(){nsheet=NET?'room':'online';dir='x'},nclose(){nsheet=null;dir='x'},
+ host(){jn=document.getElementById('jname').value.trim();if(!jn){joinErr='Escribe tu nombre para poder votar.';return}joinErr='';
+  try{localStorage.setItem(KEY+'-name',jn)}catch(e){}if(!S.players.includes(jn)&&S.players.length<12)S.players.push(jn);netHost(makeCode(),jn);nsheet='room';dir='x'},
+ vote(v){dir='x';if(NET&&NET.role==='host')hostAct('vote',v,NET.name);else if(guest()&&NET.st==='on'){const k=RS.play&&RS.play.vote&&RS.play.vote.k;myVote={k,v};netSend({t:'act',a:'vote',v})}},
+ reveal(){dir='x';if(guest())netSend({t:'act',a:'reveal'});else hostAct('reveal')},
+ retry(){if(!NET)return;NET.tries=0;NET.err='';if(NET.role==='host')netHost(NET.code,NET.name);else{NET.st='wait';NET.gen=++gen;netJoin(NET.code,NET.name)}},
+ join(){jc=normCode(document.getElementById('jcode').value);jn=document.getElementById('jname').value.trim();const c=jc,n=jn;
+  if(!n||c.length<4){joinErr=!n?'Escribe tu nombre.':'El código tiene cinco letras.';return}joinErr='';localStorage.setItem(KEY+'-name',n);netJoin(c,n);nsheet=null;sheet=false},
+ leave(){netStop();nsheet=null;sheet=false},closeroom(){netStop();nsheet=null},
+ copy(){const u=roomLink();try{navigator.clipboard.writeText(u);copied=true;setTimeout(()=>{copied=false;render()},1600)}catch(e){}},
+ finish(){sheet=false;S.ses.deck.length=S.ses.idx+1;S.ses.idx++}
+};
+/* ---------- online: misma sala de Firebase que SINAPCHIS ----------
+   rooms/{id}/host = uid del anfitrión; rooms/{id}/links/{uid~clave}/{guest,up,down}.
+   Quien crea la sala lleva la baraja; los demás ven la tarjeta en curso y piden acciones. */
+const FB={apiKey:"AIzaSyB4k4bn_an0H7p-i9CqpEUO92xx-XNe7OU",authDomain:"sinapchis-online.firebaseapp.com",databaseURL:"https://sinapchis-online-default-rtdb.firebaseio.com",projectId:"sinapchis-online",storageBucket:"sinapchis-online.firebasestorage.app",messagingSenderId:"1022187309289",appId:"1:1022187309289:web:0cb286637a4f8e12b1c878"};
+const FBU='https://www.gstatic.com/firebasejs/11.10.0/',NETV=1;
+const REMOTE=new Set(['next','prev','skip','twist','count']);
+const ALPH='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+let FBX=null,fbp=null,NET=null,RS=null,gen=0,nsheet=null,joinErr='',copied=false,jn='',jc='';
+function fbInit(){return fbp=fbp||(async()=>{const[app,auth,d]=await Promise.all(['app','auth','database'].map(m=>import(FBU+'firebase-'+m+'.js')));
+ const a=app.getApps().find(x=>x.name==='sinfiltro')||app.initializeApp(FB,'sinfiltro');
+ let au;try{au=auth.initializeAuth(a,{persistence:[auth.browserSessionPersistence,auth.inMemoryPersistence]})}catch(e){au=auth.getAuth(a)}
+ await au.authStateReady();const u=au.currentUser||(await auth.signInAnonymously(au)).user;
+ return FBX={d,db:d.getDatabase(a),uid:u.uid}})().catch(e=>{fbp=null;throw e})}
+const guest=()=>!!NET&&NET.role==='guest';
+const alive=g=>!!NET&&NET.gen===g;
+/* las reglas de la base solo admiten «sinapchis-sala-» + hasta 8 letras; «sf» + 5 nunca choca con una sala de SINAPCHIS (5) */
+const rid=c=>'sinapchis-sala-sf'+c.toLowerCase();
+const normCode=s=>String(s||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6);
+function makeCode(){const r=new Uint32Array(5);crypto.getRandomValues(r);return Array.from(r,x=>ALPH[x%ALPH.length]).join('')}
+const roomLink=()=>location.origin+location.pathname+'?sala='+NET.code;
+function fbSend(ref,str){FBX.d.set(FBX.d.push(ref),str).catch(()=>{})}
+function netSend(m){if(NET&&NET.up&&FBX)fbSend(NET.up,JSON.stringify(m))}
+function netKeep(){try{NET?sessionStorage.setItem(KEY+'-net',JSON.stringify({role:NET.role,code:NET.code,name:NET.name})):sessionStorage.removeItem(KEY+'-net')}catch(e){}}
+function errText(e){const m=String(e&&(e.code||e.message)||e);
+ return /nosala/.test(m)?'No hay ninguna sala abierta con ese código.':/taken/.test(m)?'Ese código ya está en uso. Cierra y crea la sala otra vez.':/version/.test(m)?'Esa sala usa otra versión de SIN FILTRO. Abran todos el mismo archivo.':
+ /permission|denied|admin-restricted|operation-not-allowed/i.test(m)?'El servidor de salas rechazó la conexión.':'No se pudo conectar. Revisa la conexión a internet.'}
+function netFail(e,g){if(!alive(g))return;NET.st='off';NET.err=errText(e);render()}
+function offAll(){if(!NET)return;for(const f of NET.offs||[])try{f()}catch(e){}NET.offs=[];for(const k in NET.peers||{})try{NET.peers[k].off()}catch(e){}}
+function netStop(){if(!NET)return;const n=NET;offAll();NET=null;gen++;netKeep();
+ if(FBX){const d=FBX.d;if(n.role==='host'&&n.room){for(const k in n.peers)fbSend(n.peers[k].down,JSON.stringify({t:'bye'}));d.remove(n.room).catch(()=>{})}
+  if(n.path){d.onDisconnect(n.path).cancel().catch(()=>{});d.remove(n.path).catch(()=>{})}}
+ if(n.role==='guest'){RS=null;S.ses=null;S.players=[];load();view='home';sheet=false;twist=false}}
+
+/* anfitrión */
+async function netHost(code,name){netStop();const g=++gen;NET={role:'host',code,name,st:'wait',peers:{},offs:[],gen:g};netKeep();render();
+ try{const{d,db,uid}=await fbInit();if(!alive(g))return;
+  const room=d.ref(db,'rooms/'+rid(code));let watching=false;
+  NET.offs.push(d.onValue(d.ref(db,'.info/connected'),async s=>{if(!alive(g))return;
+   if(!s.val()){if(NET.st==='on'){NET.st='wait';render()}return}
+   try{try{await d.set(room,{host:uid})}catch(e){const o=(await d.get(d.child(room,'host'))).val();if(o!==uid)throw o?new Error('taken'):e}
+    await d.onDisconnect(room).remove();
+    if(!alive(g)){d.remove(room).catch(()=>{});return}
+    NET.room=room;if(!watching){watching=true;watchLinks(d,room,g);
+     /* si la sala desaparece (p. ej. la desconexión de la pestaña anterior llega tarde), se recupera */
+     NET.offs.push(d.onValue(d.child(room,'host'),h=>{if(alive(g)&&NET.st==='on'&&!h.exists())d.set(room,{host:uid}).then(()=>{NET.last=''}).catch(()=>{})},()=>{}))}
+    NET.st='on';NET.err='';NET.last='';render()}catch(e){netFail(e,g)}}))
+ }catch(e){netFail(e,g)}}
+function watchLinks(d,room,g){const links=d.child(room,'links');
+ NET.offs.push(d.onChildAdded(links,s=>{if(!alive(g)||NET.peers[s.key])return;const p={down:d.child(s.ref,'down'),name:''};NET.peers[s.key]=p;
+  p.off=d.onChildAdded(d.child(s.ref,'up'),m=>{d.remove(m.ref).catch(()=>{});let msg;try{msg=JSON.parse(m.val())}catch(e){return}if(alive(g))onGuest(p,msg)},()=>{})},()=>{}));
+ NET.offs.push(d.onChildRemoved(links,s=>{const p=alive(g)&&NET.peers[s.key];if(!p)return;try{p.off()}catch(e){}delete NET.peers[s.key];render()}))}
+function snapshot(){const s=S.ses,on=view==='play'&&s;
+ return {t:'state',players:S.players,play:on?{idx:s.idx,n:s.deck.length,e:s.deck[s.idx]||null,tw:twist,skip:s.skip.length,vote:voteSnap()}:null}}
+function bcast(){try{sessionStorage.setItem(KEY+'-view',view)}catch(e){}if(NET.st!=='on')return;const m=JSON.stringify(snapshot());if(m===NET.last)return;NET.last=m;for(const k in NET.peers)if(NET.peers[k].name)fbSend(NET.peers[k].down,m)}
+function onGuest(p,m){
+ if(m.t==='hello'){if(m.v!==NETV){fbSend(p.down,JSON.stringify({t:'reject',why:'version'}));return}
+  p.name=String(m.name||'').trim().slice(0,18)||'Invitado';
+  if(!S.players.includes(p.name)&&S.players.length<12){S.players.push(p.name);save()}
+  fbSend(p.down,JSON.stringify(snapshot()));NET.last='';render()}
+ else if(m.t==='act'&&p.name)hostAct(m.a,m.v,p.name)}
+function hostAct(a,v,who){const s=S.ses;if(view!=='play'||!s||s.idx>=s.deck.length)return;
+ if(a==='vote'||a==='reveal'){const c=BY[s.deck[s.idx].i];if(!voting(c))return;const V=voteState();if(V.rev)return;dir='x';
+  if(a==='vote'){if(!vopts(c).some(o=>o[0]===String(v)))return;V.v[who]=String(v);if(!voters().every(n=>n in V.v)){render();return}}
+  else if(!Object.keys(V.v).length)return;
+  V.rev=true;fx('twist');render();return}
+ if(a==='next')go(1);else if(a==='prev'){if(s.idx)go(-1)}
+ else if(a==='skip'){A.skip();fx('skip');save();render()}
+ else if(a==='twist'){const c=BY[s.deck[s.idx].i];if(c.tw&&!twist){A.twist();fx('twist');render()}}
+ else if(a==='count')netCount()}
+function netCount(){if(NET&&NET.role==='host'&&NET.st==='on'){const m=JSON.stringify({t:'count'});for(const k in NET.peers)if(NET.peers[k].name)fbSend(NET.peers[k].down,m)}countdown()}
+
+/* votos: en los juegos de señalar o levantar la mano, cada móvil vota y se revela a la vez */
+const VG={prob:{o:'players',i:'Cada uno elige a alguien en su móvil. Quien reciba más votos explica por qué se lo ganó.'},
+ nunca:{o:['Yo sí','Yo no'],i:'Cada uno responde en su móvil. Al revelar, quien lo haya hecho cuenta la anécdota.'},
+ pref:{o:'pref',i:'Cada uno elige en su móvil. Al revelar, cada bando defiende su elección.'},
+ flag:{o:['Green flag','Red flag','Depende'],i:'Cada uno vota en su móvil. Al revelar, quien se quede solo explica.'},
+ diez:{o:['1','2','3','4','5','6','7','8','9','10'],i:'Cada uno elige su número en su móvil. Al revelar, los extremos explican.'},
+ opi:{o:['De acuerdo','A medias','En desacuerdo'],i:'Cada uno vota en su móvil. Quien quede solo defiende su postura.'},
+ perd:{o:['Sí','Depende','No'],i:'Cada uno vota en su móvil. Después, revelen la circunstancia extra.'}};
+let VT={k:'',v:{},rev:false},myVote={k:'',v:null};
+const voting=c=>!!NET&&NET.st==='on'&&!!VG[c.g];
+const voters=()=>[NET.name].concat(Object.values(NET.peers||{}).filter(p=>p.name).map(p=>p.name)).filter((n,k,a)=>n&&a.indexOf(n)===k);
+function vopts(c){const o=VG[c.g].o;return o==='players'?S.players.map(p=>[p,p]):o==='pref'?c.o.map((t,k)=>[String(k),t]):o.map(x=>[x,x])}
+function voteState(){const s=S.ses,e=s.deck[s.idx],k=s.idx+':'+e.i;
+ if(guest()){const r=RS.play.vote||{k,n:0,who:[],rev:false};return {k:r.k,n:r.n,who:r.who,rev:r.rev,v:r.v||{},mine:r.rev?(r.v||{})[NET.name]:myVote.k===r.k?myVote.v:undefined}}
+ if(VT.k!==k)VT={k,v:{},rev:false};const vs=voters();
+ return Object.assign(VT,{n:vs.length,who:Object.keys(VT.v),mine:VT.v[NET.name]})}
+function voteSnap(){const s=S.ses,e=s.deck[s.idx];if(!e||!voting(BY[e.i]))return null;const V=voteState();return {k:V.k,n:V.n,who:V.who,rev:V.rev,v:V.rev?V.v:null}}
+function tally(v){const c={},by={};for(const n in v){c[v[n]]=(c[v[n]]||0)+1;(by[v[n]]=by[v[n]]||[]).push(n)}const max=Math.max(0,...Object.values(c));return {c,by,max}}
+function voteBox(c,V,vt){const ops=vopts(c);
+ if(!V.rev){
+  return `<div class="vote">${c.o?'':`<div class="vgrid ${ops.length===10?'n10':''}">${ops.map(([v,l])=>`<button class="vb ${V.mine===v?'on':''}" data-a="vote" data-v="${esc(v)}">${esc(l)}</button>`).join('')}</div>`}
+  <div class="vinfo"><span>${V.mine===undefined?'Elige en tu móvil.':'Tu voto está guardado.'} Han votado ${V.who.length} de ${V.n}</span>
+  ${V.who.length?'<button class="cbtn" data-a="reveal">Revelar ya</button>':''}</div></div>`}
+ const rows=ops.filter(([v])=>vt.c[v]).sort((a,b)=>vt.c[b[0]]-vt.c[a[0]]),top=rows.filter(([v])=>vt.c[v]===vt.max).map(o=>o[1]);
+ let head='';
+ if(c.g==='prob')head=top.length===1?'Le toca explicar a '+esc(top[0]):'Empate: '+top.map(esc).join(' y ');
+ else if(c.g==='diez'){const ns=Object.values(V.v).map(Number);head='Media: '+(ns.reduce((a,b)=>a+b,0)/ns.length).toFixed(1).replace('.',',')}
+ else if(c.g==='nunca')head=vt.by['Yo sí']?'Lo ha hecho: '+vt.by['Yo sí'].map(esc).join(', '):'Nadie lo ha hecho. ¿Seguro?';
+ return `<div class="vote">${head?`<p class="vhead">${head}</p>`:''}${c.o?ops.map(([v,l],k)=>vt.by[v]?`<div class="vr"><b>${k?'Segunda':'Primera'}</b><span>${vt.c[v]}</span><small>${vt.by[v].map(esc).join(', ')}</small></div>`:'').join(''):
+  rows.map(([v,l])=>`<div class="vr ${vt.c[v]===vt.max&&rows.length>1?'top':''}"><b>${esc(l)}</b><span>${vt.c[v]}</span><small>${vt.by[v].map(esc).join(', ')}</small></div>`).join('')}</div>`}
+
+/* invitado */
+async function netJoin(code,name){
+ if(!guest()||NET.code!==code){netStop();NET={role:'guest',code,name,st:'wait',offs:[],gen:++gen,tries:0};RS=null;view='lobby';netKeep()}
+ const g=NET.gen;render();
+ try{const{d,db,uid}=await fbInit();if(!alive(g))return;
+  const room=d.ref(db,'rooms/'+rid(code));
+  const o=(await d.get(d.child(room,'host'))).val();if(!alive(g))return;if(!o)throw new Error('nosala');
+  const key=uid+'~'+d.push(d.child(room,'links')).key,path=d.child(room,'links/'+key);
+  await d.onDisconnect(path).remove();await d.set(path,{guest:uid});
+  if(!alive(g)){d.remove(path).catch(()=>{});return}
+  NET.path=path;NET.up=d.child(path,'up');
+  NET.offs.push(d.onChildAdded(d.child(path,'down'),m=>{d.remove(m.ref).catch(()=>{});let msg;try{msg=JSON.parse(m.val())}catch(e){return}if(alive(g))onHost(msg)},()=>{}));
+  NET.offs.push(d.onValue(d.child(path,'guest'),s=>{if(!s.exists())lost(g)},()=>lost(g)));
+  netSend({t:'hello',v:NETV,name});
+ }catch(e){if(!alive(g))return;if(!NET.ever)netFail(e,g);else lost(g)}}
+/* el anfitrión puede caerse un momento (pantalla bloqueada, cambio de red): se reintenta durante un minuto */
+function lost(g){if(!alive(g))return;offAll();if(NET.path&&FBX)FBX.d.remove(NET.path).catch(()=>{});NET.path=NET.up=null;
+ if(++NET.tries>20){NET.st='off';NET.err='Se perdió la conexión con la sala.';render();return}
+ NET.st='wait';const gg=NET.gen=++gen;render();setTimeout(()=>alive(gg)&&netJoin(NET.code,NET.name),3000)}
+function onHost(m){
+ if(m.t==='state'){const o=RS&&RS.play,n=m.play;
+  dir=!o||!n?'':n.idx>o.idx?'':n.idx<o.idx?'b':o.e&&n.e&&o.e.i===n.e.i?'x':'';
+  if(o&&n&&o.e&&n.e&&o.e.i!==n.e.i)fx('next');
+  else if(o&&n&&o.vote&&n.vote&&n.vote.rev&&!o.vote.rev&&o.vote.k===n.vote.k)fx('twist');
+  RS=m;NET.st='on';NET.err='';NET.ever=true;NET.tries=0;render()}
+ else if(m.t==='count')countdown();
+ else if(m.t==='bye'){offAll();NET.path=NET.up=null;NET.st='off';NET.err='Quien creó la sala la cerró.';render()}
+ else if(m.t==='reject'){offAll();NET.st='off';NET.err=errText(m.why);render()}}
+function netAct(a){if(NET.st!=='on')return;if(a!=='count')fx(a);netSend({t:'act',a})}
+function guestView(){S.players=RS?RS.players:[];const p=RS&&RS.play;
+ if(p){const deck=[];deck.length=p.n;if(p.e)deck[p.idx]=p.e;S.ses={order:[],tc:0,deck,idx:p.idx,skip:new Array(p.skip).fill('')};twist=p.tw;if(view!=='play')dir='';view='play'}
+ else{view='lobby';sheet=false}}
+function netResume(){let n=null;try{n=JSON.parse(sessionStorage.getItem(KEY+'-net'))}catch(e){}
+ if(n&&n.code){if(n.role==='host'){try{if(sessionStorage.getItem(KEY+'-view')==='play'&&S.ses)view='play'}catch(e){}netHost(n.code,n.name)}else netJoin(n.code,n.name);return}
+ try{const q=new URLSearchParams(location.search).get('sala');if(q){jc=normCode(q);nsheet='online'}}catch(e){}}
+
+/* pantallas del online */
+function netbar(){if(!NET)return '';const n=Object.values(NET.peers||{}).filter(p=>p.name).length;
+ const t=NET.st==='off'?'Sin conexión':NET.st==='wait'?(NET.ever||NET.role==='host'&&NET.room?'Reconectando…':'Conectando…'):NET.role==='host'?(n?n+(n===1?' móvil conectado':' móviles conectados'):'Esperando jugadores'):'Conectado';
+ return `<button class="netbar" data-a="room"><i class="dot ${NET.st==='on'?'on':NET.st==='wait'?'wait':''}"></i><span>Sala <b>${NET.code}</b> · ${t}</span>${I.next}</button>`}
+function lobby(){const st=NET?NET.st:'off';
+ return `<div class="top"><h2>Sala ${NET?NET.code:''}</h2></div>
+ <p class="tag">${st==='on'?'Ya estás dentro. Cuando quien creó la sala empiece la partida, la tarjeta aparecerá aquí.':st==='off'?esc(NET&&NET.err||'Sin conexión.'):'Conectando con la sala…'}</p>
+ <div class="sec"><span class="lbl">Jugadores</span><div class="row">${S.players.map(p=>`<span class="chip ${NET&&p===NET.name?'on':''}">${esc(p)}</span>`).join('')||'<span class="note">Todavía nadie.</span>'}</div></div>
+ <p class="note">Todos ven la misma tarjeta. Cualquiera puede pasarla, omitirla o revelar el giro. En los juegos de señalar o levantar la mano, cada uno vota en su móvil. Tus favoritas se guardan en este móvil.</p>
+ <div class="foot">${st==='off'?'<button class="btn go" data-a="retry">Reintentar</button>':''}<button class="btn" data-a="leave">Salir de la sala</button></div>`}
+function netSheet(){if(!nsheet)return '';const x=`<button class="ic" data-a="nclose" aria-label="Cerrar">${I.x}</button>`;let b;
+ if(nsheet==='online'||!NET){let nm=jn;if(!nm)try{nm=localStorage.getItem(KEY+'-name')||''}catch(e){}
+  b=`<div class="top"><h2>Jugar online</h2>${x}</div>
+  <p class="tag">Cada uno ve la tarjeta en su propio móvil y cualquiera puede pasarla. Hace falta internet.</p>
+  <div class="sec"><span class="lbl">Tu nombre</span><div class="field"><input id="jname" maxlength="18" placeholder="Tu nombre" autocomplete="off" aria-label="Tu nombre" value="${esc(nm)}"></div>
+  ${joinErr?`<p class="err">${esc(joinErr)}</p>`:''}</div>
+  <div class="sec"><span class="lbl">Crear una sala</span><p class="note">Este móvil elige los juegos y los filtros. Quienes se unan se suman a los jugadores.</p><button class="btn go" data-a="host">Crear sala</button></div>
+  <div class="sec"><span class="lbl">Unirse a una sala</span>
+  <div class="field"><input id="jcode" class="cd" maxlength="8" placeholder="Código" autocomplete="off" autocapitalize="characters" aria-label="Código de la sala" value="${esc(jc)}"><button class="btn sm" data-a="join">Unirse</button></div></div>`}
+ else{const h=NET.role==='host',ps=h?voters().map((p,k)=>k?p:p+' (tú)'):S.players,web=/^https?:$/.test(location.protocol);
+  b=`<div class="top"><h2>${h?'Tu sala':'Sala'}</h2>${x}</div>
+  <p class="code">${NET.code}</p>
+  ${NET.st==='off'?`<p class="err">${esc(NET.err||'Sin conexión.')}</p>`:`<p class="note" style="text-align:center">${h?(web?'Comparte el enlace, o que abran esta misma página y escriban el código en «Jugar online».':'Que abran este mismo archivo en su móvil, toquen «Jugar online» y escriban el código.'):'Conectado como '+esc(NET.name)+'.'}</p>`}
+  <div class="sec"><span class="lbl">${h?'Móviles conectados':'Jugadores'}</span><div class="row">${ps.map(p=>`<span class="chip">${esc(p)}</span>`).join('')||'<span class="note">Todavía nadie.</span>'}</div>
+  ${h?'<p class="note">Cada móvil que entra se añade a los jugadores. Si alguien se va, quítalo en Partida nueva.</p>':''}</div>
+  <div class="stack">${NET.st==='off'?'<button class="btn go" data-a="retry">Reintentar</button>':''}
+  ${h&&web&&NET.st==='on'?`<button class="btn" data-a="copy">${copied?'Enlace copiado':'Copiar enlace de la sala'}</button>`:''}
+  ${h?'<button class="btn" data-a="closeroom">Cerrar la sala</button>':'<button class="btn" data-a="leave">Salir de la sala</button>'}</div>`}
+ return `<div class="sheet" data-a="nsheetbg"><div>${b}</div></div>`}
+if(typeof document.addEventListener==='function'){
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-a]');if(!b||b.disabled)return;const a=b.dataset.a;
+ if(a==='nsheetbg'){if(ev.target!==b)return;A.nclose()}
+ else if(guest()&&REMOTE.has(a)&&b.dataset.v===undefined){netAct(a);return}
+ else if(a==='sheetbg'){if(ev.target!==b)return;A.apply()}else{const r=A[a](b.dataset.v);if(a!=='next'&&a!=='prev'&&a!=='count')fx(a);if(r)return}
+ save();render()});
+document.addEventListener('keydown',ev=>{if(ev.key==='Enter'&&ev.target.id==='pname'){ev.preventDefault();addPlayer()}
+ if(ev.key==='Enter'&&(ev.target.id==='jcode'||ev.target.id==='jname')){ev.preventDefault();A.join();render()}
+ if(view==='play'&&!sheet&&!nsheet&&ev.target.tagName!=='INPUT'){if(ev.key==='ArrowRight')go(1);if(ev.key==='ArrowLeft'&&S.ses.idx)go(-1)}});
+let tx=null;
+document.addEventListener('touchstart',ev=>{tx=view==='play'&&!sheet&&!nsheet&&ev.target.closest('#card')?ev.touches[0].clientX:null},{passive:true});
+document.addEventListener('touchend',ev=>{if(tx===null)return;const dx=ev.changedTouches[0].clientX-tx;tx=null;if(dx<-60)go(1);else if(dx>60&&S.ses.idx)go(-1)},{passive:true});
+}
+function boot(d){load();if(d&&d.S){S=d.S;S.ui=S.ui||{light:false,sound:true,vib:true};view=d.view||'home'}if(view==='play'&&!S.ses)view='home';
+ netResume();render()}
+const hot=typeof window!=='undefined'&&window.claude&&window.claude.hot;
+if(hot){hot.snapshot(()=>({S,view}));hot.ready?hot.ready(boot):boot(hot.data||{})}else boot({});
+</script>
+</body>
+</html>
