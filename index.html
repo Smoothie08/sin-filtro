@@ -345,6 +345,7 @@ html.tv .toast{bottom:2rem}
 html.tv .tvl .btn{white-space:nowrap;flex:none}
 @media (max-width:380px){.ctl .go{font-size:1rem}}
 .cbtn .i{width:17px;height:17px;vertical-align:-3px;margin-right:6px}
+.vgrid.n3{grid-template-columns:repeat(3,1fr);gap:6px}.vgrid.n3 .vb{min-height:38px;font-size:.85rem;padding:0 4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 </style>
 
 <script>
@@ -1982,7 +1983,7 @@ return toUTF8Array(s);
 </script>
 <script>
 const LV=['','Romper el hielo','En confianza','Sin filtro','Caos'];
-const CAT={h:'Humor',p:'Personalidad',r:'Relaciones',x:'Picante',e:'Ética y moral',a:'Amistad',c:'Polémica',d:'Profundas',t:'Trabajo y dinero',f:'Familia',n:'Infancia y nostalgia',v:'Viajes y fiesta'};
+const CAT={h:'Humor',p:'Personalidad',r:'Relaciones',x:'Picante',e:'Ética y moral',a:'Amistad',c:'Polémica',d:'Profundas',t:'Trabajo y dinero',f:'Familia',n:'Infancia y nostalgia',v:'Viajes y fiesta',m:'Residencia'};
 const AD=['Sin +18','Sugerente','Explícito'];
 const G={
 prob:{n:'¿Quién es más probable que…?',c:'#ff6b5e',i:'A la cuenta de tres, todos señalan. Quien reciba más dedos explica por qué se lo ganó.'},
@@ -3707,6 +3708,196 @@ El próximo mensaje de {j} a un ex dirá…|3|r
 La próxima locura romántica de {j} será…|4|x|1`
 };
 for(const g in D7)D[g]+='\n'+D7[g];
+/* baraja de residencia médica: solo sale con el tema «Residencia» activado */
+const D8={
+prob:`se quede dormido en la entrega de guardia|1|m
+se quede dormido de pie en el pase de visita|1|m
+llegue a la guardia con comida para todos|1|m
+se tome el café de otro «sin querer»|1|m
+diga «esta guardia está tranquila» y la dañe|1|m
+tenga una letra que ni en farmacia entienden|1|m
+pierda el estetoscopio tres veces en un mismo día|1|m
+salga de la post-guardia directo a una fiesta|1|m
+se duerma en el carro antes de arrancar|1|m
+conteste «depende» a cualquier pregunta del staff|1|m
+coja la vía a la primera cuando nadie más pudo|1|m
+desaparezca justo cuando llega un ingreso|2|m
+conteste una interconsulta medio dormido y después no lo recuerde|2|m
+llore con una película después de 36 horas sin dormir|1|m
+se aprenda el nombre de todos los familiares del paciente|1|m
+discuta con el laboratorio por un resultado|2|m
+le explique el diagnóstico al paciente con un dibujo|1|m
+sepa qué sitio de comida está abierto a cualquier hora de la madrugada|1|m
+termine siendo jefe de residentes|1|m
+termine dando clases en la universidad|1|m
+se vaya a hacer la subespecialidad fuera del país|2|m
+abra un negocio que no tenga nada que ver con medicina|1|m
+diagnostique a su propia familia en la cena de Navidad|1|m
+se autodiagnostique algo grave por un simple dolor de cabeza|1|m
+responda con otra pregunta cuando le preguntan en el pase de visita|2|m
+cite un artículo que nadie más ha leído|1|m
+tenga el récord al día aunque se esté cayendo el mundo|1|m
+pida «cinco minuticos» y aparezca una hora después|1|m
+resuelva con la linterna del celular cuando se va la luz|2|m
+consiga una cama cuando «no hay camas»|2|m
+se quede después de su hora por un paciente|2|m
+diga «eso es de cirugía» antes de terminar de oír el caso|2|m`,
+nunca:`me he quedado dormido escribiendo una nota|1|m
+he contestado el teléfono de la guardia medio dormido sin saber qué dije|2|m
+he desayunado, almorzado y cenado lo mismo en una guardia|1|m
+he buscado algo en el celular justo antes de entrar a ver a un paciente|1|m
+he fingido que entendí lo que dijo el staff|2|m
+he llorado en un baño del hospital|3|m
+he pensado en serio en dejar la residencia|3|m
+me he escondido para dormir diez minutos|2|m
+he dicho «ya casi salgo» y salí cuatro horas después|1|m
+he olvidado qué día de la semana es|1|m
+he comprado algo de mi bolsillo para un paciente|2|m
+me he encariñado con un paciente más de la cuenta|2|m
+he soñado que seguía de guardia|1|m
+he usado términos médicos para ganar una discusión en casa|1|m
+he cancelado un plan por una guardia y me alegré en secreto|2|m
+he sentido que el familiar del paciente sabía más que yo|2|m
+he repetido una pregunta de la historia clínica porque no escuché la respuesta|1|m
+me he perdido buscando un área del hospital|1|m
+he llegado a mi casa sin recordar cómo manejé hasta allá|2|m
+he comido de pie en menos de tres minutos|1|m
+he dicho «tranquilo, eso no es nada» sin estar tan seguro|3|m
+he estudiado para el ENURM en un lugar insólito|1|m`,
+pref:`Guardia tranquila con el staff más exigente // Guardia pesada con tu compañero favorito|1|m
+36 horas seguidas una vez al mes // 12 horas todos los días|2|m
+Que se vaya la luz en plena guardia // Que se caiga el sistema del laboratorio|1|m
+Un paciente que no habla // Un familiar que no para de hablar|1|m
+Un pase de visita de cuatro horas // Presentar un caso que no has leído|2|m
+Post-guardia con sueño y sol // Post-guardia con sueño y tapón|1|m
+Dormir cuatro horas seguidas // Comer caliente y sentado|1|m
+La emergencia llena // La sala llena|1|m
+Que el staff te pregunte todo a ti // Que el staff no se sepa tu nombre|2|m
+Repetir el ENURM // Repetir el primer año de residencia|2|m
+Guardia en Nochebuena // Guardia en Año Nuevo|1|m
+Un R1 que pregunta todo // Un R1 que no pregunta nada|2|m
+Escribir todas las notas a mano // Hacer todas las llamadas a los familiares|1|m
+Café malo toda la guardia // Ningún café|1|m`,
+flag:`Dice «esta guardia está tranquila» en voz alta|1|m
+Trae café para toda la guardia sin que se lo pidan|1|m
+Presenta el caso sin mirar el récord|1|m
+Te entrega la guardia con todo pendiente «pero fácil»|2|m
+Nunca pregunta nada en el pase de visita|2|m
+Se sabe el nombre de todo el personal de enfermería|1|m
+Responde en el grupo de la residencia a las tres de la mañana|1|m
+Llega quince minutos antes de la entrega|1|m
+Dice «eso lo vi en un artículo» y no recuerda cuál|2|m
+Te cubre sin pedir nada a cambio|1|m
+Usa la bata fuera del hospital|2|m
+Estudia en la post-guardia|1|m`,
+diez:`¿Qué tan cansado estás hoy, de verdad?|1|m
+¿Qué tan probable es que {j} se duerma en la próxima clase?|1|m
+¿Qué tan justo es lo que gana un residente?|2|m
+¿Qué tan preparado te sentiste en tu primera guardia?|2|m
+¿Qué tan legible es la letra de {j}?|1|m
+¿Qué tan cerca has estado de dejar la residencia?|3|m
+¿Qué tan bien se come en el hospital?|1|m
+¿Qué tan buen maestro es {j} con los que vienen detrás?|2|m
+¿Qué tanto te llevas el hospital a tu casa en la cabeza?|2|m
+¿Qué tan bien duermes en la post-guardia?|1|m`,
+opi:`La guardia de 24 horas ya no debería existir|2|m
+Un buen residente se hace con las guardias malas|2|m
+El ENURM no mide quién va a ser buen médico|2|m
+Se aprende más del personal de enfermería que de muchos libros|2|m
+Medicina interna es la residencia más dura|1|m
+El que no pregunta en el pase de visita es porque no estudió|2|m
+Aquí el médico termina haciendo de trabajador social|3|m
+La jerarquía entre residentes hace más daño que bien|3|m
+Al paciente hay que decirle siempre toda la verdad|3|m
+Quien se va del país a ejercer no le debe nada a nadie|3|m
+Los mejores médicos no siempre fueron los mejores estudiantes|1|m
+Un médico agotado es más peligroso que la falta de insumos|3|m`,
+dil:`Tu compañero de guardia se quedó dormido y lo están llamando para un ingreso. ¿Lo despiertas o lo cubres?^Es la tercera vez esta semana.|2|m
+El staff da una indicación en el pase de visita y tú crees que hay una mejor. ¿Lo dices delante de todos?^La última persona que lo corrigió no la pasó bien.|3|m
+Un familiar te ofrece un regalo caro «por el buen trato». ¿Lo aceptas?^Dice que se va a ofender si lo rechazas.|2|m
+Te ofrecen una plaza de subespecialidad fuera del país, pero no podrías volver en años. ¿Te vas?^Tu familia cuenta contigo aquí.|3|m
+Un paciente no puede pagar un estudio que necesita y tú podrías cubrirlo. ¿Lo pagas?^Sería el tercero este mes.|3|m
+Sales de 36 horas de guardia y un compañero te pide que le cubras cuatro horas más por una emergencia familiar. ¿Te quedas?^Nunca te ha devuelto un favor.|2|m
+Un compañero se atribuye delante del staff algo que hiciste tú. ¿Lo aclaras ahí mismo?^Es tu mejor amigo en la residencia.|2|m
+Tu único día libre del mes coincide con el cumpleaños de tu mamá y con el repaso que necesitas. ¿A cuál vas?^El examen es en tres días.|2|m`,
+may:`¿Qué es lo peor de una guardia? :: El sueño // El hambre // El papeleo // Que no pase la hora|1|m
+¿Qué salva una guardia? :: El café // Un buen compañero // Enfermería // Que nadie diga «tranquila»|1|m
+¿Qué se extraña más en la residencia? :: Dormir // Los fines de semana // La familia // Tener tiempo para nada|2|m
+¿Cuál es la peor hora de la guardia? :: Las tres de la tarde // Las tres de la mañana // La hora antes de entregar // La entrega|1|m
+¿Qué pesa más aquí? :: La falta de insumos // La falta de camas // La falta de sueño // La falta de tiempo|2|m
+¿Cuál es la reina de las comidas de guardia? :: Empanadas // Pica pollo // Lo que alguien trajo de su casa // Café con galletas|1|m
+¿Qué da más miedo el primer día? :: El staff // Los R grandes // El paciente // No saber dónde queda nada|1|m
+¿Qué hace mejor a un médico? :: Estudiar más // Escuchar más // Dormir más // Equivocarse y aprender|2|m`,
+cuantos:`han dormido menos de cuatro horas hoy|1|m
+han pensado alguna vez en cambiarse de especialidad|2|m
+han llorado por un paciente|3|m
+se han tomado más de tres cafés hoy|1|m
+han comprado algo de su bolsillo para un paciente|2|m
+se irían a ejercer fuera del país si pudieran mañana|3|m
+volverían a escoger medicina|2|m
+han soñado con el hospital esta semana|1|m`,
+frase:`Lo que nadie te dice antes de entrar a la residencia es…|1|m
+Una guardia se daña cuando…|1|m
+La excusa más creativa que he oído para no tomarse un medicamento es…|1|m
+Si el hospital tuviera un lema honesto, sería…|2|m
+Lo primero que hago al salir de la post-guardia es…|1|m
+Mi familia cree que en el hospital yo…|1|m
+Sé que llevo demasiado tiempo en el hospital cuando…|1|m
+Lo que de verdad cura, aunque no salga en los libros, es…|2|m
+Si yo dirigiera el hospital por un día…|2|m
+El sonido que me persigue fuera del hospital es…|1|m`,
+titular:`{j} pasa visita dormido y nadie lo nota hasta la cama 12|1|m
+{j} consigue una cama libre y el hospital declara día festivo|1|m
+{j} cumple 72 horas despierto y empieza a hablar en latín|1|m
+El café de la guardia desaparece y todas las pistas apuntan a {j}|1|m
+{j} entiende por fin la letra del staff|1|m
+{j} gana el premio al residente del año y da el discurso en pijama quirúrgico|1|m
+{j} pide vacaciones y el hospital entra en pánico|1|m
+Pacientes exigen que solo {j} les tome la presión|1|m
+{j} resuelve un caso imposible con algo que vio en una serie|1|m
+{j} dice «guardia tranquila» y lo sacan del grupo de la residencia|1|m`,
+pred:`En diez años, {j} será el staff que…|1|m
+La subespecialidad de {j} terminará siendo…|1|m
+En la próxima guardia, {j} va a…|1|m
+El día que {j} sea jefe, lo primero que cambiará será…|2|m
+Dentro de veinte años, los residentes recordarán a {j} por…|1|m
+En la pared del consultorio de {j} habrá…|1|m
+La frase que {j} les repetirá a sus residentes será…|1|m
+Si {j} no hubiera estudiado medicina, hoy estaría…|1|m`,
+sifuera:`un medicamento|1|m
+una especialidad médica|1|m
+un área del hospital|1|m
+un instrumento médico|1|m
+un tipo de guardia|1|m
+un síntoma|1|m
+una indicación médica|1|m
+un examen de laboratorio|1|m`,
+abogado:`El café debería contar como hidratación|1|m
+Dormirse en el pase de visita es una forma de aprender|1|m
+Las entregas de guardia deberían hacerse cantando|1|m
+Los médicos deberían escribir con letra todavía peor|1|m
+Debería haber siesta obligatoria a media guardia|1|m
+Buscar en internet delante del paciente da confianza|2|m
+El residente de primer año debería mandar|2|m
+La mejor guardia es la que se pasa sin comer|1|m`,
+escala:`Guardias :: 1 = ni te enteraste · 10 = de las que se cuentan por años|1|m
+Excusas para llegar tarde a la entrega :: 1 = nadie se la cree · 10 = impecable|1|m
+Comidas de guardia :: 1 = castigo · 10 = banquete|1|m
+Preguntas del staff en el pase de visita :: 1 = regalada · 10 = para llorar|2|m
+Motivos de consulta a las tres de la mañana :: 1 = podía esperar un mes · 10 = corre|2|m
+Planes para la post-guardia :: 1 = dormir doce horas · 10 = locura total|1|m`,
+conf:`Lo más raro que has hecho por sueño en una guardia|1|m
+Tu peor momento de principiante en el hospital|2|m
+La mentira piadosa que más repites en el trabajo|2|m
+Lo que de verdad piensas durante el pase de visita|2|m
+El día que más cerca estuviste de renunciar|3|m`,
+rank:`quién aguanta más horas sin dormir|1|m
+quién mantiene mejor la calma en una emergencia|1|m
+quién explica mejor las cosas a los pacientes|1|m
+quién será el staff más temido|2|m
+quién tiene más probabilidades de tener comida escondida|1|m`
+};
+for(const g in D8)D[g]+='\n'+D8[g];
 /* retos: siempre entre quienes están jugando, nada de mensajes, llamadas ni publicaciones */
 D.reto=`Imita a alguien de esta mesa hasta que adivinen quién es|1|h
 Cuenta tu peor chiste con total seriedad|1|h
@@ -3770,12 +3961,12 @@ CARDS.forEach(c=>c.d2=!NODUO.includes(c.g)&&!GRP.test(text(c)));
 const gameOk=(g,duo)=>duo?!NODUO.includes(g):g!=='duo';
 
 /* ---------- motor ---------- */
-const all=o=>Object.fromEntries(Object.keys(o).map(k=>[k,true]));
-let S={players:[],cfg:{games:all(G),cats:all(CAT),lv:{1:true,2:true,3:true,4:false},adult:0,count:30,mode:'noche',pace:1},favs:[],seen:[],ses:null,ui:{light:false,sound:true,vib:true}};
+const all=o=>Object.fromEntries(Object.keys(o).map(k=>[k,true])),defCats=()=>Object.assign(all(CAT),{m:false});
+let S={players:[],cfg:{games:all(G),cats:defCats(),lv:{1:true,2:true,3:true,4:false},adult:0,count:30,mode:'noche',pace:1},favs:[],seen:[],ses:null,ui:{light:false,sound:true,vib:true}};
 let view='home',dir='',sheet=false,twist=false;
 const KEY='sinfiltro-v1';
 function save(){try{if(guest()){const st=JSON.parse(localStorage.getItem(KEY))||{};st.favs=S.favs;st.ui=S.ui;localStorage.setItem(KEY,JSON.stringify(st))}else localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
-function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.cfg){S=Object.assign(S,s);S.ui=Object.assign({light:false,sound:true,vib:true},s.ui);S.cfg.games=Object.assign(all(G),s.cfg.games);S.cfg.cats=Object.assign(all(CAT),s.cfg.cats);if(!S.cfg.pace){S.cfg.pace=1;if(S.cfg.mode==='mix')S.cfg.mode='noche'}}}catch(e){}}
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.cfg){S=Object.assign(S,s);S.ui=Object.assign({light:false,sound:true,vib:true},s.ui);S.cfg.games=Object.assign(all(G),s.cfg.games);S.cfg.cats=Object.assign(defCats(),s.cfg.cats);if(!S.ui.med)S.cfg.cats.m=false;if(!S.cfg.pace){S.cfg.pace=1;if(S.cfg.mode==='mix')S.cfg.mode='noche'}}}catch(e){}}
 let ac=null;
 const TONES={roll:[[150,.06],[170,.06],[150,.06],[170,.06],[150,.06],[170,.06],[150,.06],[170,.06],[150,.06],[170,.06],[523,.09],[784,.24]],tap:[[520,.04]],card:[[380,.05],[560,.06]],fav:[[660,.07],[990,.1]],tick:[[880,.09]],go:[[1175,.3]],reveal:[[330,.08],[262,.16]]};
 function snd(k){if(!S.ui.sound)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();let t=ac.currentTime;
@@ -3869,6 +4060,7 @@ c_a:'<circle cx="9" cy="8" r="3.500"/><path d="M2.500 20a6.500 6.500 0 0113 0M16
 c_c:'<path d="M13 2L5 14h6l-1 8 9-12h-6z"/>',
 c_d:'<path d="M20.500 14.500A8.500 8.500 0 019.500 3.500a8.500 8.500 0 1011 11z"/>',
 c_t:'<path d="M3 8h18v11.500H3zM9 8V4.500h6V8M3 13h18"/>',
+c_m:'<path d="M6 3v6a4 4 0 008 0V3M10 13v2.500a4.500 4.500 0 009 0V14"/><circle cx="19" cy="12" r="2"/>',
 c_f:'<path d="M3.500 11.500L12 4l8.500 7.500M6 10v10h12V10M10 20v-5.500h4V20"/>',
 c_n:'<ellipse cx="12" cy="9.500" rx="6" ry="6.500"/><path d="M12 16c0 2.200-2 2.200-2 5"/>',
 c_v:'<path d="M2.500 12.500L21.500 4l-6.500 17-3.500-7z"/><path d="M11.500 14l10-10"/>',
@@ -3916,6 +4108,7 @@ const MODES=[
  {k:'rapida',n:'Rápida',d:'15 tarjetas de votar y listo',ic:'c_c',c:'#f2e24a',g:['prob','nunca','pref','flag','diez','opi','may'],count:15},
  {k:'familia',n:'Familiar',d:'Suave y sin picante',ic:'c_f',c:'#9be08a',g:['prob','nunca','pref','diez','may','sifuera','titular','cuento','frase','pred','escala','rank','hist'],lv:[1,2],adult:0},
  {k:'cita',n:'Primera cita',d:'Para dos que se están conociendo',ic:'toast',c:'#f7a8d8',duo:1,g:['duo','pref','nunca','diez','flag','opi','dil','sifuera','conoce'],lv:[1,2],adult:0},
+ {k:'guardia',n:'Guardia',d:'Para residentes y gente de hospital',ic:'c_m',c:'#7fd3e6',med:1,cats:['m'],g:['prob','nunca','pref','flag','diez','opi','dil','may','cuantos','frase','titular','pred','sifuera','abogado','escala','conf','rank'],lv:[1,2,3],adult:0},
  {k:'aniv',n:'Aniversario',d:'Para dos con historia juntos',ic:'ring',c:'#c9a4ff',duo:1,g:['duo','conoce','dos','inc','dil','perd','pref','nunca','hist','reto'],lv:[1,2,3]}];
 const chip=(a,v,on,label,cls='',st='')=>`<button class="chip ${cls} ${on?'on':''}" data-a="${a}" data-v="${v}" aria-pressed="${!!on}" ${st}>${label}</button>`;
 function lvAd(){const c=S.cfg;return `
@@ -3937,9 +4130,9 @@ function home(){const n=S.ses&&S.ses.idx<S.ses.deck.length;
  <section class="gsec"><div class="tabs t2" role="tablist"><button class="tab ${htab?'':'on'}" role="tab" data-a="htab" data-v="0">${ico('cards')}Modos de partida</button><button class="tab ${htab?'on':''}" role="tab" data-a="htab" data-v="1">${ico('reto')}Un solo juego · ${Object.keys(G).length}</button></div>
  ${htab?`<div class="ggrid">${Object.keys(G).map(g=>
  `<button class="gt" style="--gc:${G[g].c}" data-a="setup" data-v="${g}" aria-label="${G[g].n}: ${CARDS.filter(c=>c.g===g).length} tarjetas">${ico(g)}<b>${SN[g]}</b></button>`).join('')}<button class="gt all" data-a="setup" data-v="">${ico('cards')}<b>Todos mezclados</b></button></div>`
- :`<div class="mgrid">${MODES.map(m=>`<button class="mt" style="--gc:${m.c}" data-a="preset" data-v="${m.k}">${ico(m.ic)}<b>${m.n}</b><small>${m.d}</small></button>`).join('')}</div>`}</section>`}
+ :`<div class="mgrid">${MODES.filter(m=>!m.med||S.ui.med).map(m=>`<button class="mt" style="--gc:${m.c}" data-a="preset" data-v="${m.k}">${ico(m.ic)}<b>${m.n}</b><small>${m.d}</small></button>`).join('')}</div>`}</section>`}
 function setup(){const c=S.cfg,all0=eligible(c).length,n=eligible(c,seenEx()).length,pok=c.duo?S.players.length===2:S.players.length>=3,ok=pok&&n>0;
- const gl=Object.keys(G).filter(g=>gameOk(g,c.duo)),gon=gl.filter(g=>c.games[g]).length,con=Object.keys(CAT).filter(k=>c.cats[k]).length;
+ const gl=Object.keys(G).filter(g=>gameOk(g,c.duo)),gon=gl.filter(g=>c.games[g]).length,cl=Object.keys(CAT).filter(k=>k!=='m'||S.ui.med),con=cl.filter(k=>c.cats[k]).length;
  const tabs=[['users','Jugadores',S.players.length,pok],['cards','Juegos',gon,gon],['c_x','Temas',con,con],['gear','Partida','',1]];
  const panes=[()=>`<div class="sec"><span class="lbl">Formato</span><div class="seg">${chip('duo','',!c.duo,ico('users')+'Grupo · 3 o más')}${chip('duo','1',c.duo,ico('duo')+'Pareja · 2')}</div>${c.duo?'<p class="note">Solo salen tarjetas que funcionan entre dos, más el juego «Para dos».</p>':''}</div>
   <div class="sec"><span class="lbl">${c.duo?'Jugadores (exactamente 2)':'Jugadores (mínimo 3)'}</span>
@@ -3947,7 +4140,7 @@ function setup(){const c=S.cfg,all0=eligible(c).length,n=eligible(c,seenEx()).le
   <div class="row">${S.players.map((p,k)=>`<button class="chip on" data-a="delp" data-v="${k}" aria-label="Quitar a ${esc(p)}">${esc(p)} <i>✕</i></button>`).join('')||'<span class="note">Escribe un nombre y toca +. Online, cada móvil que entra se suma solo.</span>'}</div></div>`,
   ()=>`<div class="ggrid">${gl.map(g=>`<button class="gt ${c.games[g]?'':'off'}" style="--gc:${G[g].c}" data-a="game" data-v="${g}" aria-pressed="${!!c.games[g]}" aria-label="${G[g].n}">${ico(g)}<b>${SN[g]}</b></button>`).join('')}</div>
   <div class="seg"><button class="chip" data-a="allg" data-v="1">Todos</button><button class="chip" data-a="allg" data-v="">Ninguno</button></div>`,
-  ()=>`<div class="sec"><span class="lbl">Temas</span><div class="ggrid tg">${Object.keys(CAT).map(k=>`<button class="gt th ${c.cats[k]?'':'off'}" data-a="cat" data-v="${k}" aria-pressed="${!!c.cats[k]}">${ico('c_'+k)}<b>${CAT[k]}</b></button>`).join('')}</div></div>${lvAd()}`,
+  ()=>`<div class="sec"><span class="lbl">Temas</span><div class="ggrid tg">${cl.map(k=>`<button class="gt th ${c.cats[k]?'':'off'}" data-a="cat" data-v="${k}" aria-pressed="${!!c.cats[k]}">${ico('c_'+k)}<b>${CAT[k]}</b></button>`).join('')}</div></div>${lvAd()}`,
   ()=>`<div class="sec"><span class="lbl">Orden de las tarjetas</span><div class="seg">${chip('mode','noche',c.mode==='noche','Ritmo de noche')}${chip('mode','mix',c.mode==='mix','Mezclado')}${chip('mode','prog',c.mode==='prog','De suave a intenso')}</div>${c.mode==='noche'?'<p class="note">Empieza con votos rápidos, reparte los juegos de escribir por el medio y deja lo intenso para el final.</p>':''}</div>
   <div class="sec"><span class="lbl">Duración</span><div class="seg">${[15,30,50,0].map(v=>chip('count',v,c.count===v,v?v+' tarjetas':'Hasta agotar')).join('')}</div></div>
   <div class="sec"><span class="lbl">Repetidas</span><div class="seg">${chip('norep',1,c.noRep!==false,'No repetir las ya vistas')}${S.seen.length?`<button class="chip" data-a="forget">Olvidar las ${S.seen.length} vistas</button>`:''}</div>
@@ -4042,21 +4235,21 @@ function render(){document.body.classList&&document.body.classList.toggle('light
 let lastView='';
 function countdown(){const o=document.createElement('div');o.className='count';document.body.appendChild(o);let n=3;
  const tick=()=>{if(n>0){o.textContent=n--;snd('tick');vib(30);setTimeout(tick,750)}else if(n===0){o.classList.add('w');o.textContent='¡Ya!';snd('go');vib(150);n--;setTimeout(tick,900)}else o.remove()};tick()}
-function addPlayer(){const i=document.getElementById('pname'),v=i.value.trim();if(!v||S.players.includes(v)||S.players.length>=12)return;S.players.push(v);i.value='';save();render();document.getElementById('pname').focus()}
+function addPlayer(){const i=document.getElementById('pname'),v=i.value.trim();if(!v||S.players.includes(v)||S.players.length>=16)return;S.players.push(v);i.value='';save();render();document.getElementById('pname').focus()}
 function go(n){if(guest()){netAct(n<0?'prev':'next');return}const s=S.ses;s.idx=Math.max(0,s.idx+n);dir=n<0?'b':'';twist=false;fx('next');save();render()}
 const A={
  home(){sheet=false;view='home'},favs(){view='favs'},resume(){view='play';dir=''},
- setup(v){if(v!=='keep'){S.cfg.preset='';S.cfg.games=v?Object.fromEntries(Object.keys(G).map(g=>[g,g===v])):all(G);if(v==='duo')S.cfg.duo=true;else if(NODUO.includes(v))S.cfg.duo=false;stab=0}view='setup'},
+ setup(v){if(v!=='keep'){if(S.cfg.preset==='guardia')S.cfg.cats=defCats();S.cfg.preset='';S.cfg.games=v?Object.fromEntries(Object.keys(G).map(g=>[g,g===v])):all(G);if(v==='duo')S.cfg.duo=true;else if(NODUO.includes(v))S.cfg.duo=false;stab=0}view='setup'},
  htab(v){htab=+v;dir='x'},
- preset(v){const m=MODES.find(x=>x.k===v);if(!m)return;S.cfg.games=Object.fromEntries(Object.keys(G).map(g=>[g,m.g.includes(g)]));S.cfg.duo=!!m.duo;S.cfg.preset=v;if(m.adult!==undefined)S.cfg.adult=m.adult;
+ preset(v){const m=MODES.find(x=>x.k===v);if(!m)return;S.cfg.games=Object.fromEntries(Object.keys(G).map(g=>[g,m.g.includes(g)]));S.cfg.duo=!!m.duo;S.cfg.preset=v;S.cfg.cats=m.cats?Object.fromEntries(Object.keys(CAT).map(k=>[k,m.cats.includes(k)])):S.cfg.cats.m?defCats():S.cfg.cats;if(m.adult!==undefined)S.cfg.adult=m.adult;
   if(m.lv)S.cfg.lv={1:m.lv.includes(1),2:m.lv.includes(2),3:m.lv.includes(3),4:m.lv.includes(4)};if(m.count)S.cfg.count=m.count;stab=0;view='setup'},
  duo(v){S.cfg.duo=!!v},peek(v){dir='x';PEEK={k:curKey(),n:v,s:0}},peek2(){dir='x';PEEK.s=1},unpeek(){dir='x';PEEK={k:''}},
  timer(){dir='x';const k=curKey();clearInterval(TMI);if(TM.k===k&&TM.end>Date.now()){TM={k:'',end:0};return}TM={k,end:Date.now()+30000};
   TMI=setInterval(()=>{const el=document.getElementById('tm'),r=TM.end-Date.now();if(view!=='play'||TM.k!==curKey()){clearInterval(TMI);TM={k:'',end:0};return}
    if(r<=0){clearInterval(TMI);TM={k:'',end:0};snd('go');vib([200,80,200]);dir='x';render()}else if(el)el.textContent=Math.ceil(r/1000)},250)},share(){shareImg();return 1},share2(){shareImg(cardSpec());return 1},stab(v){stab=+v;dir='x'},snext(){stab=Math.min(3,stab+1)},opts(){nsheet='opts'},
- pareja(){S.cfg.preset='';S.cfg.games=all(G);S.cfg.duo=true;stab=0;view='setup'},
+ pareja(){if(S.cfg.preset==='guardia')S.cfg.cats=defCats();S.cfg.preset='';S.cfg.games=all(G);S.cfg.duo=true;stab=0;view='setup'},
  addp:addPlayer,delp(v){S.players.splice(+v,1)},
- ui(v){S.ui[v]=!S.ui[v]},mode(v){S.cfg.mode=v},game(v){S.cfg.games[v]=!S.cfg.games[v];S.cfg.preset=''},allg(v){for(const g in G)S.cfg.games[g]=!!v;S.cfg.preset=''},
+ ui(v){S.ui[v]=!S.ui[v];if(v==='med'&&!S.ui.med){S.cfg.cats.m=false;if(S.cfg.preset==='guardia'){S.cfg.cats=defCats();S.cfg.preset=''}}},mode(v){S.cfg.mode=v},game(v){S.cfg.games[v]=!S.cfg.games[v];S.cfg.preset=''},allg(v){for(const g in G)S.cfg.games[g]=!!v;S.cfg.preset=''},
  cat(v){S.cfg.cats[v]=!S.cfg.cats[v]},anon(){S.cfg.anon=!S.cfg.anon;dir='x'},lv(v){S.cfg.lv[v]=!S.cfg.lv[v]},adult(v){S.cfg.adult=+v},
  start(){startGame(pick(S.cfg,seenEx(),S.cfg.count))},
  norep(){S.cfg.noRep=S.cfg.noRep===false},forget(){S.seen=[]},
@@ -4083,10 +4276,10 @@ const A={
  sheet(){sheet=true;dir='x'},sheetbg(){},apply(){sheet=false;if(!guest())retail();dir='x'},
  online(){nsheet='online';dir='x'},room(){nsheet=NET?'room':'online';dir='x'},nclose(){nsheet=null;dir='x'},
  host(){jn=document.getElementById('jname').value.trim();if(!jn){joinErr='Escribe tu nombre para poder votar.';return}joinErr='';
-  try{localStorage.setItem(KEY+'-name',jn)}catch(e){}if(!S.players.includes(jn)&&S.players.length<12)S.players.push(jn);joinTurns(jn);netHost(makeCode(),jn);nsheet='room';dir='x'},
+  try{localStorage.setItem(KEY+'-name',jn)}catch(e){}if(!S.players.includes(jn)&&S.players.length<16)S.players.push(jn);joinTurns(jn);netHost(makeCode(),jn);nsheet='room';dir='x'},
  reopen(){let n=NET?NET.name:'';const ji=document.getElementById('jname');try{if(!n&&ji&&ji.value.trim()){n=ji.value.trim();localStorage.setItem(KEY+'-name',n)}n=n||localStorage.getItem(KEY+'-name')||''}catch(e){}
   if(!n){sheet=false;nsheet='online';joinErr='Escribe tu nombre y crea la sala.';return}
-  if(!S.players.includes(n)&&S.players.length<12)S.players.push(n);joinTurns(n);
+  if(!S.players.includes(n)&&S.players.length<16)S.players.push(n);joinTurns(n);
   netHost(lastRoom()||makeCode(),n,'resume');sheet=false;if(S.ses&&S.ses.idx<S.ses.deck.length){view='play';dir=''}nsheet='room'},
  kick(v){dir='x';if(!NET||NET.role!=='host'||v===NET.name)return;S.players=S.players.filter(n=>n!==v);leaveTurns(v);
   for(const k in NET.peers){const p=NET.peers[k];if(p.name===v){fbSend(p.down,JSON.stringify({t:'kicked'}));setTimeout(()=>FBX&&FBX.d.remove(p.ref).catch(()=>{}),800)}}
@@ -4182,7 +4375,7 @@ function onGuest(p,m){
  if(m.t==='hello'){if(m.v!==NETV){fbSend(p.down,JSON.stringify({t:'reject',why:'version'}));return}
   if(m.tv){p.tv=true;fbSend(p.down,JSON.stringify(snapshot(true)));NET.last='';note('Pantalla grande conectada');render();return}
   p.name=String(m.name||'').trim().slice(0,18)||'Invitado';if(view==='play'&&!(NET.seen&&NET.seen[p.name]))note(p.name+' entró a la partida');(NET.seen=NET.seen||{})[p.name]=1;
-  if(!S.players.includes(p.name)&&S.players.length<12)S.players.push(p.name);joinTurns(p.name);save();
+  if(!S.players.includes(p.name)&&S.players.length<16)S.players.push(p.name);joinTurns(p.name);save();
   fbSend(p.down,JSON.stringify(snapshot(true)));NET.last='';render()}
  else if(m.t==='ping')fbSend(p.down,JSON.stringify({t:'pong'}));
  else if(m.t==='act'&&p.name)hostAct(m.a,m.v,p.name)}
@@ -4327,7 +4520,7 @@ function tally(v){const c={},by={};for(const n in v){c[v[n]]=(c[v[n]]||0)+1;(by[
 function voteBox(c,V,vt,e){const t=vtype(c);if(t!=='pick')return voteBox2(c,V,e,t);const ops=vopts(c);
  if(!V.rev){
   if(VG[c.g].np&&NET.name===e.p)return `<div class="vote"><p class="ans">Defiende tu postura. Los demás votan si los convenciste.</p><div class="vinfo"><span>Han votado ${V.who.length} de ${V.n}</span>${V.who.length?'<button class="cbtn" data-a="reveal">Revelar ya</button>':''}</div></div>`;
-  return `<div class="vote">${c.o?'':`<div class="vgrid ${ops.length===10?'n10':''}">${ops.map(([v,l])=>`<button class="vb ${V.mine===v?'on':''}" data-a="vote" data-v="${esc(v)}">${esc(l)}</button>`).join('')}</div>`}
+  return `<div class="vote">${c.o?'':`<div class="vgrid ${ops.length===10&&VG[c.g].o!=='players'?'n10':ops.length>8?'n3':''}">${ops.map(([v,l])=>`<button class="vb ${V.mine===v?'on':''}" data-a="vote" data-v="${esc(v)}">${esc(l)}</button>`).join('')}</div>`}
   <div class="vinfo"><span>${V.mine===undefined?'Elige en tu móvil.':'Tu voto está guardado.'} Han votado ${V.who.length} de ${V.n}</span>
   ${V.who.length?'<button class="cbtn" data-a="reveal">Revelar ya</button>':''}</div></div>`}
  const rows=ops.filter(([v])=>vt.c[v]).sort((a,b)=>vt.c[b[0]]-vt.c[a[0]]),top=rows.filter(([v])=>vt.c[v]===vt.max).map(o=>o[1]);
@@ -4528,6 +4721,7 @@ function lobby(){const st=NET?NET.st:'off';
  <div class="foot">${st==='off'?'<button class="btn go" data-a="retry">Reintentar</button>':''}<button class="btn" data-a="leave">${ico('exit')}Salir de la sala</button></div>`}
 function netSheet(){if(!nsheet)return '';const x=`<button class="ic" data-a="nclose" aria-label="Cerrar">${I.x}</button>`;let b;
  if(nsheet==='opts')b=`<div class="top"><h2>Ajustes</h2>${x}</div>${prefs()}
+  <div class="sec"><span class="lbl">Barajas extra</span><div class="seg">${chip('ui','med',S.ui.med,ico('c_m')+'Residencia médica')}</div><p class="note">${S.ui.med?'Activada: en la portada aparece el modo «Guardia» y en Temas, «Residencia».':'Añade '+CARDS.filter(c=>c.cats.includes('m')).length+' tarjetas de hospital para jugar entre residentes.'}</p></div>
   <p class="note">${CARDS.length} tarjetas originales en ${Object.keys(G).length} juegos. Todo se guarda solo en este dispositivo. El modo online solo envía la tarjeta en pantalla, los nombres y los votos.</p>
   <button class="btn go" data-a="nclose">Listo</button>`;
  else if(nsheet==='online'||!NET){let nm=jn;if(!nm)try{nm=localStorage.getItem(KEY+'-name')||''}catch(e){}if(!jc)try{jc=localStorage.getItem(KEY+'-jcode')||''}catch(e){}
