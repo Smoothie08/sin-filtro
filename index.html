@@ -196,6 +196,14 @@ input{user-select:text;-webkit-user-select:text}
 .tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;background:var(--panel);padding:5px;border-radius:17px;box-shadow:inset 0 0 0 1px var(--line)}
 .tab{display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 2px 6px;border-radius:12px;font-size:.7rem;font-weight:700;color:var(--mute);position:relative}
 .tab .i{width:20px;height:20px}
+.tabs.t2{grid-template-columns:1fr 1fr}.tabs.t2 .tab{flex-direction:row;justify-content:center;gap:7px;font-size:.8rem;padding:8px 4px}
+.mgrid{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:minmax(70px,1fr);gap:10px 9px;overflow-y:auto;padding-bottom:5px}
+.mt{text-align:left;border-radius:18px;padding:10px 12px;background:var(--gc);color:#14111a;box-shadow:0 4px 0 color-mix(in srgb,var(--gc) 60%,#000);display:flex;flex-direction:column;gap:4px;justify-content:center;min-height:0;overflow:hidden;transition:transform .07s}
+.mt:active{transform:translateY(3px)}
+.mt .i{width:28px;height:28px}
+.mt b{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:1.2rem;line-height:1.05;letter-spacing:.02em}
+.mt small{font-size:.76rem;line-height:1.2;opacity:.82;font-weight:600}
+.cbtn .i{width:16px;height:16px;vertical-align:-3px}
 .tab.on{background:var(--text);color:var(--ink)}
 .tab em{position:absolute;top:2px;left:calc(50% + 8px);font-style:normal;font-size:.62rem;background:var(--hot);color:#1a0508;border-radius:999px;min-width:17px;height:17px;display:grid;place-items:center;padding:0 4px}
 .tab em.z{background:var(--line);color:var(--mute)}
@@ -229,6 +237,7 @@ input{user-select:text;-webkit-user-select:text}
 .sheet>div{gap:14px;box-shadow:0 -10px 40px #0008}
 .endh{display:flex;align-items:center;gap:12px}
 .endh .i{width:46px;height:46px;color:#ffcf4a}
+body.light .endh .i{color:#c98a00}
 .endh h2{font-size:2.1rem;line-height:1}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .stats div{background:var(--panel);border-radius:14px;padding:10px 6px;text-align:center;box-shadow:inset 0 0 0 1px var(--line)}
@@ -250,7 +259,7 @@ input{user-select:text;-webkit-user-select:text}
 .card{animation-duration:.4s;transform-origin:50% 60%}
 @keyframes rise{from{opacity:0;transform:translateY(14px) scale(.95)}}
 @keyframes tro{from{transform:scale(0) rotate(-35deg)}}
-.fresh .gt,.fresh .stats div,.fresh .fav,.fresh .tri .btn{animation:rise .34s backwards cubic-bezier(.2,.8,.2,1)}
+.fresh .mt,.fresh .gt,.fresh .stats div,.fresh .fav,.fresh .tri .btn{animation:rise .34s backwards cubic-bezier(.2,.8,.2,1)}
 .fresh .gt:nth-child(2),.fresh .fav:nth-child(2){animation-delay:48ms}
 .fresh .gt:nth-child(3),.fresh .fav:nth-child(3){animation-delay:72ms}
 .fresh .gt:nth-child(4),.fresh .fav:nth-child(4){animation-delay:96ms}
@@ -268,6 +277,7 @@ input{user-select:text;-webkit-user-select:text}
 .fresh .gt:nth-child(16),.fresh .fav:nth-child(16){animation-delay:384ms}
 .fresh .gt:nth-child(17),.fresh .fav:nth-child(17){animation-delay:408ms}
 .fresh .gt:nth-child(18),.fresh .fav:nth-child(18){animation-delay:432ms}
+.fresh .mt:nth-child(2){animation-delay:.05s}.fresh .mt:nth-child(3){animation-delay:.1s}.fresh .mt:nth-child(4){animation-delay:.15s}.fresh .mt:nth-child(5){animation-delay:.2s}.fresh .mt:nth-child(6){animation-delay:.25s}
 .fresh .stats div:nth-child(2){animation-delay:.1s}.fresh .stats div:nth-child(3){animation-delay:.2s}
 .fresh .endh .i{animation:tro .7s backwards cubic-bezier(.3,1.6,.5,1)}
 .vote.pop>*{animation:rise .36s backwards cubic-bezier(.2,.8,.2,1);animation-delay:calc(740ms - var(--el))}
@@ -3645,7 +3655,15 @@ const ico=k=>sv(IC[k]||'');
 const flame=sv(IC.c_x);
 /* nombres cortos para las fichas */
 const SN={prob:'Más probable',nunca:'Yo nunca',pref:'¿Qué prefieres?',inc:'Incómodas',dil:'Dilema moral',dos:'2 verdades, 1 mentira',flag:'Red o green flag',diez:'Del 1 al 10',opi:'Opiniones',perd:'¿Lo perdonas?',conoce:'¿Me conoces?',rank:'El ranking',conf:'Confesiones',cuantos:'¿Cuántos de aquí?',frase:'Termina la frase',may:'Mayoría',hist:'Historias',escala:'La escala',titular:'El titular',abogado:'Abogado del diablo',cuento:'Dobla el cuento',sifuera:'Si fueras…',pred:'Predicciones',reto:'Retos',duo:'Para dos'};
-let stab=0;
+let stab=0,htab=0;
+/* modos de partida: mezclas ya armadas */
+const MODES=[
+ {k:'hielo',n:'Romper el hielo',d:'Suave y rápido, para empezar la noche',ic:'c_h',c:'#ffd27a',g:['prob','nunca','pref','flag','diez','may','sifuera','opi'],lv:[1,2]},
+ {k:'creativo',n:'Creativos',d:'Escribir, inventar y contar historias',ic:'frase',c:'#8ad6c0',g:['titular','cuento','hist','sifuera','frase','pred','abogado']},
+ {k:'conocer',n:'¿Nos conocemos?',d:'Adivinar qué piensa y qué esconde cada uno',ic:'conoce',c:'#6fa8ff',g:['conoce','dos','rank','cuantos','conf','escala','sifuera','pred']},
+ {k:'debate',n:'Para discutir',d:'Opiniones, dilemas y bandos',ic:'opi',c:'#ff9466',g:['opi','dil','perd','abogado','flag','may','pref']},
+ {k:'piedad',n:'Sin piedad',d:'Incómodas, confesiones y retos',ic:'c_x',c:'#ff6b5e',g:['inc','conf','reto','dil','perd','cuantos','dos'],lv:[2,3,4]},
+ {k:'rapida',n:'Rápida',d:'15 tarjetas de votar y listo',ic:'c_c',c:'#f2e24a',g:['prob','nunca','pref','flag','diez','opi','may'],count:15}];
 const chip=(a,v,on,label,cls='',st='')=>`<button class="chip ${cls} ${on?'on':''}" data-a="${a}" data-v="${v}" aria-pressed="${!!on}" ${st}>${label}</button>`;
 function lvAd(){const c=S.cfg;return `
  <div class="sec"><span class="lbl">Intensidad</span><div class="seg">${[1,2,3,4].map(l=>chip('lv',l,c.lv[l],`<span class="fl">${flame.repeat(l)}</span>${LV[l]}`,'colc')).join('')}</div></div>
@@ -3663,8 +3681,10 @@ function home(){const n=S.ses&&S.ses.idx<S.ses.deck.length;
  <div class="tri"><button class="btn col" data-a="${NET?'room':'online'}">${ico('wifi')}<span>${NET?'Sala '+NET.code:'Online'}</span></button>
  <button class="btn col" data-a="favs">${ico('heart')}<span>Favoritas · ${S.favs.length}</span></button>
  <button class="btn col" data-a="pareja">${ico('duo')}<span>Modo pareja</span></button></div></div>
- <section class="gsec"><span class="lbl">O elige un solo juego · ${CARDS.length} tarjetas</span><div class="ggrid">${Object.keys(G).map(g=>
- `<button class="gt" style="--gc:${G[g].c}" data-a="setup" data-v="${g}" aria-label="${G[g].n}: ${CARDS.filter(c=>c.g===g).length} tarjetas">${ico(g)}<b>${SN[g]}</b></button>`).join('')}<button class="gt all" data-a="setup" data-v="">${ico('cards')}<b>Todos mezclados</b></button></div></section>`}
+ <section class="gsec"><div class="tabs t2" role="tablist"><button class="tab ${htab?'':'on'}" role="tab" data-a="htab" data-v="0">${ico('cards')}Modos de partida</button><button class="tab ${htab?'on':''}" role="tab" data-a="htab" data-v="1">${ico('reto')}Un solo juego · ${Object.keys(G).length}</button></div>
+ ${htab?`<div class="ggrid">${Object.keys(G).map(g=>
+ `<button class="gt" style="--gc:${G[g].c}" data-a="setup" data-v="${g}" aria-label="${G[g].n}: ${CARDS.filter(c=>c.g===g).length} tarjetas">${ico(g)}<b>${SN[g]}</b></button>`).join('')}<button class="gt all" data-a="setup" data-v="">${ico('cards')}<b>Todos mezclados</b></button></div>`
+ :`<div class="mgrid">${MODES.map(m=>`<button class="mt" style="--gc:${m.c}" data-a="preset" data-v="${m.k}">${ico(m.ic)}<b>${m.n}</b><small>${m.d}</small></button>`).join('')}</div>`}</section>`}
 function setup(){const c=S.cfg,all0=eligible(c).length,n=eligible(c,seenEx()).length,pok=c.duo?S.players.length===2:S.players.length>=3,ok=pok&&n>0;
  const gl=Object.keys(G).filter(g=>gameOk(g,c.duo)),gon=gl.filter(g=>c.games[g]).length,con=Object.keys(CAT).filter(k=>c.cats[k]).length;
  const tabs=[['users','Jugadores',S.players.length,pok],['cards','Juegos',gon,gon],['c_x','Temas',con,con],['gear','Partida','',1]];
@@ -3679,7 +3699,7 @@ function setup(){const c=S.cfg,all0=eligible(c).length,n=eligible(c,seenEx()).le
   <div class="sec"><span class="lbl">Duración</span><div class="seg">${[15,30,50,0].map(v=>chip('count',v,c.count===v,v?v+' tarjetas':'Hasta agotar')).join('')}</div></div>
   <div class="sec"><span class="lbl">Repetidas</span><div class="seg">${chip('norep',1,c.noRep!==false,'No repetir las ya vistas')}${S.seen.length?`<button class="chip" data-a="forget">Olvidar las ${S.seen.length} vistas</button>`:''}</div>
   <p class="note">Este dispositivo recuerda las tarjetas que ya salieron. Has visto ${S.seen.length} de ${CARDS.length}.</p></div>${anonSec()}`];
- return `<div class="top"><button class="ic" data-a="home" aria-label="Volver al inicio">${I.back}</button><h2>Partida nueva</h2></div>
+ return `<div class="top"><button class="ic" data-a="home" aria-label="Volver al inicio">${I.back}</button><h2>${(MODES.find(m=>m.k===c.preset)||{n:'Partida nueva'}).n}</h2></div>
  <div class="tabs" role="tablist">${tabs.map((t,k)=>`<button class="tab ${stab===k?'on':''}" role="tab" aria-selected="${stab===k}" data-a="stab" data-v="${k}">${ico(t[0])}${t[1]}${t[2]===''?'':`<em class="${t[3]?'':'z'}">${t[2]}</em>`}</button>`).join('')}</div>
  <div class="pane scroll">${panes[stab]()}</div>
  <div class="foot"><p class="note">${n} tarjetas ${all0>n?'nuevas ':''}cumplen estos filtros${all0>n?' ('+(all0-n)+' ya vistas no saldrán)':''}${!n&&all0?'. Ya las viste todas: toca «Olvidar las vistas» o cambia los filtros':''}${pok?'':c.duo?'. El modo pareja es para dos jugadores exactos':'. Faltan jugadores'}${c.cats.x&&!c.adult?'. El tema Picante necesita activar +18':''}.</p>
@@ -3765,14 +3785,17 @@ function addPlayer(){const i=document.getElementById('pname'),v=i.value.trim();i
 function go(n){if(guest()){netAct(n<0?'prev':'next');return}const s=S.ses;s.idx=Math.max(0,s.idx+n);dir=n<0?'b':'';twist=false;fx('next');save();render()}
 const A={
  home(){sheet=false;view='home'},favs(){view='favs'},resume(){view='play';dir=''},
- setup(v){if(v!=='keep'){S.cfg.games=v?Object.fromEntries(Object.keys(G).map(g=>[g,g===v])):all(G);if(v==='duo')S.cfg.duo=true;else if(NODUO.includes(v))S.cfg.duo=false;stab=0}view='setup'},
+ setup(v){if(v!=='keep'){S.cfg.preset='';S.cfg.games=v?Object.fromEntries(Object.keys(G).map(g=>[g,g===v])):all(G);if(v==='duo')S.cfg.duo=true;else if(NODUO.includes(v))S.cfg.duo=false;stab=0}view='setup'},
+ htab(v){htab=+v;dir='x'},
+ preset(v){const m=MODES.find(x=>x.k===v);if(!m)return;S.cfg.games=Object.fromEntries(Object.keys(G).map(g=>[g,m.g.includes(g)]));S.cfg.duo=false;S.cfg.preset=v;
+  if(m.lv)S.cfg.lv={1:m.lv.includes(1),2:m.lv.includes(2),3:m.lv.includes(3),4:m.lv.includes(4)};if(m.count)S.cfg.count=m.count;stab=0;view='setup'},
  duo(v){S.cfg.duo=!!v},peek(v){dir='x';PEEK={k:curKey(),n:v,s:0}},peek2(){dir='x';PEEK.s=1},unpeek(){dir='x';PEEK={k:''}},
  timer(){dir='x';const k=curKey();clearInterval(TMI);if(TM.k===k&&TM.end>Date.now()){TM={k:'',end:0};return}TM={k,end:Date.now()+30000};
   TMI=setInterval(()=>{const el=document.getElementById('tm'),r=TM.end-Date.now();if(view!=='play'||TM.k!==curKey()){clearInterval(TMI);TM={k:'',end:0};return}
-   if(r<=0){clearInterval(TMI);TM={k:'',end:0};snd('go');vib([200,80,200]);dir='x';render()}else if(el)el.textContent=Math.ceil(r/1000)},250)},share(){shareImg();return 1},stab(v){stab=+v;dir='x'},snext(){stab=Math.min(3,stab+1)},opts(){nsheet='opts'},
- pareja(){S.cfg.games=all(G);S.cfg.duo=true;stab=0;view='setup'},
+   if(r<=0){clearInterval(TMI);TM={k:'',end:0};snd('go');vib([200,80,200]);dir='x';render()}else if(el)el.textContent=Math.ceil(r/1000)},250)},share(){shareImg();return 1},share2(){shareImg(cardSpec());return 1},stab(v){stab=+v;dir='x'},snext(){stab=Math.min(3,stab+1)},opts(){nsheet='opts'},
+ pareja(){S.cfg.preset='';S.cfg.games=all(G);S.cfg.duo=true;stab=0;view='setup'},
  addp:addPlayer,delp(v){S.players.splice(+v,1)},
- ui(v){S.ui[v]=!S.ui[v]},mode(v){S.cfg.mode=v},game(v){S.cfg.games[v]=!S.cfg.games[v]},allg(v){for(const g in G)S.cfg.games[g]=!!v},
+ ui(v){S.ui[v]=!S.ui[v]},mode(v){S.cfg.mode=v},game(v){S.cfg.games[v]=!S.cfg.games[v];S.cfg.preset=''},allg(v){for(const g in G)S.cfg.games[g]=!!v;S.cfg.preset=''},
  cat(v){S.cfg.cats[v]=!S.cfg.cats[v]},anon(){S.cfg.anon=!S.cfg.anon;dir='x'},lv(v){S.cfg.lv[v]=!S.cfg.lv[v]},adult(v){S.cfg.adult=+v},
  start(){startGame(pick(S.cfg,seenEx(),S.cfg.count))},
  norep(){S.cfg.noRep=S.cfg.noRep===false},forget(){S.seen=[]},
@@ -3963,12 +3986,19 @@ function confetti(){try{if(matchMedia('(prefers-reduced-motion:reduce)').matches
  for(let i=0;i<48;i++)h+=`<i style="left:${Math.random()*100}%;background:${cs[i%7]};--x:${Math.round((Math.random()*2-1)*90)}px;--r:${Math.round(Math.random()*900-450)}deg;animation-delay:${(Math.random()*.35).toFixed(2)}s;animation-duration:${(1.3+Math.random()*.9).toFixed(2)}s;width:${6+Math.round(Math.random()*6)}px;height:${9+Math.round(Math.random()*8)}px"></i>`;
  w.innerHTML=h;document.body.appendChild(w);setTimeout(()=>w.remove(),2800)}
 /* imagen con los premios, para mandar al grupo */
-async function makeImg(){const s=S.ses,aw=guest()?(RS&&RS.play&&RS.play.aw)||[]:awards();
+function awSpec(){const s=S.ses,aw=guest()?(RS&&RS.play&&RS.play.aw)||[]:awards();
+ return {head:'LOS PREMIOS DE LA NOCHE',sub:s?s.deck.length+' tarjetas':'',rows:aw.map(a=>({c:a.c,t:a.t,w:a.w})),file:'sin-filtro-premios.png',text:'Los premios de la noche'}}
+/* la historia de Dobla el cuento o lo que se escribió en una tarjeta */
+function cardSpec(){const s=S.ses,e=s.deck[s.idx],c=BY[e.i],V=voteState(),t=vtype(c),col=G[c.g].c,q=text(c).replace('{j}',e.j||'alguien'),head=G[c.g].n.toUpperCase();
+ if(t==='chain')return {head,sub:'',rows:[{c:'#f0ebf6',t:'Arranque',w:q}].concat((V.story||V.ch||[]).map(x=>({c:col,t:x.n,w:x.t}))),file:'sin-filtro-cuento.png',text:G[c.g].n};
+ const pts=score(t,V),ord=V.ord||[],ans=V.ans||[];
+ return {head,sub:'',rows:[{c:'#f0ebf6',t:'La tarjeta',w:q}].concat(ord.map((n,k)=>[n,ans[k],pts[n]||0]).sort((a,b)=>b[2]-a[2]).map(([n,a,p])=>({c:col,t:n+' · '+p+(p===1?' voto':' votos'),w:a}))),file:'sin-filtro-'+c.g+'.png',text:G[c.g].n}}
+async function makeImg(sp){sp=sp||awSpec();
  const BF='"Instrument Sans",system-ui,sans-serif',DF='Anton,"Arial Narrow",Impact,sans-serif';
  try{await Promise.all([document.fonts.load('80px Anton'),document.fonts.load('600 30px "Instrument Sans"'),document.fonts.load('700 30px "Instrument Sans"')])}catch(e){}
  const W=1080,P=70,cv=document.createElement('canvas'),x=cv.getContext('2d');
  const wrap=(t,font,mw,max)=>{x.font=font;const out=[];let l='';for(const w of String(t).split(' ')){const n=l?l+' '+w:w;if(x.measureText(n).width>mw&&l){out.push(l);l=w}else l=n}if(l)out.push(l);if(out.length>max){out.length=max;out[max-1]=out[max-1].replace(/.{0,3}$/,'…')}return out};
- const rows=aw.map(a=>({a,t:wrap(a.t,'600 30px '+BF,W-2*P-80,2),w:wrap(a.w,'700 42px '+BF,W-2*P-80,3)})),rh=r=>56+r.t.length*38+r.w.length*54;
+ const rows=sp.rows.map(a=>({a,t:wrap(a.t,'600 30px '+BF,W-2*P-80,2),w:wrap(a.w,'700 42px '+BF,W-2*P-80,4)})),rh=r=>56+r.t.length*38+r.w.length*54;
  const who=wrap(S.players.join(', '),'600 32px '+BF,W-2*P,2),top=400+who.length*44;
  const H=top+rows.reduce((n,r)=>n+rh(r)+18,0)+130;cv.width=W;cv.height=H;
  const box=(a,b,w,h,r)=>{x.beginPath();if(x.roundRect)x.roundRect(a,b,w,h,r);else x.rect(a,b,w,h);x.fill()};
@@ -3976,18 +4006,18 @@ async function makeImg(){const s=S.ses,aw=guest()?(RS&&RS.play&&RS.play.aw)||[]:
  for(const[cx,cy,c]of[[W,0,'139,92,255'],[0,H,'255,77,94']]){const g=x.createRadialGradient(cx,cy,0,cx,cy,950);g.addColorStop(0,`rgba(${c},.34)`);g.addColorStop(1,`rgba(${c},0)`);x.fillStyle=g;x.fillRect(0,0,W,H)}
  x.textBaseline='alphabetic';x.font='150px '+DF;x.fillStyle='#f0ebf6';x.fillText('SIN',P,205);const sw=x.measureText('SIN ').width,fw=x.measureText('FILTRO').width;
  x.fillStyle='#ff4d5e';x.fillRect(P+sw-14,76,fw+28,146);x.fillStyle='#1a0508';x.fillText('FILTRO',P+sw,205);
- x.fillStyle='#f0ebf6';x.font='66px '+DF;x.fillText('LOS PREMIOS DE LA NOCHE',P,322);
+ x.fillStyle='#f0ebf6';x.font='66px '+DF;x.fillText(sp.head,P,322);
  x.fillStyle='#a199b0';x.font='600 32px '+BF;let y=376;
  let d='';try{d=new Date().toLocaleDateString('es',{day:'numeric',month:'long',year:'numeric'})}catch(e){}
- x.fillText((d?d+' · ':'')+(s?s.deck.length+' tarjetas':''),P,y);for(const l of who){y+=44;x.fillText(l,P,y)}
+ x.fillText([d,sp.sub].filter(Boolean).join(' · '),P,y);for(const l of who){y+=44;x.fillText(l,P,y)}
  y=top;for(const r of rows){const h=rh(r);x.fillStyle='#221c2c';box(P,y,W-2*P,h,26);x.fillStyle=r.a.c;box(P+22,y+24,12,h-48,6);
   let ty=y+60;x.fillStyle='#a199b0';x.font='600 30px '+BF;for(const l of r.t){x.fillText(l,P+58,ty);ty+=38}
   ty+=14;x.fillStyle='#f0ebf6';x.font='700 42px '+BF;for(const l of r.w){x.fillText(l,P+58,ty);ty+=54}y+=h+18}
  x.fillStyle='#a199b0';x.font='600 30px '+BF;x.fillText(/^https?:$/.test(location.protocol)?'Juega en '+location.host+location.pathname.replace(/index\.html$/,''):'Sin Filtro',P,H-62);
  return cv}
-async function shareImg(){const cv=await makeImg(),blob=await new Promise(r=>cv.toBlob(r,'image/png'));if(!blob)return;
- const f=new File([blob],'sin-filtro-premios.png',{type:'image/png'});
- if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'Sin Filtro',text:'Los premios de la noche'});return}catch(e){if(e&&e.name==='AbortError')return}}
+async function shareImg(sp){sp=sp||awSpec();const cv=await makeImg(sp),blob=await new Promise(r=>cv.toBlob(r,'image/png'));if(!blob)return;
+ const f=new File([blob],sp.file,{type:'image/png'});
+ if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'Sin Filtro',text:sp.text});return}catch(e){if(e&&e.name==='AbortError')return}}
  const a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download=f.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000)}
 const voting=c=>!!NET&&NET.st==='on'&&!!VG[c.g];
 const voters=()=>[NET.name].concat(Object.values(NET.peers||{}).filter(p=>p.name).map(p=>p.name)).filter((n,k,a)=>n&&a.indexOf(n)===k);
@@ -4056,7 +4086,7 @@ function voteBox2(c,V,e,t){const me=NET.name,p=e.p,isP=me===p,info=`Han votado $
    <div class="vrow"><input id="vtext" class="vin" maxlength="80" autocomplete="off" placeholder="Tu frase" aria-label="Tu frase"><button class="cbtn" data-a="vtext">Enviar</button></div>`
    :`<p class="ans"><small>Está escribiendo</small>${esc(V.cw||'')}</p>`}
    <div class="vinfo"><span>Frase ${ci+1} de ${V.tot}</span>${ci?'<button class="cbtn" data-a="reveal">Leer ya</button>':''}</div></div>`;
-  return `<div class="vote"><p class="vhead">La historia completa</p>${st.map(x=>`<div class="vr"><b>${esc(x.t)}</b><small>${esc(x.n)}</small></div>`).join('')}</div>`}
+  return `<div class="vote"><p class="vhead">La historia completa</p>${st.map(x=>`<div class="vr"><b>${esc(x.t)}</b><small>${esc(x.n)}</small></div>`).join('')}<button class="cbtn" data-a="share2">${ico('share')} Guardar o compartir</button></div>`}
  if(t==='write'||t==='guess'){
   if(!V.rev){const mine=V.mine||'';
    return `<div class="vote"><span class="meta">${t==='write'?VG[c.g].w[0]:'Tu confesión. Saldrá sin tu nombre'}</span>
@@ -4076,7 +4106,7 @@ function voteBox2(c,V,e,t){const me=NET.name,p=e.p,isP=me===p,info=`Han votado $
   const pts=score(t,V),ord=V.ord||[],max=Math.max(0,...Object.values(pts)),win=Object.keys(pts).filter(n=>pts[n]===max);
   if(t==='write'){const rows=ord.map((n,k)=>[n,ans[k],pts[n]||0]).sort((a,b)=>b[2]-a[2]);
    return `<div class="vote"><p class="vhead">${!max?'Nadie votó: decidan en voz alta':win.length===1?'Gana '+esc(win[0]):'Empate: ganan '+andL(win)}</p>
-   ${rows.map(([n,a,p])=>`<div class="vr ${max&&p===max?'top':''}"><b>${esc(a)}</b><span>${p}</span><small>${esc(n)}</small></div>`).join('')}</div>`}
+   ${rows.map(([n,a,p])=>`<div class="vr ${max&&p===max?'top':''}"><b>${esc(a)}</b><span>${p}</span><small>${esc(n)}</small></div>`).join('')}<button class="cbtn" data-a="share2">${ico('share')} Guardar o compartir</button></div>`}
   return `<div class="vote"><p class="vhead">${!max?'Nadie adivinó ninguna':(win.length===1?'Mejor detective: ':'Mejores detectives: ')+andL(win)+' · '+max}</p>
   ${ord.map((n,k)=>{const hit=Object.keys(V.v2||{}).filter(g=>g!==n&&V.v2[g].split('|')[k]===n);return `<div class="vr ${hit.length?'':'top'}"><b>${esc(ans[k])}</b><span>${hit.length}</span><small>Era de ${esc(n)}${hit.length?' · lo adivinó: '+names(hit):' · nadie lo adivinó'}</small></div>`}).join('')}</div>`}
  if(t==='count'){const k=curKey(),N=devs().length;
