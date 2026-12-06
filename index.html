@@ -2313,7 +2313,270 @@ quién es más atrevido cuando nadie lo ve|3|x|1
 quién ha roto más corazones|3|rx|1
 quién tiene la mente más sucia|4|x|2`
 };
+const D3={
+prob:`se quede dormido en el cine y ronque|1|h
+les hable a las plantas y les pida perdón cuando olvida regarlas|1|h
+busque el teléfono teniéndolo en la mano|1|h
+llegue a la fiesta equivocada y se quede|1|h
+termine llorando en un karaoke|1|h
+gane una discusión en la que no tenía razón|1|hp
+compre algo carísimo que vio en un anuncio a las tres de la mañana|1|hp
+se vaya a vivir a otro país sin avisarle a nadie|2|pd
+investigue a alguien antes de la primera cita hasta saber el nombre de su perro|2|rh
+se haga un tatuaje por una apuesta|2|h
+siga enamorado de alguien que ya ni se acuerda de su nombre|2|rd
+escriba un mensaje larguísimo, lo borre y mande «todo bien»|2|pr
+se entere del chisme antes que su propio protagonista|2|a
+termine siendo jefe de todos los de esta mesa|2|p
+le diga a su pareja el nombre de un ex por error|3|rh
+tenga una doble vida que nadie aquí imagina|3|d
+esté mintiendo en esta misma partida|3|a
+se bese con un desconocido en una boda|3|x|1
+tenga ahora mismo en el teléfono una conversación subida de tono|3|x|1
+se haya fijado alguna vez en la pareja de alguien de esta mesa|4|ra|1
+termine la noche en una cama que no estaba en sus planes|4|x|2
+sepa algo de alguien de aquí y prefiera no contarlo|4|ad`,
+nunca:`he fingido no ver a alguien en la calle para no saludar|1|h
+he culpado al tráfico de un retraso que era culpa mía|1|h
+he aplaudido sin saber por qué aplaudían todos|1|h
+he hablado con mi mascota esperando que me contestara|1|h
+me he llevado comida de una fiesta en el bolso o en el bolsillo|1|h
+he buscado mi propio nombre en internet|1|hp
+he fingido entender un chiste|1|h
+he mandado un mensaje hablando mal de alguien… a ese mismo alguien|2|ha
+he seguido una cuenta solo para vigilar a alguien que me cae mal|2|p
+he cancelado un plan y luego he subido fotos de otro|2|a
+he llorado por alguien que no lo merecía|2|rd
+he prometido guardar un secreto y lo he contado ese mismo día|2|ae
+he mentido sobre mi edad|2|p
+he sentido celos de la pareja de un amigo|2|ar
+he vuelto a escribirle a alguien a quien juré no escribirle más|3|r
+he dejado que otra persona cargara con la culpa de algo que hice yo|3|e
+he salido con alguien solo para no estar solo|3|rd
+he revisado el teléfono de mi pareja y he encontrado algo|3|r
+he enviado un mensaje subido de tono y me he arrepentido al instante|3|x|1
+he terminado en mi casa con alguien que conocí esa misma noche|3|x|2
+he fantaseado con alguien de esta mesa|4|x|1
+he tenido sexo en casa de mis padres con ellos dentro|4|x|2
+he dicho «ya lo superé» sabiendo que era mentira|4|d`,
+pref:`Tener que cantar todo lo que dices // Tener que rimar todo lo que dices|1|h
+Un mes sin internet // Un año sin espejos|1|hp
+Reírte como una bocina // Estornudar como un grito de película de terror|1|h
+Hablar con los animales // Hablar todos los idiomas humanos|1|h
+Comer solo tu comida favorita para siempre // No volver a probarla nunca|1|h
+Llegar a todas partes sudado // Llegar a todas partes con cara de recién despertado|1|h
+Un jefe encantador que te paga mal // Un jefe insoportable que te paga muy bien|2|p
+Que todos tus amigos lean el chat con tu mejor amigo // Que tu mejor amigo lea tus chats con todos los demás|2|a
+Diez años en la ciudad de tus sueños sin tus amigos // Quedarte para siempre donde estás, con ellos|2|ad
+Saber cuánto gana cada persona de esta mesa // Que todos sepan cuánto ganas tú|2|c
+Recibir siempre la verdad aunque duela // Vivir tranquilo sin enterarte de nada|2|d
+Una pareja con un pasado que todos conocen // Una con un pasado del que nadie sabe nada|2|r
+Un amor tranquilo que dura toda la vida // Un amor inolvidable que dura un año|3|rd
+Que tu pareja olvide tu cumpleaños // Que lo recuerde y te regale algo pensado para su ex|3|rh
+Perdonar sin olvidar // Olvidar sin haber perdonado|3|d
+Saber qué piensa de ti cada persona de esta mesa // Poder cambiar lo que piensa una sola|3|a
+Reencontrarte con tu primer amor // Reencontrarte con quien más daño te hizo, para decirle todo|3|rd
+Una pareja que besa fatal // Una que besa increíble y lo sabe demasiado|3|x|1
+Que alguien de aquí vea tu galería completa // Que vea tu historial completo|3|xh|1
+Una relación abierta que funciona // Una relación cerrada llena de dudas|4|rx|1
+Contar tu fantasía a toda la mesa // Escuchar la de cada uno sin poder contar la tuya|4|x|2
+Descubrir que fuiste el segundo plato // Descubrir que nunca le gustaste del todo|4|rd`,
+inc:`¿Cuál es la excusa más ridícula que has dado para no salir?|1|h
+¿Qué canción te da vergüenza admitir que te encanta?|1|h
+¿Qué es lo más raro que haces cuando estás solo en casa?|1|h
+¿Qué foto tuya debería desaparecer de internet?|1|h
+¿A quién de esta mesa dejarías elegir tu ropa y a quién jamás?|1|ha
+¿Qué es lo más tonto por lo que has peleado con una pareja?|2|rh
+¿Qué opinas de verdad de la pareja de algún amigo? Puedes no decir de quién.|2|a
+¿Qué finges que te gusta para encajar?|2|p
+¿Cuándo fue la última vez que sentiste envidia y de quién?|2|pd
+¿A quién de tu pasado sigues buscando en redes?|2|r
+¿Qué costumbre tuya crees que espanta a la gente?|2|p
+¿Qué es lo que más te cuesta perdonarte?|3|d
+¿Qué te gustaría preguntarle a {j} y nunca te has atrevido?|3|a
+¿Cuál fue la peor manera en que terminaste con alguien?|3|r
+¿Qué parte de tu vida actual les ocultas a tus padres?|3|d
+¿Quién de esta mesa crees que te juzga más?|3|a
+¿Qué es lo más rápido que has pasado de conocer a alguien a besarlo?|3|x|1
+¿A quién has besado sabiendo que era mala idea?|3|rx|1
+¿Qué es lo que más te gusta en la intimidad y casi nadie adivina?|4|x|2
+¿Alguna vez te has arrepentido a mitad de un encuentro? ¿Qué hiciste?|4|x|2
+¿Qué verdad sobre ti cambiaría la opinión de alguien de esta mesa?|4|d
+¿De quién de aquí te alejarías si no tuvieran amigos en común?|4|a`,
+dil:`Te regalan algo horrible con mucho cariño y te preguntan si te gusta. ¿Mientes?^Te lo van a regalar cada año.|1|e
+El cajero automático te da el doble de lo que pediste. ¿Avisas al banco?^El mes pasado te cobraron una comisión injusta.|1|e
+Un amigo te pregunta qué opinas del nombre que eligió para su bebé y te parece espantoso. ¿Se lo dices?^El bebé nace mañana.|1|ea
+A la persona de adelante se le cae un billete grande. ¿Se lo devuelves?^Acaba de colarse en la fila delante de ti.|1|e
+Un amigo te cuenta un secreto de otro amigo de ambos. ¿Avisas al segundo de que su secreto anda circulando?^El secreto también te involucra a ti.|2|ea
+Te ofrecen el ascenso que le habían prometido a tu compañero y amigo. ¿Lo aceptas?^Él habría aceptado sin dudar.|2|ea
+Descubres que un amigo engaña a su pareja, que a ti te cae mal. ¿Dices algo?^Ella está embarazada.|2|ear
+Puedes leer la mente de una sola persona durante un día. ¿Eliges a tu pareja?^Ella sabrá que lo hiciste.|2|rd
+Un amigo te pide dinero por tercera vez sin haber devuelto lo anterior. ¿Se lo prestas?^Esta vez es para una urgencia médica.|2|ea
+Encuentras el perfil de la pareja de una amiga en una aplicación de citas. ¿Se lo dices?^Ella te dijo una vez que confía en él a ciegas.|3|ear
+Tu mejor amigo y tu pareja se odian y los dos quieren pasar contigo tu cumpleaños, por separado. ¿A quién eliges?^Uno de los dos te había preparado una sorpresa.|3|ra
+Puedes saber quién de tu círculo ha hablado peor de ti. ¿Quieres saberlo?^Es la persona que más quieres.|3|ad
+Tu jefe te pide firmar algo que no es del todo cierto. Nadie sale herido. ¿Firmas?^Si no firmas, despiden a alguien de tu equipo.|3|e
+Un desconocido paga todas tus deudas si le cuentas el peor secreto de un amigo. ¿Aceptas?^Tu amigo jamás se enterará.|3|ea
+Te enamoras del ex de tu mejor amigo y es mutuo. ¿Le pides permiso, lo ocultas o renuncias?^Tu amigo todavía no lo ha superado.|3|ear
+Tu pareja te confiesa una infidelidad de hace años justo antes de la boda. ¿Te casas?^La otra persona está entre los invitados.|4|er
+Puedes salvar tu relación mintiendo sobre algo que hiciste. La verdad la termina seguro. ¿Mientes?^Una tercera persona conoce la verdad.|4|er
+Un familiar mayor te pide ayuda para ocultarle su enfermedad al resto de la familia. ¿Lo ayudas?^También te pide que no lo visites al final.|4|ed
+Descubres que un amigo cometió un error grave en el trabajo y otro pagó por él. ¿Lo enfrentas?^Al despedido tú no lo soportabas.|4|e
+Tu pareja quiere probar algo en la intimidad que a ti no te convence. ¿Aceptas por complacer?^Dice que para ella es importante.|4|x|1`,
+dos:`tus vacaciones más memorables|1|h
+cosas que te daban miedo de niño|1|h
+tu historial con el deporte|1|h
+tus peores cortes de pelo|1|h
+objetos raros que tienes en casa|1|h
+cosas que has hecho por una apuesta|1|h
+tu relación con la tecnología|1|h
+tus compañeros de trabajo o de clase|2|h
+cosas que has hecho para impresionar a alguien|2|r
+tus fiestas más desastrosas|2|h
+veces que te metiste en problemas|2|h
+tu familia|2|d
+lo que haces cuando nadie te ve|2|p
+tus mentiras más elaboradas|3|p
+tus rupturas|3|r
+cosas de las que te arrepientes|3|d
+personas con las que casi tuviste algo|3|r|1
+tus noches más locas|3|x|1
+lo que piensas de la gente de esta mesa|4|a
+tus fantasías|4|x|2`,
+flag:`Tiene más de veinte alarmas para despertarse|1|h
+Guarda las cajas de todo lo que compra «por si acaso»|1|h
+Recita de memoria los diálogos de su película favorita|1|h
+Le pone kétchup a todo|1|h
+Duerme con el mismo peluche desde los cinco años|1|hp
+Manda audios en vez de escribir, siempre|1|h
+Nunca ha lavado su propia ropa|2|p
+Habla de su ex en la primera cita|2|r
+Tiene una opinión firme sobre absolutamente todo|2|p
+Te dice qué deberías pedir en el restaurante|2|r
+No tiene ningún amigo de hace más de dos años|2|ap
+Publica frases motivacionales todos los lunes|2|h
+Te escribe «buenos días» y «buenas noches» sin falta|2|r
+Se ríe de ti delante de sus amigos «en broma»|3|r
+Nunca te pregunta cómo te fue en el día|3|r
+Sus padres opinan en todas sus decisiones|3|rp
+Desaparece tres días después de cada discusión|3|r
+Te da todas sus contraseñas y quiere las tuyas|3|r
+Dice que no necesita amigos porque te tiene a ti|3|r
+Sigue decenas de cuentas de gente en ropa interior|3|x|1
+Te compara con su ex todo el tiempo, y siempre ganas tú|4|r
+Lleva la cuenta de cuántas veces a la semana tienen sexo|4|x|2`,
+diez:`¿Qué tan bien cantas? El grupo decide si te dan el micrófono.|1|h
+¿Qué tan grave es responder «ok» a un mensaje larguísimo?|1|h
+¿Qué tan puntual eres en realidad?|1|p
+¿Qué tan mal perdedor es {j}?|1|ha
+¿Qué tan aceptable es cancelar un plan el mismo día?|1|a
+¿Qué tan bueno eres eligiendo regalos?|1|h
+¿Qué tan chismoso eres? El grupo corrige el número.|1|ha
+¿Qué tan grave es no contestar nunca las llamadas?|2|p
+¿Qué tan fácil te enamoras?|2|r
+¿Qué tan importante es que tu pareja se lleve bien con tu familia?|2|r
+¿Qué tan rencoroso eres?|2|p
+¿Qué tan grave es olvidar el cumpleaños de tu mejor amigo?|2|a
+¿Qué tan dispuesto estás a decirle a un amigo una verdad que le va a doler?|2|ae
+¿Qué tanto dependes de la opinión de los demás?|3|pd
+¿Qué tan grave es seguir hablando con un ex a escondidas?|3|r
+¿Qué tan feliz eras hace cinco años comparado con hoy?|3|d
+¿Qué tan bien conoces de verdad a la persona que tienes a tu derecha?|3|a
+¿Qué tan coqueto eres cuando alguien te gusta?|3|x|1
+¿Qué tan grave es mirar a otra persona estando con tu pareja?|3|rx|1
+¿Qué tan atrevido eres en la intimidad?|4|x|2
+¿Qué tan importante es para ti que tu pareja tenga experiencia?|4|x|2
+¿Qué tan en paz estás con tu pasado?|4|d`,
+opi:`El domingo es el peor día de la semana|1|h
+Las películas de superhéroes son todas la misma|1|h
+Hacer la cama todos los días es perder el tiempo|1|h
+Los grupos de chat familiares deberían ser opcionales|1|h
+El café está sobrevalorado|1|h
+Las bodas son más para los invitados que para los novios|2|c
+Nadie debería trabajar más de cuatro días a la semana|2|c
+Tener muchos amigos es no tener ninguno de verdad|2|a
+Es mejor alquilar toda la vida que comprar una casa|2|c
+Un amigo de verdad te dice que esa ropa te queda mal|2|a
+Las relaciones a distancia casi nunca funcionan|2|r
+Volver con un ex nunca sale bien|2|r
+Los amigos de tu pareja dicen más de ella que ella misma|2|ra
+Pedir «un tiempo» es terminar con cobardía|3|r
+Quien publica mucho en redes es más inseguro|3|pc
+No hay que contarle todo a tu mejor amigo|3|a
+El primer amor nunca se supera del todo|3|rd
+Es legítimo dejar a alguien bueno porque te aburres|3|r
+Quien lo perdona todo no se respeta|3|d
+La química no se construye: está o no está|3|rx|1
+El sexo sin compromiso entre amigos siempre termina mal|3|x|2
+Es más íntimo dormir con alguien que acostarse con alguien|4|x|1
+Nadie cambia por amor|4|rd`,
+perd:`Un amigo te contó el final de la serie que llevabas meses viendo.|1|h
+Tu pareja usó tu cepillo de dientes sin decírtelo.^Lleva semanas haciéndolo.|1|hr
+Un amigo llegó dos horas tarde a tu fiesta.^No avisó ni pidió disculpas.|1|a
+Tu pareja regaló algo que le habías hecho tú con tus manos.|2|r
+Un amigo te sacó del grupo de chat «por error» y tardó una semana en volver a meterte.^En esa semana organizaron un viaje.|2|a
+Tu pareja se rio de ti delante de sus amigos.^Después dijo que eres demasiado sensible.|2|r
+Un amigo salió con alguien que sabía que te gustaba.^Duraron dos semanas.|2|ar
+Tu pareja olvidó ir a buscarte al aeropuerto.^Se había quedado dormida después de una fiesta.|2|r
+Un amigo prometió ser testigo en tu boda y canceló una semana antes.^Tenía un viaje que podía cambiar de fecha.|3|a
+Tu pareja le contó a su familia una pelea privada entre ustedes.^Desde entonces su familia te trata distinto.|3|r
+Un amigo usó algo que le contaste en confianza para ganarte una discusión.|3|a
+Tu pareja te pidió un tiempo y lo pasó de viaje con amigos.^Entre esos amigos había un ex.|3|r
+Tu mejor amigo no te defendió cuando hablaron mal de ti delante de él.^Dice que no quería empeorar las cosas.|3|a
+Tu pareja leyó tus mensajes con un amigo.^Alguien le había dicho que desconfiara.|3|r
+Un familiar gastó dinero que era de todos sin consultarlo.^Lo usó para pagar una deuda de juego.|3|e
+Tu pareja les da «me gusta» a fotos subidas de tono de alguien que conoces.^Lo niega aunque lo viste.|3|rx|1
+Tu pareja te confesó que besó a otra persona al principio de la relación.^Todavía no habían dicho que eran exclusivos.|3|rx|1
+Alguien de tu familia leyó tus mensajes y los usó en tu contra.|4|d
+Un amigo se acostó con alguien que te había hecho mucho daño.^Conocía toda la historia.|4|ax|2
+Tu pareja te mintió sobre con cuántas personas ha estado.^La diferencia es grande.|4|x|2`,
+conoce:`¿Cuál es tu postre favorito?|1|h
+¿Playa, montaña o ciudad?|1|h
+¿Qué harías un fin de semana entero sin teléfono?|1|h
+¿A qué famoso te gustaría conocer?|1|h
+¿Qué es lo primero que haces al despertar?|1|p
+¿Cuál es tu muletilla más repetida?|1|h
+¿Qué olor te lleva a tu infancia?|1|d
+¿Qué es lo que más te estresa?|2|p
+¿Qué regalo te haría más ilusión recibir?|2|h
+¿Qué querías ser de niño?|2|d
+¿Qué te quita el sueño últimamente?|2|d
+¿A quién de esta mesa le contarías primero una buena noticia?|2|a
+¿Qué cualidad valoras más en un amigo?|2|a
+¿Qué es lo que más te cuesta decir en voz alta?|3|d
+¿Cuál fue el mejor año de tu vida?|3|d
+¿Qué es lo que nunca perdonarías?|3|d
+¿Qué cambiarías de tu última relación?|3|r
+¿Qué te enamora de alguien sin que esa persona lo note?|3|r|1
+¿Qué prenda te parece más atractiva en otra persona?|3|x|1
+¿Cuál es tu idea de una noche perfecta en pareja?|4|x|1
+¿Qué palabra describe mejor tu vida íntima ahora mismo?|4|x|2
+¿Qué es lo que más miedo te da de los próximos años?|4|d`,
+rank:`quién duerme más|1|h
+quién sería el peor compañero de viaje|1|h
+quién cocina mejor|1|h
+quién cuenta peor los chistes|1|h
+quién se toma más fotos|1|h
+quién llegaría más lejos en un reality|1|h
+quién se perdería antes en una ciudad nueva|1|h
+quién se enoja más rápido|2|p
+quién es más detallista|2|p
+quién da los mejores abrazos|2|a
+quién es más competitivo|2|p
+quién tiene más secretos|2|d
+quién sería el mejor jefe|2|p
+quién es más orgulloso|2|p
+quién dice más mentiras piadosas|3|p
+quién se guarda más lo que piensa|3|d
+quién ha sufrido más por amor|3|rd
+quién sería el peor ex|3|r
+quién es más seductor|3|x|1
+quién calla más historias de sus noches|4|x|1
+quién conoce más secretos de los demás|4|a
+quién tiene más probabilidades de tener un amante algún día|4|rx|2`
+};
 for(const g in D2)D[g]+='\n'+D2[g];
+for(const g in D3)D[g]+='\n'+D3[g];
 const CARDS=[],BY={};
 for(const g in D)D[g].split('\n').forEach((ln,k)=>{const[t,l,c,a]=ln.split('|');const c0={id:g+k,g,l:+l,cats:[...c],a:+(a||0)};
  if(g==='pref')c0.o=t.split(' // ');else{const[x,tw]=t.split('^');c0.x=x;if(tw)c0.tw=tw}
@@ -2654,8 +2917,9 @@ function voteBox2(c,V,e,t){const me=NET.name,p=e.p,isP=me===p,info=`Han votado $
    <div class="vinfo"><span>${info}</span>${rv}</div></div>`}
   const real=V.v[p],gs=Object.keys(V.v).filter(n=>n!==p);
   return `<div class="vote">${real!=null?`<p class="ans"><small>Respuesta de ${esc(p)}</small>${esc(real)}</p>`:`<p class="vhead">${esc(p)}, di tu respuesta en voz alta</p>`}
+   ${V.ok.length?`<p class="vhead">${V.ok.length===1?'Acertó':'Acertaron'} ${V.ok.length>1?V.ok.slice(0,-1).map(esc).join(', ')+' y '+esc(V.ok[V.ok.length-1]):esc(V.ok[0])}</p>`:''}
    ${gs.map(n=>`<div class="vr ${V.ok.includes(n)?'ok':''}"><b>${esc(V.v[n])}</b><button class="mk" data-a="mark" data-v="${esc(n)}">${V.ok.includes(n)?'Acertó ✓':'¿Acertó?'}</button><small>${esc(n)}</small></div>`).join('')}
-   <p class="note" style="color:inherit;opacity:.7">Toquen «¿Acertó?» en las que valgan.</p></div>`}
+   <p class="note" style="color:inherit;opacity:.7">Toquen «¿Acertó?» en todas las que valgan: puede haber más de un ganador.</p></div>`}
  /* order */
  if(!V.rev){const k=curKey(),l=ORD.k===k?ORD.l:[],sent=V.mine?V.mine.split('|'):null,left=S.players.filter(n=>!l.includes(n));
   return `<div class="vote"><span class="meta">${sent&&!l.length?'Tu orden (enviado)':'Toca en orden, de más a menos'}</span>
