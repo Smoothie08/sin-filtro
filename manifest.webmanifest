@@ -1,0 +1,16 @@
+{
+  "name": "SIN FILTRO",
+  "short_name": "Sin Filtro",
+  "description": "Baraja de preguntas para tres o más adultos, con modo online.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#14111a",
+  "theme_color": "#14111a",
+  "lang": "es",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
