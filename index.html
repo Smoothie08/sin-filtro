@@ -2576,7 +2576,287 @@ quién conoce más secretos de los demás|4|a
 quién tiene más probabilidades de tener un amante algún día|4|rx|2`
 };
 for(const g in D2)D[g]+='\n'+D2[g];
+const D4={
+prob:`adopte un perro por impulso y le ponga nombre de persona|1|h
+se quede sin batería en el peor momento posible|1|h
+se pelee con un mueble después de golpearse con él|1|h
+pida la cuenta y descubra que olvidó la billetera|1|h
+salga en las noticias locales por algo absurdo|1|h
+empiece una dieta el lunes y la deje el martes|1|hp
+llore viendo videos de reencuentros en aeropuertos|1|hp
+se apunte al gimnasio y vaya dos veces|1|hp
+olvide dónde estacionó y jure que le robaron el auto|1|h
+acabe organizando la boda de otra persona|2|a
+deje un trabajo estable para perseguir una idea loca|2|pd
+responda «jaja» mientras está llorando|2|pd
+se enamore en un viaje y cambie el billete de vuelta|2|r
+se quede con el perro después de una ruptura|2|rh
+invente una excusa elaboradísima cuando bastaba decir «no quiero»|2|p
+conozca a la familia de alguien antes de saber su apellido|2|rh
+le escriba a un ex «solo para saber cómo está»|3|r
+oculte una relación durante meses|3|r
+se arrepienta mañana de algo que dijo esta noche|3|a
+le mande un mensaje atrevido a la persona equivocada «por error»|3|x|1
+salga con alguien mucho mayor o mucho menor|3|rx|1
+reciba una propuesta indecente y se lo piense|4|x|1
+haya hecho en un baño público algo que no se cuenta|4|x|2
+se lleve un secreto a la tumba|4|d`,
+nunca:`he empujado una puerta que decía «tire»|1|h
+he respondido «igualmente» cuando el mesero me dijo «buen provecho»|1|h
+he llevado la ropa del revés todo el día sin darme cuenta|1|h
+me he caído en público y he fingido que no dolía|1|h
+he dicho que ya había visto una película para no quedar mal|1|h
+he escuchado una conversación ajena y he opinado por dentro|1|h
+he comido algo del suelo aplicando la regla de los cinco segundos|1|h
+he saludado con dos besos a alguien que solo me tendía la mano|1|h
+he dicho que estaba ocupado para no ayudar en una mudanza|2|a
+he fingido que me encantaba un regalo|2|h
+he puesto una excusa para irme temprano de una cita|2|r
+he copiado en un examen|2|e
+he dejado un mensaje sin responder durante días y luego he dicho «no lo vi»|2|a
+he leído una conversación ajena en una pantalla que no era la mía|2|e
+he revisado el perfil de la nueva pareja de un ex|2|r
+he hablado bien de alguien en su cara y mal a sus espaldas|3|ae
+he seguido en una relación sabiendo que ya se había acabado|3|rd
+he sentido alivio cuando una relación terminó|3|rd
+me he hecho pasar por otra persona en internet|3|e
+he besado a alguien cuyo nombre no recuerdo|3|x|1
+me he quedado con ganas de besar a alguien de esta mesa|3|x|1
+he tenido algo con dos personas del mismo grupo de amigos|4|xa|2
+he hecho algo íntimo en un lugar donde podían descubrirme|4|x|2
+he roto una promesa importante y nadie lo sabe|4|d`,
+pref:`Perder siempre las llaves // Perder siempre el cargador|1|h
+Oler siempre a cebolla // Que todo te huela a cebolla|1|h
+Un fin de semana con tu suegra // Un fin de semana con tu jefe|1|h
+Volver al colegio una semana // Trabajar un mes gratis|1|h
+No volver a usar emojis // Solo poder responder con emojis|1|h
+Que te persiga un ganso furioso un día entero // Dar un discurso improvisado ante mil personas|1|h
+Viajar al pasado solo a mirar // Viajar al futuro solo a mirar|1|d
+Una casa preciosa en un barrio horrible // Una casa horrible en un barrio precioso|2|p
+Tener una memoria perfecta // Poder olvidar lo que tú elijas|2|d
+Que tu mejor amigo salga con tu ex // Que tu ex salga con tu jefe|2|ra
+Un trabajo que te apasiona con horarios imposibles // Uno aburrido que te deja libre a las tres|2|p
+Conocer todos los secretos de tu familia // No conocer ninguno jamás|2|d
+Ser quien termina la relación // Ser a quien dejan|2|r
+Una pareja que nunca discute // Una que discute y siempre lo resuelve|2|r
+Que tus amigos odien a tu pareja // Que tu pareja odie a tus amigos|3|ra
+Decir lo que sientes y que no sea mutuo // No decirlo nunca y quedarte con la duda|3|rd
+Vivir con un gran arrepentimiento // Vivir con una gran duda|3|d
+Una pareja demasiado celosa // Una que no siente celos jamás|3|r
+Perder el contacto con toda tu familia // Perderlo con todos tus amigos|3|d
+Un beso de película con alguien que no volverás a ver // Una cita mediocre con alguien que se queda|3|rx|1
+Que tu pareja recuerde cada detalle de sus ex // Que no recuerde ni sus nombres|3|rx|1
+Poca frecuencia y mucha calidad // Mucha frecuencia y poca calidad|4|x|2
+Que tu pareja te lea la mente en la intimidad // Leérsela tú|4|x|2
+Empezar de cero en otro país // Quedarte y arreglar todo lo que dejaste roto|4|d`,
+inc:`¿Cuál es el peor regalo que has dado?|1|h
+¿Qué serie dices que viste y en realidad abandonaste?|1|h
+¿Qué palabra escribes mal siempre?|1|h
+¿Qué es lo más vergonzoso que te ha pasado en una reunión o en clase?|1|h
+¿Cuál es tu peor costumbre con el teléfono?|1|p
+¿Qué apodo le has puesto a alguien sin que lo sepa?|1|h
+¿Qué admiras de {j} y qué le cambiarías?|2|a
+¿Cuándo fue la última vez que mentiste para quedar bien?|2|p
+¿Qué amistad mantienes solo por costumbre?|2|a
+¿Qué es lo que más pereza te da de tener pareja?|2|r
+¿Qué defecto tuyo crees que nadie ha notado?|2|p
+¿Qué cumplido nunca te has creído?|2|d
+¿Por qué te gustaría que te pidieran perdón?|3|d
+¿Qué es lo peor que has pensado de alguien a quien quieres?|3|d
+¿Con quién tienes una conversación pendiente?|3|d
+¿Qué te da celos aunque sepas que es absurdo?|3|r
+¿Qué decisión tomaste solo por lo que dirían los demás?|3|pd
+¿Quién ha sido tu amor imposible?|3|r
+¿Qué harías esta noche si supieras que nadie se va a enterar?|3|x|1
+¿Qué es lo más atrevido que has hecho para conquistar a alguien?|3|rx|1
+¿Con quién soñaste algo que jamás le contarías?|4|x|1
+¿Qué regla tienes en la intimidad que no rompes por nadie?|4|x|2
+¿Qué te da miedo descubrir de ti mismo?|4|d`,
+dil:`Encuentras un teléfono desbloqueado en un taxi. ¿Miras algo antes de devolverlo?^En la pantalla hay una notificación con tu nombre.|1|e
+Te equivocas de chat y le envías una crítica a la persona criticada. ¿Lo niegas, te disculpas o lo sostienes?^Lo que escribiste era verdad.|1|ea
+Un vecino recibe por error un paquete tuyo y se lo queda. ¿Lo enfrentas?^Es el vecino que te ayudó cuando te quedaste sin llaves.|1|e
+Unos niños gritan sin parar en el restaurante y sus padres no hacen nada. ¿Les dices algo?^Los padres son tus jefes.|1|e
+Un amigo abre un restaurante, la comida es mala y te pide una reseña pública. ¿Qué escribes?^Invirtió ahí todos sus ahorros.|2|ea
+Tu equipo gana un premio por un trabajo que hiciste casi solo. ¿Lo dices?^Quien menos hizo es quien más lo necesita.|2|e
+Te ofrecen el trabajo ideal en otra ciudad y tu pareja no puede mudarse. ¿Te vas?^Llevan un año hablando de vivir juntos.|2|rd
+Ves al hijo adolescente de un amigo haciendo algo peligroso. ¿Se lo cuentas a su padre?^El chico te ruega que guardes el secreto.|2|ea
+Descubres que te pagaron un mes de más en el trabajo. ¿Lo devuelves?^Llevas un año pidiendo un aumento.|2|e
+Un amigo te confiesa que está enamorado de tu pareja. ¿Se lo cuentas a ella?^Él te pide que sigan siendo amigos como si nada.|3|ear
+Tu pareja quiere hijos y tú no. ¿Cedes, esperas o terminas?^Dice que puede esperar cinco años.|3|rd
+Puedes ver cómo acaba una sola decisión de tu vida. ¿La gastas en el amor, en el trabajo o en la salud?^Solo verás si sale mal, no cómo evitarlo.|3|d
+Tu mejor amigo cometió un error que te costó dinero y no lo sabe. ¿Se lo dices?^Está pasando por su peor momento.|3|ea
+Alguien de tu familia te pide que mientas por él ante el resto. ¿Lo haces?^La mentira protege a un niño.|3|ed
+Te enteras de que un amigo habla mal de tu pareja. ¿A quién le crees?^Lo que dice podría ser cierto.|3|ar
+Te gusta alguien de tu grupo de amigos y decirlo puede romper el grupo. ¿Lo dices?^A otra persona del grupo también le gusta.|3|ar|1
+Tienes pruebas de una infidelidad de tu jefe. ¿Las usas a tu favor?^Su pareja es amiga tuya.|4|e
+Puedes recuperar a un amigo perdido si pides perdón por algo que no hiciste. ¿Lo pides?^Él sabe que no fuiste tú.|4|ad
+Un médico puede decirte si tendrás una enfermedad sin cura dentro de veinte años. ¿Quieres saberlo?^Tus hijos tendrían el mismo riesgo.|4|d
+Tu pareja te pide ver tus conversaciones de antes de conocerse. ¿Se las enseñas?^En ellas hablas de alguien que ella conoce.|4|rx|1`,
+dos:`tus manías al comer|1|h
+tus profesores|1|h
+cosas que te han pasado en el transporte público|1|h
+tus disfraces|1|h
+cosas que te da asco tocar o comer|1|h
+tus récords personales, por absurdos que sean|1|h
+tu primera vez al volante|1|h
+trabajos que tuviste o casi tuviste|2|h
+cosas que has roto estando de visita|2|h
+veces que te quedaste sin dinero|2|h
+lo que has hecho por no quedar mal|2|p
+tus amistades de la infancia|2|a
+regalos que has recibido|2|h
+tus encuentros con la policía o con la autoridad|3|e
+tus amores platónicos|3|r
+lo peor que has dicho estando enojado|3|p
+mensajes que nunca enviaste|3|rd
+tus primeras citas|3|r|1
+lo que hiciste en una fiesta y no recuerdas del todo|3|x|1
+cosas que nunca harías por amor|4|rd
+lo que te gusta en la intimidad|4|x|2`,
+flag:`Come pizza con cuchillo y tenedor|1|h
+Sabe tu signo y lo usa para explicarlo todo|1|h
+Se toma selfis en el gimnasio|1|h
+No tiene redes sociales|1|p
+Lleva un año con la pantalla del teléfono rota|1|h
+Duerme con la tele encendida|1|h
+Trata de «usted» a su perro|1|h
+Tarda tres días en responder y dice que «es mala con el teléfono»|2|r
+Se lleva mejor con tus amigos que tú|2|ra
+Tiene un grupo de chat con sus ex|2|r
+Nunca se equivoca, según ella misma|2|p
+Paga siempre la cuenta y no te deja elegir|2|r
+Planea las vacaciones con una hoja de cálculo|2|hp
+Deja siempre una propina generosa|2|p
+No soporta que le digan que no|3|p
+Pide perdón con regalos, nunca con palabras|3|r
+Habla mal de todos sus amigos cuando no están|3|a
+Ha cambiado de grupo de amigos tres veces en dos años|3|ap
+Responde «yo soy así» cuando le señalas algo|3|p
+Recuerda lo que le contaste hace meses, palabra por palabra|3|r
+Revisa a quién le das «me gusta»|3|r
+Habla a diario con alguien con quien «casi tuvo algo»|3|r|1
+Quiere conocer tu pasado íntimo con todo detalle|4|x|2`,
+diez:`¿Qué tan ordenada está tu casa ahora mismo?|1|h
+¿Qué tan bueno eres contando chistes? El grupo vota después.|1|h
+¿Qué tan grave es no devolver un recipiente prestado?|1|h
+¿Qué tan insoportable es {j} cuando tiene hambre?|1|ha
+¿Qué tan bien aguantas el picante?|1|h
+¿Qué tan enganchado estás a tu vicio diario, sea café, azúcar o pantalla?|1|p
+¿Qué tan grave es hablar en el cine?|1|h
+¿Qué tan bien llevas que te lleven la contraria?|2|p
+¿Qué tan importante es para ti tener la razón?|2|p
+¿Qué tan generoso eres con tu tiempo?|2|a
+¿Qué tan grave es no avisar de que llegas tarde?|2|a
+¿Qué tan fácil te resulta decir «te quiero»?|2|rd
+¿Qué tan grave es que tu pareja no te presente a sus amigos?|2|r
+¿Qué tan bien manejas los celos de otra persona?|3|r
+¿Qué tan auténtico eres en redes sociales?|3|pc
+¿Qué tanto has cambiado por una pareja?|3|rd
+¿Qué tan solo te has sentido este año?|3|d
+¿Qué tan grave es guardar fotos de un ex?|3|r
+¿Qué tanto te importa la diferencia de edad en una pareja?|3|rc
+¿Qué tan directo eres cuando alguien te atrae?|3|x|1
+¿Qué tan importante es la química del primer beso?|3|x|1
+¿Qué tan cómodo te sientes hablando de sexo con tu pareja?|4|x|2
+¿Qué tan dispuesto estarías a contar aquí tu mayor secreto?|4|d`,
+opi:`El cilantro arruina cualquier plato|1|h
+Los lunes no son tan malos|1|h
+Es mejor una siesta que una fiesta|1|h
+Los spoilers no arruinan una buena historia|1|h
+El pan es mejor que cualquier postre|1|h
+Madrugar no te hace mejor persona|1|hp
+Los mensajes de voz son mejores que las llamadas|1|h
+Quien no baila en las fiestas se divierte menos|2|h
+Un regalo hecho a mano vale menos que uno comprado|2|c
+Quien llega siempre tarde no respeta a los demás|2|p
+Los amigos se eligen; la familia se soporta|2|cd
+Es mejor tener un perro que un hijo|2|c
+La universidad ya no hace falta para que te vaya bien|2|c
+Compartir contraseñas en pareja es mala señal|2|r
+Las segundas oportunidades casi nunca funcionan|3|r
+El orgullo ha arruinado más relaciones que la infidelidad|3|r
+Hay amistades que deberían tener fecha de caducidad|3|a
+No se puede ser feliz en pareja si no lo eres solo|3|rd
+Los hijos no deberían cuidar de sus padres por obligación|3|cd
+Una mentira piadosa a tiempo salva relaciones|3|e
+Coquetear sin intención no es infidelidad|3|rx|1
+La primera vez de casi todos fue peor de lo que cuentan|3|x|2
+Se puede querer a alguien y no desearlo|4|rx|1
+Hay cosas que es mejor no contarle nunca a tu pareja|4|r`,
+perd:`Un amigo te despertó con una llamada a las cuatro de la mañana.^Quería saber el nombre de una canción.|1|h
+Tu pareja contó en una cena una anécdota vergonzosa tuya.^Todos se rieron menos tú.|1|rh
+Un amigo te devolvió el auto sin gasolina y con un rayón.^No dijo nada.|1|a
+Tu pareja se durmió mientras le contabas algo importante.|1|rh
+Un amigo se fue de tu fiesta sin despedirse.^Se iba a otra fiesta.|1|a
+Un amigo no te devolvió algo prestado a lo que le tenías mucho cariño.^Lo había perdido y no lo dijo.|2|a
+Tu pareja hizo planes para los dos sin preguntarte.^Era tu único día libre en un mes.|2|r
+Un amigo no contestó cuando le contaste algo grave.^Respondió tres días después con un «ánimo».|2|a
+Tu pareja le prestó dinero a un ex sin decírtelo.|2|r
+Un amigo invitó a tu ex a su fiesta sin avisarte.^Y los sentó juntos.|2|ar
+Tu hermano contó en una reunión familiar algo que le habías confiado.|2|d
+Tu pareja olvidó algo muy importante que le pediste.^Era lo primero que le pedías en meses.|3|r
+Un amigo opinó sobre tu relación delante de tu pareja.^Repitió lo que le habías contado en privado.|3|ar
+Tu pareja no quiso ir a un evento importante para ti.^Esa semana fue a uno parecido de un amigo suyo.|3|r
+Un amigo le contó a tu jefe algo que podía perjudicarte.^Dice que fue sin querer.|3|ae
+Tus padres decidieron algo sobre tu vida sin consultarte.^Creían que te protegían.|3|d
+Un amigo copió una idea de negocio que le contaste.^Le va muy bien.|3|ae
+Tu pareja le dijo a alguien que estaba soltera.^Dice que fue una broma.|3|r|1
+Tu pareja sigue viendo a alguien con quien tuvo algo y no te lo había dicho.^Trabajan juntos.|3|r|1
+Un amigo te besó sabiendo que tienes pareja.^Dice que no se arrepiente.|4|ax|1
+Tu pareja estuvo con otra persona justo antes de que fueran oficiales, y te enteraste por otros.|4|r|1
+Alguien cercano te dejó solo en el peor momento de tu vida.^Años después te pide ayuda.|4|d`,
+conoce:`¿Cuál es tu comida de consuelo?|1|h
+¿Qué aplicación usas más?|1|h
+¿Dulce o salado?|1|h
+¿Cuál es tu plan ideal de domingo?|1|h
+¿Qué nunca falta en tu nevera?|1|h
+¿Qué película te hace llorar siempre?|1|h
+¿Madrugar o trasnochar?|1|p
+¿Qué harías con una hora extra al día?|1|p
+¿Qué es lo que más te molesta de la gente en la calle?|2|p
+¿Qué lugar del mundo quieres conocer sí o sí?|2|d
+¿Qué consejo te dieron y nunca olvidaste?|2|d
+¿Qué es lo primero que notas al entrar en una casa ajena?|2|p
+¿Qué cosa pequeña te alegra el día?|2|d
+¿Qué te hace perder la paciencia en una pareja?|2|r
+¿A quién admiras de verdad?|2|d
+¿Qué recuerdo elegirías revivir?|3|d
+¿Qué es lo que más te cuesta pedir?|3|d
+¿Qué necesitas oír cuando estás mal?|3|d
+¿Qué es lo que más temes de envejecer?|3|d
+¿Qué te hace desconfiar de alguien de inmediato?|3|p
+¿Qué es lo más romántico que harías por alguien?|3|r
+¿Qué gesto te conquista en una primera cita?|3|r|1
+¿Qué parte de tu cuerpo te gusta más?|3|x|1
+¿Qué te enciende sin falta?|4|x|2
+¿Qué te gustaría que te perdonaran?|4|d`,
+rank:`quién ronca más|1|h
+quién tiene peor memoria|1|h
+quién tiene mejor gusto musical|1|h
+quién baila mejor|1|h
+quién se queja más|1|h
+quién se rendiría primero en una caminata|1|h
+quién gasta más en comida a domicilio|1|h
+quién tiene más capturas de pantalla en el teléfono|1|h
+quién es más puntual|2|p
+quién da más vergüenza ajena cuando bebe|2|h
+quién es más leal|2|a
+quién sabe escuchar mejor|2|a
+quién es más impulsivo|2|p
+quién tiene más probabilidades de cambiar de vida de un día para otro|2|d
+quién exagera más al contar una historia|2|h
+quién perdona más rápido|3|p
+quién necesita más estar acompañado|3|d
+quién disimula peor cuando alguien le cae mal|3|p
+quién ha cambiado más por una pareja|3|r
+quién tiene el corazón más difícil de ganar|3|r
+quién liga más sin esfuerzo|3|x|1
+quién guarda la mejor anécdota de una primera cita|3|rx|1
+quién sería más atrevido en una isla desierta con alguien que le gusta|4|x|2
+quién diría la verdad más incómoda de esta mesa|4|a`
+};
 for(const g in D3)D[g]+='\n'+D3[g];
+for(const g in D4)D[g]+='\n'+D4[g];
 const CARDS=[],BY={};
 for(const g in D)D[g].split('\n').forEach((ln,k)=>{const[t,l,c,a]=ln.split('|');const c0={id:g+k,g,l:+l,cats:[...c],a:+(a||0)};
  if(g==='pref')c0.o=t.split(' // ');else{const[x,tw]=t.split('^');c0.x=x;if(tw)c0.tw=tw}
@@ -2585,7 +2865,7 @@ const text=c=>c.g==='prob'?'¿Quién es más probable que '+c.x+'?':c.g==='nunca
 
 /* ---------- motor ---------- */
 const all=o=>Object.fromEntries(Object.keys(o).map(k=>[k,true]));
-let S={players:[],cfg:{games:all(G),cats:all(CAT),lv:{1:true,2:true,3:true,4:false},adult:0,count:30,mode:'mix'},favs:[],ses:null,ui:{light:false,sound:true,vib:true}};
+let S={players:[],cfg:{games:all(G),cats:all(CAT),lv:{1:true,2:true,3:true,4:false},adult:0,count:30,mode:'mix'},favs:[],seen:[],ses:null,ui:{light:false,sound:true,vib:true}};
 let view='home',dir='',sheet=false,twist=false;
 const KEY='sinfiltro-v1';
 function save(){try{if(guest()){const st=JSON.parse(localStorage.getItem(KEY))||{};st.favs=S.favs;st.ui=S.ui;localStorage.setItem(KEY,JSON.stringify(st))}else localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
@@ -2598,6 +2878,8 @@ function vib(p){if(!S.ui.vib)return;try{navigator.vibrate&&navigator.vibrate(p)}
 const FX={next:['card',12],prev:['card',12],skip:['card',[8,30,8]],fav:['fav',[10,40,20]],unfav:['tap',8],twist:['reveal',40],start:['go',60],again:['go',60],playfavs:['go',60]};
 function fx(a){const f=FX[a]||['tap',8];snd(f[0]);vib(f[1])}
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+/* tarjetas que ya salieron en este dispositivo, también en partidas anteriores */
+const seenEx=()=>S.cfg.noRep!==false?S.seen:[];
 function eligible(cfg,ex){ex=new Set(ex||[]);return CARDS.filter(c=>cfg.games[c.g]&&cfg.lv[c.l]&&c.a<=cfg.adult&&c.cats.some(k=>cfg.cats[k])&&!ex.has(c.id))}
 /* reparte los juegos sin repetir el mismo dos veces seguidas mientras haya alternativa */
 function interleave(cs){const by={};shuffle(cs).forEach(c=>(by[c.g]=by[c.g]||[]).push(c));const out=[];let last=null;
@@ -2614,7 +2896,7 @@ function assign(c){const s=S.ses,e={i:c.id};
  return e}
 function startGame(cards){S.ses={order:shuffle(S.players),tc:0,deck:[],idx:0,skip:[]};S.ses.deck=cards.map(assign);twist=false;dir='';view='play';save()}
 function retail(){const s=S.ses,seen=s.deck.slice(0,s.idx+1),left=s.deck.length-seen.length;
- const tail=pick(S.cfg,seen.map(e=>e.i).concat(s.skip),S.cfg.count?left:0);s.deck=seen.concat(tail.map(assign));save()}
+ const tail=pick(S.cfg,seen.map(e=>e.i).concat(s.skip,seenEx()),S.cfg.count?left:0);s.deck=seen.concat(tail.map(assign));save()}
 
 /* ---------- interfaz ---------- */
 const $=document.getElementById('app');
@@ -2640,7 +2922,7 @@ function home(){const n=S.ses&&S.ses.idx<S.ses.deck.length;
  <section class="sec"><span class="lbl">Los doce juegos</span><div class="games">${Object.keys(G).map(g=>
  `<button class="gt" style="--gc:${G[g].c}" data-a="setup" data-v="${g}"><b>${G[g].n}</b><small>${CARDS.filter(c=>c.g===g).length} tarjetas</small></button>`).join('')}</div>
  ${prefs()}<p class="note">Prototipo con ${CARDS.length} tarjetas originales. Todo se guarda solo en este dispositivo. El modo online solo envía la tarjeta en pantalla y los nombres.</p></section>`}
-function setup(){const c=S.cfg,n=eligible(c).length,ok=S.players.length>=3&&n>0;
+function setup(){const c=S.cfg,all0=eligible(c).length,n=eligible(c,seenEx()).length,ok=S.players.length>=3&&n>0;
  return `<div class="top"><button class="ic" data-a="home" aria-label="Volver al inicio">${I.back}</button><h2>Partida nueva</h2></div>
  <div class="sec"><span class="lbl">Jugadores (mínimo 3)</span><div class="row">${S.players.map((p,k)=>`<button class="chip on" data-a="delp" data-v="${k}" aria-label="Quitar a ${esc(p)}">${esc(p)} <i>✕</i></button>`).join('')}</div>
  <div class="field"><input id="pname" maxlength="18" placeholder="Nombre" autocomplete="off" aria-label="Nombre del jugador"><button class="btn sm" data-a="addp">Agregar</button></div></div>
@@ -2650,10 +2932,13 @@ function setup(){const c=S.cfg,n=eligible(c).length,ok=S.players.length>=3&&n>0;
  <div class="sec"><span class="lbl">Temas</span><div class="row">${Object.keys(CAT).map(k=>chip('cat',k,c.cats[k],CAT[k])).join('')}</div></div>
  ${filters()}
  <div class="sec"><span class="lbl">Duración</span><div class="row">${[15,30,50,0].map(v=>chip('count',v,c.count===v,v?v+' tarjetas':'Hasta agotar')).join('')}</div></div>
- <div class="foot"><p class="note">${n} tarjetas cumplen estos filtros${S.players.length<3?'. Faltan jugadores':''}${c.cats.x&&!c.adult?'. El tema Picante necesita activar +18':''}.</p>
+ <div class="sec"><span class="lbl">Repetidas</span><div class="row">${chip('norep',1,c.noRep!==false,'No repetir las ya vistas')}${S.seen.length?`<button class="chip" data-a="forget">Olvidar las ${S.seen.length} vistas</button>`:''}</div>
+ <p class="note">Este dispositivo recuerda las tarjetas que ya salieron, también en partidas anteriores. Has visto ${S.seen.length} de ${CARDS.length}.</p></div>
+ <div class="foot"><p class="note">${n} tarjetas ${all0>n?'nuevas ':''}cumplen estos filtros${all0>n?' ('+(all0-n)+' ya vistas no saldrán)':''}${!n&&all0?'. Ya las viste todas: toca «Olvidar las vistas» o cambia los filtros':''}${S.players.length<3?'. Faltan jugadores':''}${c.cats.x&&!c.adult?'. El tema Picante necesita activar +18':''}.</p>
  <button class="btn go" data-a="start" ${ok?'':'disabled'}>Empezar</button></div>`}
 function play(){const s=S.ses;if(s.idx>=s.deck.length)return end();
  const e=s.deck[s.idx],c=BY[e.i],g=G[c.g],fav=S.favs.includes(c.id);
+ if(!guest()&&!S.seen.includes(c.id)){S.seen.push(c.id);save()}
  const sub=t=>esc(t).replace('{j}',esc(e.j||'alguien'));
  const len=text(c).length,fs=len<55?2.05:len<110?1.65:len<170?1.38:1.2;
  const V=voting(c)&&voteState(),vt=V&&V.rev?tally(V.v):null;
@@ -2678,7 +2963,7 @@ function play(){const s=S.ses;if(s.idx>=s.deck.length)return end();
  ${prefs()}<p class="note">Los filtros y la duración los elige quien creó la sala.</p>
  <div class="stack"><button class="btn go" data-a="apply">Seguir jugando</button><button class="btn" data-a="leave">Salir de la sala</button></div></div></div>`:''}
  ${sheet&&!guest()?`<div class="sheet" data-a="sheetbg"><div><div class="top"><h2>Pausa</h2><button class="ic" data-a="apply" aria-label="Cerrar">${I.x}</button></div>
- ${filters()}${prefs()}<p class="note">Quedan ${eligible(S.cfg,s.deck.slice(0,s.idx+1).map(x=>x.i).concat(s.skip)).length} tarjetas nuevas con estos filtros. Las que ya salieron no se repiten.</p>
+ ${filters()}${prefs()}<p class="note">Quedan ${eligible(S.cfg,s.deck.slice(0,s.idx+1).map(x=>x.i).concat(s.skip,seenEx())).length} tarjetas nuevas con estos filtros. Las que ya salieron no se repiten.</p>
  <div class="stack"><button class="btn go" data-a="apply">Seguir jugando</button>${NET?'':`<button class="btn" data-a="reopen">${lastRoom()?'Seguir online · sala '+lastRoom():'Seguir esta partida online'}</button>`}<button class="btn" data-a="home">Salir al inicio (la partida queda guardada)</button><button class="btn" data-a="finish">Terminar partida</button></div></div></div>`:''}`}
 function end(){const s=S.ses;return `<div class="top"><h2>Fin de la baraja</h2></div>
  <p class="big">${s.deck.length}<br>tarjetas</p><p class="tag">${s.skip.length} omitidas · ${S.favs.length} favoritas guardadas. Lo que se dijo en la mesa no quedó registrado en ningún lado.</p>
@@ -2717,11 +3002,12 @@ const A={
  addp:addPlayer,delp(v){S.players.splice(+v,1)},
  ui(v){S.ui[v]=!S.ui[v]},mode(v){S.cfg.mode=v},game(v){S.cfg.games[v]=!S.cfg.games[v]},allg(v){for(const g in G)S.cfg.games[g]=!!v},
  cat(v){S.cfg.cats[v]=!S.cfg.cats[v]},anon(){S.cfg.anon=!S.cfg.anon;dir='x'},lv(v){S.cfg.lv[v]=!S.cfg.lv[v]},adult(v){S.cfg.adult=+v},
- start(){startGame(pick(S.cfg,[],S.cfg.count))},
- again(){const used=S.ses.deck.map(e=>e.i).concat(S.ses.skip);let cs=pick(S.cfg,used,S.cfg.count);if(!cs.length)cs=pick(S.cfg,[],S.cfg.count);if(cs.length)startGame(cs);else view='setup'},
+ start(){startGame(pick(S.cfg,seenEx(),S.cfg.count))},
+ norep(){S.cfg.noRep=S.cfg.noRep===false},forget(){S.seen=[]},
+ again(){const used=S.ses.deck.map(e=>e.i).concat(S.ses.skip,seenEx());let cs=pick(S.cfg,used,S.cfg.count);if(!cs.length)cs=pick(S.cfg,[],S.cfg.count);if(cs.length)startGame(cs);else view='setup'},
  playfavs(){startGame(shuffle(S.favs.map(i=>BY[i]).filter(Boolean)))},
  next(){go(1);return 1},prev(){go(-1);return 1},
- skip(){const s=S.ses,e=s.deck.splice(s.idx,1)[0];s.skip.push(e.i);const pool=eligible(S.cfg,s.deck.map(x=>x.i).concat(s.skip));
+ skip(){const s=S.ses,e=s.deck.splice(s.idx,1)[0];s.skip.push(e.i);const pool=eligible(S.cfg,s.deck.map(x=>x.i).concat(s.skip,seenEx()));
   if(pool.length)s.deck.push(assign(pool[Math.floor(Math.random()*pool.length)]));dir='';twist=false},
  fav(){const id=S.ses.deck[S.ses.idx].i,k=S.favs.indexOf(id);k<0?S.favs.push(id):S.favs.splice(k,1);dir='x'},
  unfav(v){S.favs=S.favs.filter(i=>i!==v)},
