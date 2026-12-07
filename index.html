@@ -3711,7 +3711,7 @@ for(const g in D7)D[g]+='\n'+D7[g];
 /* baraja de residencia médica: solo sale con el tema «Residencia» activado */
 const D8={
 prob:`se quede dormido en la entrega de guardia|1|m
-se quede dormido de pie en el pase de visita|1|m
+se duerma en medio de su rotación|1|m
 llegue a la guardia con comida para todos|1|m
 se tome el café de otro «sin querer»|1|m
 diga «esta guardia está tranquila» y la dañe|1|m
@@ -3719,7 +3719,7 @@ tenga una letra que ni en farmacia entienden|1|m
 pierda el estetoscopio tres veces en un mismo día|1|m
 salga de la post-guardia directo a una fiesta|1|m
 se duerma en el carro antes de arrancar|1|m
-conteste «depende» a cualquier pregunta del staff|1|m
+conteste «depende» a cualquier pregunta del ayudante|1|m
 coja la vía a la primera cuando nadie más pudo|1|m
 desaparezca justo cuando llega un ingreso|2|m
 conteste una interconsulta medio dormido y después no lo recuerde|2|m
@@ -3736,17 +3736,23 @@ diagnostique a su propia familia en la cena de Navidad|1|m
 se autodiagnostique algo grave por un simple dolor de cabeza|1|m
 responda con otra pregunta cuando le preguntan en el pase de visita|2|m
 cite un artículo que nadie más ha leído|1|m
-tenga el récord al día aunque se esté cayendo el mundo|1|m
+tenga los pendientes al día aunque se esté cayendo el mundo|1|m
 pida «cinco minuticos» y aparezca una hora después|1|m
 resuelva con la linterna del celular cuando se va la luz|2|m
-consiga una cama cuando «no hay camas»|2|m
+aparezca con una cama libre cuando «no hay camas»|2|m
 se quede después de su hora por un paciente|2|m
-diga «eso es de cirugía» antes de terminar de oír el caso|2|m`,
+diga «eso es de cirugía» antes de terminar de oír el caso|2|m
+mande a un R1 a buscar algo que no existe|2|m
+siga actuando como R1 cuando ya sea R3|1|m
+se las dé de R3 siendo R1|1|m
+defienda a su R1 delante de todo el mundo|1|m
+sea el R3 que todos los R1 quieren en su guardia|1|m
+diga «en mis tiempos de R1 era peor»|1|m`,
 nunca:`me he quedado dormido escribiendo una nota|1|m
 he contestado el teléfono de la guardia medio dormido sin saber qué dije|2|m
 he desayunado, almorzado y cenado lo mismo en una guardia|1|m
 he buscado algo en el celular justo antes de entrar a ver a un paciente|1|m
-he fingido que entendí lo que dijo el staff|2|m
+he fingido que entendí lo que dijo el ayudante|2|m
 he llorado en un baño del hospital|3|m
 he pensado en serio en dejar la residencia|3|m
 me he escondido para dormir diez minutos|2|m
@@ -3758,26 +3764,34 @@ he soñado que seguía de guardia|1|m
 he usado términos médicos para ganar una discusión en casa|1|m
 he cancelado un plan por una guardia y me alegré en secreto|2|m
 he sentido que el familiar del paciente sabía más que yo|2|m
-he repetido una pregunta de la historia clínica porque no escuché la respuesta|1|m
+le he dicho «ahora vuelvo» a un familiar y se me ha olvidado volver|1|m
 me he perdido buscando un área del hospital|1|m
 he llegado a mi casa sin recordar cómo manejé hasta allá|2|m
 he comido de pie en menos de tres minutos|1|m
 he dicho «tranquilo, eso no es nada» sin estar tan seguro|3|m
-he estudiado para el ENURM en un lugar insólito|1|m`,
-pref:`Guardia tranquila con el staff más exigente // Guardia pesada con tu compañero favorito|1|m
+he estudiado para el ENURM en un lugar insólito|1|m
+le he echado la culpa a un R1 de algo que era mío|2|m
+he extrañado ser R1|1|m
+he dicho «cuando yo era R1…» como si hubieran pasado veinte años|1|m
+he aprendido más de un R mayor que de un libro|1|m
+le he tenido miedo a un R3|1|m`,
+pref:`Guardia tranquila con el ayudante más exigente // Guardia pesada con tu compañero favorito|1|m
 36 horas seguidas una vez al mes // 12 horas todos los días|2|m
-Que se vaya la luz en plena guardia // Que se caiga el sistema del laboratorio|1|m
+Que se caiga el sistema del laboratorio // Que se caiga el RADAR|1|m
 Un paciente que no habla // Un familiar que no para de hablar|1|m
 Un pase de visita de cuatro horas // Presentar un caso que no has leído|2|m
-Post-guardia con sueño y sol // Post-guardia con sueño y tapón|1|m
+Dormir toda la post-guardia y perder el día // Aguantar despierto y dormir de noche|1|m
 Dormir cuatro horas seguidas // Comer caliente y sentado|1|m
-La emergencia llena // La sala llena|1|m
-Que el staff te pregunte todo a ti // Que el staff no se sepa tu nombre|2|m
+Interconsultas en sala // Interconsultas en emergencia|1|m
+Que el ayudante te pregunte todo a ti // Que el ayudante no se sepa tu nombre|2|m
 Repetir el ENURM // Repetir el primer año de residencia|2|m
 Guardia en Nochebuena // Guardia en Año Nuevo|1|m
 Un R1 que pregunta todo // Un R1 que no pregunta nada|2|m
-Escribir todas las notas a mano // Hacer todas las llamadas a los familiares|1|m
-Café malo toda la guardia // Ningún café|1|m`,
+Hacer todas las evoluciones // Hacer todas las altas|1|m
+Café malo toda la guardia // Ningún café|1|m
+Ser R1 para siempre con sueldo de especialista // Ser R3 para siempre con sueldo de R1|1|m
+Guardia con un R3 que lo sabe todo y regaña // Guardia con un R3 buena gente que nunca aparece|2|m
+Volver a ser R1 sabiendo lo que sabes hoy // Saltar directo a R3 sin aprender nada más|1|m`,
 flag:`Dice «esta guardia está tranquila» en voz alta|1|m
 Trae café para toda la guardia sin que se lo pidan|1|m
 Presenta el caso sin mirar el récord|1|m
@@ -3789,7 +3803,10 @@ Llega quince minutos antes de la entrega|1|m
 Dice «eso lo vi en un artículo» y no recuerda cuál|2|m
 Te cubre sin pedir nada a cambio|1|m
 Usa la bata fuera del hospital|2|m
-Estudia en la post-guardia|1|m`,
+Estudia en la post-guardia|1|m
+Un R3 que se queda contigo hasta que terminas|1|m
+Un R2 que a todo responde «eso es de R1»|2|m
+Un R1 que llega media hora antes que todos|1|m`,
 diez:`¿Qué tan cansado estás hoy, de verdad?|1|m
 ¿Qué tan probable es que {j} se duerma en la próxima clase?|1|m
 ¿Qué tan justo es lo que gana un residente?|2|m
@@ -3799,7 +3816,9 @@ diez:`¿Qué tan cansado estás hoy, de verdad?|1|m
 ¿Qué tan bien se come en el hospital?|1|m
 ¿Qué tan buen maestro es {j} con los que vienen detrás?|2|m
 ¿Qué tanto te llevas el hospital a tu casa en la cabeza?|2|m
-¿Qué tan bien duermes en la post-guardia?|1|m`,
+¿Qué tan bien duermes en la post-guardia?|1|m
+¿Qué tan duro fue tu primer mes de R1?|1|m
+¿Qué tan buen R mayor eres (o serás)? El grupo corrige el número.|1|m`,
 opi:`La guardia de 24 horas ya no debería existir|2|m
 Un buen residente se hace con las guardias malas|2|m
 El ENURM no mide quién va a ser buen médico|2|m
@@ -3811,14 +3830,17 @@ La jerarquía entre residentes hace más daño que bien|3|m
 Al paciente hay que decirle siempre toda la verdad|3|m
 Quien se va del país a ejercer no le debe nada a nadie|3|m
 Los mejores médicos no siempre fueron los mejores estudiantes|1|m
-Un médico agotado es más peligroso que la falta de insumos|3|m`,
+Un médico agotado es más peligroso que la falta de insumos|3|m
+El R2 es el año más pesado de la residencia|1|m
+Al R1 hay que dejarlo equivocarse para que aprenda|2|m
+La jerarquía entre residentes hace más bien que mal|2|m`,
 dil:`Tu compañero de guardia se quedó dormido y lo están llamando para un ingreso. ¿Lo despiertas o lo cubres?^Es la tercera vez esta semana.|2|m
-El staff da una indicación en el pase de visita y tú crees que hay una mejor. ¿Lo dices delante de todos?^La última persona que lo corrigió no la pasó bien.|3|m
+El ayudante da una indicación en el pase de visita y tú crees que hay una mejor. ¿Lo dices delante de todos?^La última persona que lo corrigió no la pasó bien.|3|m
 Un familiar te ofrece un regalo caro «por el buen trato». ¿Lo aceptas?^Dice que se va a ofender si lo rechazas.|2|m
 Te ofrecen una plaza de subespecialidad fuera del país, pero no podrías volver en años. ¿Te vas?^Tu familia cuenta contigo aquí.|3|m
 Un paciente no puede pagar un estudio que necesita y tú podrías cubrirlo. ¿Lo pagas?^Sería el tercero este mes.|3|m
 Sales de 36 horas de guardia y un compañero te pide que le cubras cuatro horas más por una emergencia familiar. ¿Te quedas?^Nunca te ha devuelto un favor.|2|m
-Un compañero se atribuye delante del staff algo que hiciste tú. ¿Lo aclaras ahí mismo?^Es tu mejor amigo en la residencia.|2|m
+Un compañero se atribuye delante del ayudante algo que hiciste tú. ¿Lo aclaras ahí mismo?^Es tu mejor amigo en la residencia.|2|m
 Tu único día libre del mes coincide con el cumpleaños de tu mamá y con el repaso que necesitas. ¿A cuál vas?^El examen es en tres días.|2|m`,
 may:`¿Qué es lo peor de una guardia? :: El sueño // El hambre // El papeleo // Que no pase la hora|1|m
 ¿Qué salva una guardia? :: El café // Un buen compañero // Enfermería // Que nadie diga «tranquila»|1|m
@@ -3826,8 +3848,10 @@ may:`¿Qué es lo peor de una guardia? :: El sueño // El hambre // El papeleo /
 ¿Cuál es la peor hora de la guardia? :: Las tres de la tarde // Las tres de la mañana // La hora antes de entregar // La entrega|1|m
 ¿Qué pesa más aquí? :: La falta de insumos // La falta de camas // La falta de sueño // La falta de tiempo|2|m
 ¿Cuál es la reina de las comidas de guardia? :: Empanadas // Pica pollo // Lo que alguien trajo de su casa // Café con galletas|1|m
-¿Qué da más miedo el primer día? :: El staff // Los R grandes // El paciente // No saber dónde queda nada|1|m
-¿Qué hace mejor a un médico? :: Estudiar más // Escuchar más // Dormir más // Equivocarse y aprender|2|m`,
+¿Qué da más miedo el primer día? :: El ayudante // Los R grandes // El paciente // No saber dónde queda nada|1|m
+¿Qué hace mejor a un médico? :: Estudiar más // Escuchar más // Dormir más // Equivocarse y aprender|2|m
+¿Cuál es el año más duro? :: R1 // R2 // R3|1|m
+¿Qué necesita más un R1? :: Paciencia // Café // Un buen R mayor // Dormir|1|m`,
 cuantos:`han dormido menos de cuatro horas hoy|1|m
 han pensado alguna vez en cambiarse de especialidad|2|m
 han llorado por un paciente|3|m
@@ -3835,7 +3859,9 @@ se han tomado más de tres cafés hoy|1|m
 han comprado algo de su bolsillo para un paciente|2|m
 se irían a ejercer fuera del país si pudieran mañana|3|m
 volverían a escoger medicina|2|m
-han soñado con el hospital esta semana|1|m`,
+han soñado con el hospital esta semana|1|m
+han pensado «cuando yo sea R3 no voy a ser así»|1|m
+han llorado siendo R1|2|m`,
 frase:`Lo que nadie te dice antes de entrar a la residencia es…|1|m
 Una guardia se daña cuando…|1|m
 La excusa más creativa que he oído para no tomarse un medicamento es…|1|m
@@ -3845,25 +3871,30 @@ Mi familia cree que en el hospital yo…|1|m
 Sé que llevo demasiado tiempo en el hospital cuando…|1|m
 Lo que de verdad cura, aunque no salga en los libros, es…|2|m
 Si yo dirigiera el hospital por un día…|2|m
-El sonido que me persigue fuera del hospital es…|1|m`,
+El sonido que me persigue fuera del hospital es…|1|m
+Uno sabe que ya no es R1 cuando…|1|m
+El mejor consejo que le daría a un R1 es…|1|m
+Un R3 nunca debería…|1|m`,
 titular:`{j} pasa visita dormido y nadie lo nota hasta la cama 12|1|m
-{j} consigue una cama libre y el hospital declara día festivo|1|m
+{j} anuncia que hay una cama libre y emergencia declara día festivo|1|m
 {j} cumple 72 horas despierto y empieza a hablar en latín|1|m
 El café de la guardia desaparece y todas las pistas apuntan a {j}|1|m
-{j} entiende por fin la letra del staff|1|m
+{j} entiende por fin la letra del ayudante|1|m
 {j} gana el premio al residente del año y da el discurso en pijama quirúrgico|1|m
 {j} pide vacaciones y el hospital entra en pánico|1|m
 Pacientes exigen que solo {j} les tome la presión|1|m
 {j} resuelve un caso imposible con algo que vio en una serie|1|m
-{j} dice «guardia tranquila» y lo sacan del grupo de la residencia|1|m`,
-pred:`En diez años, {j} será el staff que…|1|m
+{j} dice «guardia tranquila» y lo sacan del grupo de la residencia|1|m
+{j}, R1, corrige a un R3 y vive para contarlo|1|m`,
+pred:`En diez años, {j} será el ayudante que…|1|m
 La subespecialidad de {j} terminará siendo…|1|m
 En la próxima guardia, {j} va a…|1|m
 El día que {j} sea jefe, lo primero que cambiará será…|2|m
 Dentro de veinte años, los residentes recordarán a {j} por…|1|m
 En la pared del consultorio de {j} habrá…|1|m
 La frase que {j} les repetirá a sus residentes será…|1|m
-Si {j} no hubiera estudiado medicina, hoy estaría…|1|m`,
+Si {j} no hubiera estudiado medicina, hoy estaría…|1|m
+Cuando {j} sea R3, sus R1 dirán que…|1|m`,
 sifuera:`un medicamento|1|m
 una especialidad médica|1|m
 un área del hospital|1|m
@@ -3879,13 +3910,15 @@ Los médicos deberían escribir con letra todavía peor|1|m
 Debería haber siesta obligatoria a media guardia|1|m
 Buscar en internet delante del paciente da confianza|2|m
 El residente de primer año debería mandar|2|m
-La mejor guardia es la que se pasa sin comer|1|m`,
+La mejor guardia es la que se pasa sin comer|1|m
+Los R1 de ahora la tienen más fácil|1|m`,
 escala:`Guardias :: 1 = ni te enteraste · 10 = de las que se cuentan por años|1|m
 Excusas para llegar tarde a la entrega :: 1 = nadie se la cree · 10 = impecable|1|m
 Comidas de guardia :: 1 = castigo · 10 = banquete|1|m
-Preguntas del staff en el pase de visita :: 1 = regalada · 10 = para llorar|2|m
+Preguntas del ayudante en el pase de visita :: 1 = regalada · 10 = para llorar|2|m
 Motivos de consulta a las tres de la mañana :: 1 = podía esperar un mes · 10 = corre|2|m
-Planes para la post-guardia :: 1 = dormir doce horas · 10 = locura total|1|m`,
+Planes para la post-guardia :: 1 = dormir doce horas · 10 = locura total|1|m
+Cosas que le puedes pedir a un R1 :: 1 = normal · 10 = abuso|2|m`,
 conf:`Lo más raro que has hecho por sueño en una guardia|1|m
 Tu peor momento de principiante en el hospital|2|m
 La mentira piadosa que más repites en el trabajo|2|m
@@ -3894,8 +3927,9 @@ El día que más cerca estuviste de renunciar|3|m`,
 rank:`quién aguanta más horas sin dormir|1|m
 quién mantiene mejor la calma en una emergencia|1|m
 quién explica mejor las cosas a los pacientes|1|m
-quién será el staff más temido|2|m
-quién tiene más probabilidades de tener comida escondida|1|m`
+quién será el ayudante más temido|2|m
+quién tiene más probabilidades de tener comida escondida|1|m
+quién sería el mejor R3 para una guardia difícil|1|m`
 };
 for(const g in D8)D[g]+='\n'+D8[g];
 /* retos: siempre entre quienes están jugando, nada de mensajes, llamadas ni publicaciones */
