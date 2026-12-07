@@ -346,6 +346,7 @@ html.tv .tvl .btn{white-space:nowrap;flex:none}
 @media (max-width:380px){.ctl .go{font-size:1rem}}
 .cbtn .i{width:17px;height:17px;vertical-align:-3px;margin-right:6px}
 .vgrid.n3{grid-template-columns:repeat(3,1fr);gap:6px}.vgrid.n3 .vb{min-height:38px;font-size:.85rem;padding:0 4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ctl.gm{grid-template-columns:54px 1fr;align-items:center}.ctl.gm span{color:var(--mute);font-size:.95rem;text-align:center;padding-right:54px}
 </style>
 
 <script>
@@ -4239,7 +4240,7 @@ function play(){const s=S.ses;if(s.idx>=s.deck.length)return end();
  if(V&&V.rev){const t=vtype(c),two=t==='write'||t==='guess',fin=!two||V.rev2,ph=V.k+(fin?'b':'a'),nv=Object.keys(V.v).length;
   if(POP.k!==ph){POP={k:ph,t:Date.now()};fx(fin?'roll':'twist');if(fin&&(two||t==='count'||t==='chain'||t==='pick'&&vt&&nv>=3&&vt.max===nv))setTimeout(confetti,780)}
   if(fin)extra=extra.replace('<div class="vote">',`<div class="vote pop" style="--el:${Date.now()-POP.t}ms">`)}
- const tv=tvm(),ty=V&&vtype(c);
+ const tv=tvm(),gst=guest()&&!tv,ty=V&&vtype(c);
  if(tv&&V&&!V.rev&&['text','guess','count','write'].includes(ty))extra=`<div class="vote"><p class="ans">Cada uno responde en su móvil.</p><div class="vinfo"><span>Han respondido ${V.who.length} de ${V.n}</span></div></div>`;
  else if(tv&&V&&!V.rev&&ty!=='chain')extra=extra.replace(/Elige en tu móvil\.|Tu voto está guardado\./,'Voten en sus móviles.');
  if(tv&&c.g==='escala'&&!twist)extra=`<div class="vote"><p class="ans">Cada uno mira su número secreto en su móvil y da un ejemplo acorde.</p></div>`;
@@ -4249,15 +4250,15 @@ function play(){const s=S.ses;if(s.idx>=s.deck.length)return end();
  <div class="prog"><span>Tarjeta <b>${s.idx+1}</b> de ${s.deck.length}</span><div class="bar"><i style="width:${(s.idx+1)/s.deck.length*100}%"></i></div></div></div>
  <div class="deckw"><article class="card ${dir}" id="card" data-k="${s.idx}:${c.id}" style="--gc:${g.c}"><div class="band">${ico(c.g)}<b>${g.n}</b><span class="lvl" title="Intensidad ${c.l}: ${LV[c.l]}">${[1,2,3,4].map(l=>flame.replace('class="i"','class="i '+(l<=c.l?'f':'')+'"')).join('')}</span></div>
  <div class="cbody"><span class="meta">${c.cats.map(k=>CAT[k]).join(' · ')}${c.a?' · +18':''}</span>
- ${e.p?`<p class="who"><small>${g.t}</small>${esc(e.p)}</p>`:''}${q}${extra}<p class="how">${V?VG[c.g].i:g.i}</p></div></article></div>
+ ${e.p?`<p class="who"><small>${g.t}</small>${esc(e.p)}</p>`:''}${q}${gst?extra.replace(/<button class="cbtn" data-a="(reveal|twist)">[^<]*<\/button>/g,''):extra}<p class="how">${V?VG[c.g].i:g.i}</p></div></article></div>
  ${PEEK.k===ck&&e.n?`<button class="peek" data-a="${PEEK.s?'unpeek':'peek2'}">${PEEK.s?`<small>Solo para ${esc(PEEK.n)}</small><b>${e.n[PEEK.n]}</b><small>Toca para ocultar</small>`:`<small>Pasa el móvil a</small><b class="nm">${esc(PEEK.n)}</b><small>Toca cuando nadie más mire</small>`}</button>`:''}
  ${tt?`<p class="toast" role="status">${esc(tt)}</p>`:''}
  ${tv?`<aside class="tvs"><span class="lbl">Únete con tu móvil</span>${/^https?:$/.test(location.protocol)?qrSvg(roomLink()):''}<p class="code">${NET.code}</p><div class="row">${S.players.map(p=>`<span class="chip ${p===e.p?'on':''}">${esc(p)}</span>`).join('')}</div><button class="btn sm" data-a="full">${ico('full')}Pantalla completa</button></aside>`:''}
- ${multi&&!tv?`<div class="mm"><button data-a="more">${ico('plus')}Más de este juego</button><button data-a="less">${ico('minus')}Menos de este</button></div>`:''}
- <div class="ctl"><button class="ic" data-a="prev" aria-label="Tarjeta anterior" ${s.idx?'':'disabled style="opacity:.35"'}>${I.back}</button>
+ ${multi&&!tv&&!gst?`<div class="mm"><button data-a="more">${ico('plus')}Más de este juego</button><button data-a="less">${ico('minus')}Menos de este</button></div>`:''}
+ ${gst?`<div class="ctl gm"><button class="ic ${fav?'on':''}" data-a="fav" aria-label="${fav?'Quitar de favoritas':'Guardar como favorita'}" aria-pressed="${fav}">${I.heart}</button><span>${esc((RS&&RS.vs&&RS.vs[0])||'Quien creó la sala')} dirige la partida</span></div>`:`<div class="ctl"><button class="ic" data-a="prev" aria-label="Tarjeta anterior" ${s.idx?'':'disabled style="opacity:.35"'}>${I.back}</button>
  <button class="btn" data-a="skip">${ico('skip')}Omitir</button>
  <button class="ic ${fav?'on':''}" data-a="fav" aria-label="${fav?'Quitar de favoritas':'Guardar como favorita'}" aria-pressed="${fav}">${I.heart}</button>
- <button class="btn go" data-a="next">Siguiente${ico('next')}</button></div></div>
+ <button class="btn go" data-a="next">Siguiente${ico('next')}</button></div>`}</div>
  ${sheet&&guest()?`<div class="sheet" data-a="sheetbg"><div><div class="top"><h2>Pausa</h2><button class="ic" data-a="apply" aria-label="Cerrar">${I.x}</button></div>
  ${prefs()}<p class="note">Los filtros y la duración los elige quien creó la sala.</p>
  <div class="stack"><button class="btn go" data-a="apply">Seguir jugando</button><button class="btn" data-a="leave">${ico('exit')}Salir de la sala</button></div></div></div>`:''}
@@ -4299,7 +4300,7 @@ let lastView='';
 function countdown(){const o=document.createElement('div');o.className='count';document.body.appendChild(o);let n=3;
  const tick=()=>{if(n>0){o.textContent=n--;snd('tick');vib(30);setTimeout(tick,750)}else if(n===0){o.classList.add('w');o.textContent='¡Ya!';snd('go');vib(150);n--;setTimeout(tick,900)}else o.remove()};tick()}
 function addPlayer(){const i=document.getElementById('pname'),v=i.value.trim();if(!v||S.players.includes(v)||S.players.length>=16)return;S.players.push(v);i.value='';save();render();document.getElementById('pname').focus()}
-function go(n){if(guest()){netAct(n<0?'prev':'next');return}clearInterval(TMI);TM={k:'',end:0};const s=S.ses;s.idx=Math.max(0,s.idx+n);dir=n<0?'b':'';twist=false;fx('next');save();render()}
+function go(n){if(guest())return;clearInterval(TMI);TM={k:'',end:0};const s=S.ses;s.idx=Math.max(0,s.idx+n);dir=n<0?'b':'';twist=false;fx('next');save();render()}
 const A={
  home(){sheet=false;view='home'},favs(){view='favs'},resume(){view='play';dir=''},
  setup(v){if(v!=='keep'){if(S.cfg.preset==='guardia')S.cfg.cats=defCats();S.cfg.preset='';S.cfg.games=v?Object.fromEntries(Object.keys(G).map(g=>[g,g===v])):all(G);if(v==='duo')S.cfg.duo=true;else if(NODUO.includes(v))S.cfg.duo=false;stab=0}view='setup'},
@@ -4369,6 +4370,7 @@ const A={
    Quien crea la sala lleva la baraja; los demás ven la tarjeta en curso y piden acciones. */
 const FB={apiKey:"AIzaSyB4k4bn_an0H7p-i9CqpEUO92xx-XNe7OU",authDomain:"sinapchis-online.firebaseapp.com",databaseURL:"https://sinapchis-online-default-rtdb.firebaseio.com",projectId:"sinapchis-online",storageBucket:"sinapchis-online.firebasestorage.app",messagingSenderId:"1022187309289",appId:"1:1022187309289:web:0cb286637a4f8e12b1c878"};
 const FBU='https://www.gstatic.com/firebasejs/11.10.0/',NETV=1;
+const GMA=new Set(['reveal','next','prev','skip','twist','more','less']);
 const REMOTE=new Set(['next','prev','skip','twist','count','more','less','timer']);
 const ALPH='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 let FBX=null,fbp=null,NET=null,RS=null,BK=null,gen=0,nsheet=null,joinErr='',copied=false,jn='',jc='';
@@ -4440,7 +4442,7 @@ function onGuest(p,m){
   fbSend(p.down,JSON.stringify(snapshot(true)));NET.last='';render()}
  else if(m.t==='ping')fbSend(p.down,JSON.stringify({t:'pong'}));
  else if(m.t==='act'&&p.name)hostAct(m.a,m.v,p.name)}
-function hostAct(a,v,who){const s=S.ses;if(view!=='play'||!s||s.idx>=s.deck.length)return;const e=s.deck[s.idx];
+function hostAct(a,v,who){if(who!==undefined&&who!==NET.name&&GMA.has(a))return;const s=S.ses;if(view!=='play'||!s||s.idx>=s.deck.length)return;const e=s.deck[s.idx];
  if(a==='vote'||a==='reveal'||a==='vote2'){const c=BY[e.i];if(!voting(c))return;const V=voteState(),t=vtype(c),two=t==='write'||t==='guess';dir='x';
   if(t==='chain'){if(V.rev||a==='vote2')return;
    if(a==='vote'){const tx=String(v).trim().slice(0,80);if(!tx||who!==V.cw)return;V.ch.push({n:who,t:tx});if(V.ch.length<V.tot){render();return}}else if(!V.ch.length)return;
