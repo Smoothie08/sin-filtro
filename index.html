@@ -3751,7 +3751,27 @@ diga «en mis tiempos de R1 era peor»|1|m
 termine siendo el MA favorito de los residentes|1|m
 imite a un MA sin darse cuenta de que lo tiene detrás|2|m
 le discuta una conducta a un MA y tenga razón|2|m
-se esconda cuando el MA busca a quién preguntarle|1|m`,
+se esconda cuando el MA busca a quién preguntarle|1|m
+pida comida a domicilio para toda la guardia|1|m
+se sepa la dosis de todo sin mirar|1|m
+llegue tarde a la entrega y entre como si nada|1|m
+se quede hablando media hora con un paciente|1|m
+tenga cargador, lapicero y de todo en la mochila|1|m
+pierda el lapicero cada día y termine usando el de otro|1|m
+diga «un chin más y me voy» y salga tres horas después|1|m
+se aprenda las guías de memoria|1|m
+se haga amigo de todas las enfermeras|1|m
+pase toda la guardia con el celular en 2 %|1|m
+se entere de los chismes del hospital antes que nadie|1|m
+se subespecialice en algo que nadie esperaba|1|m
+se quede ayudando aunque ya haya entregado|1|m
+sobreviva la guardia solo con café|1|m
+presente el tema con las diapositivas hechas la noche anterior|1|m
+le haga al MA una pregunta que lo deje pensando|1|m
+se emocione con un caso raro|1|m
+haga un chiste en el peor momento posible|2|m
+pida una interconsulta «por si acaso»|2|m
+se ponga a estudiar en plena post-guardia|1|m`,
 nunca:`me he quedado dormido escribiendo una nota|1|m
 he contestado el teléfono de la guardia medio dormido sin saber qué dije|2|m
 he desayunado, almorzado y cenado lo mismo en una guardia|1|m
@@ -3791,17 +3811,18 @@ Un pase de visita de cuatro horas // Presentar un caso que no has leído|2|m
 Dormir toda la post-guardia y perder el día // Aguantar despierto y dormir de noche|1|m
 Dormir cuatro horas seguidas // Comer caliente y sentado|1|m
 Interconsultas en sala // Interconsultas en emergencia|1|m
-Que el MA te pregunte todo a ti // Que el MA no se sepa tu nombre|2|m
+Que el MA te pregunte todo a ti en los pases de visita // Presentar tema todas las semanas en la entrega|2|m
 Repetir el ENURM // Repetir el primer año de residencia|2|m
 Guardia en Nochebuena // Guardia en Año Nuevo|1|m
 Un R1 que pregunta todo // Un R1 que no pregunta nada|2|m
 Hacer todas las evoluciones // Hacer todas las historias clínicas|1|m
 Café malo toda la guardia // Ningún café|1|m
-Ser R1 para siempre con sueldo de especialista // Ser R3 para siempre con sueldo de R1|1|m
+Ser R1 para siempre con sueldo de especialista // Ser R3 para siempre con sueldo de pasante|1|m
 Guardia con un R3 que lo sabe todo y regaña // Guardia con un R3 buena gente que nunca aparece|2|m
 Volver a ser R1 sabiendo lo que sabes hoy // Saltar directo a R3 sin aprender nada más|1|m
 Un MA que pregunta mucho y enseña mucho // Un MA que ni pregunta ni enseña|1|m
-Pase de visita con el MA que llega a las 6 // Pase de visita con el MA que llega a las 11|1|m`,
+Pase de visita con el MA que llega a las 6 // Pase de visita con el MA que llega a las 11|1|m
+Un examen de Acevedo // Un examen de Roy|1|m`,
 flag:`Dice «esta guardia está tranquila» en voz alta|1|m
 Trae café para toda la guardia sin que se lo pidan|1|m
 Presenta el caso sin mirar el récord|1|m
@@ -3894,18 +3915,6 @@ El mejor consejo que le daría a un R1 es…|1|m
 Un R3 nunca debería…|1|m
 Uno sabe que el MA está de buen humor cuando…|1|m
 Cuando yo sea MA, jamás voy a…|1|m`,
-titular:`{j} pasa visita dormido y nadie lo nota hasta la cama 12|1|m
-{j} termina la guardia sin un solo ingreso y nadie se lo cree|1|m
-{j} cumple 72 horas despierto y empieza a hablar en latín|1|m
-El café de la guardia desaparece y todas las pistas apuntan a {j}|1|m
-{j} entiende por fin la letra del MA|1|m
-{j} gana el premio al residente del año y da el discurso en pijama quirúrgico|1|m
-{j} pide vacaciones y el hospital entra en pánico|1|m
-Pacientes exigen que solo {j} les tome la presión|1|m
-{j} resuelve un caso imposible con algo que vio en una serie|1|m
-{j} dice «guardia tranquila» y lo sacan del grupo de la residencia|1|m
-{j}, R1, corrige a un R3 y vive para contarlo|1|m
-{j} responde bien todas las preguntas del MA y el pase de visita termina en aplausos|1|m`,
 pred:`En diez años, {j} será el MA que…|1|m
 La subespecialidad de {j} terminará siendo…|1|m
 En la próxima guardia, {j} va a…|1|m
@@ -3919,7 +3928,7 @@ sifuera:`un medicamento|1|m
 una especialidad médica|1|m
 un área del hospital|1|m
 un instrumento médico|1|m
-un tipo de guardia|1|m
+una comida de guardia|1|m
 un síntoma|1|m
 una indicación médica|1|m
 un examen de laboratorio|1|m`,
@@ -3949,8 +3958,7 @@ rank:`quién aguanta más horas sin dormir|1|m
 quién mantiene mejor la calma en una emergencia|1|m
 quién explica mejor las cosas a los pacientes|1|m
 quién será el MA más temido|2|m
-quién tiene más probabilidades de tener comida escondida|1|m
-quién sería el mejor R3 para una guardia difícil|1|m`
+quién tiene más probabilidades de tener comida escondida|1|m`
 };
 for(const g in D8)D[g]+='\n'+D8[g];
 /* retos: siempre entre quienes están jugando, nada de mensajes, llamadas ni publicaciones */
@@ -4163,7 +4171,7 @@ const MODES=[
  {k:'rapida',n:'Rápida',d:'15 tarjetas de votar y listo',ic:'c_c',c:'#f2e24a',g:['prob','nunca','pref','flag','diez','opi','may'],count:15},
  {k:'familia',n:'Familiar',d:'Suave y sin picante',ic:'c_f',c:'#9be08a',g:['prob','nunca','pref','diez','may','sifuera','titular','cuento','frase','pred','escala','rank','hist'],lv:[1,2],adult:0},
  {k:'cita',n:'Primera cita',d:'Para dos que se están conociendo',ic:'toast',c:'#f7a8d8',duo:1,g:['duo','pref','nunca','diez','flag','opi','dil','sifuera','conoce'],lv:[1,2],adult:0},
- {k:'guardia',n:'Guardia',d:'Para residentes y gente de hospital',ic:'c_m',c:'#7fd3e6',med:1,cats:['m'],g:['prob','nunca','pref','flag','diez','opi','dil','may','cuantos','frase','titular','pred','sifuera','abogado','escala','conf','rank'],lv:[1,2,3],adult:0},
+ {k:'guardia',n:'Guardia',d:'Para residentes y gente de hospital',ic:'c_m',c:'#7fd3e6',med:1,cats:['m'],g:['prob','nunca','pref','flag','diez','opi','dil','may','cuantos','frase','pred','sifuera','abogado','escala','conf','rank'],lv:[1,2,3],adult:0},
  {k:'aniv',n:'Aniversario',d:'Para dos con historia juntos',ic:'ring',c:'#c9a4ff',duo:1,g:['duo','conoce','dos','inc','dil','perd','pref','nunca','hist','reto'],lv:[1,2,3]}];
 const chip=(a,v,on,label,cls='',st='')=>`<button class="chip ${cls} ${on?'on':''}" data-a="${a}" data-v="${v}" aria-pressed="${!!on}" ${st}>${label}</button>`;
 function lvAd(){const c=S.cfg;return `
