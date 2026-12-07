@@ -4299,7 +4299,7 @@ let lastView='';
 function countdown(){const o=document.createElement('div');o.className='count';document.body.appendChild(o);let n=3;
  const tick=()=>{if(n>0){o.textContent=n--;snd('tick');vib(30);setTimeout(tick,750)}else if(n===0){o.classList.add('w');o.textContent='¡Ya!';snd('go');vib(150);n--;setTimeout(tick,900)}else o.remove()};tick()}
 function addPlayer(){const i=document.getElementById('pname'),v=i.value.trim();if(!v||S.players.includes(v)||S.players.length>=16)return;S.players.push(v);i.value='';save();render();document.getElementById('pname').focus()}
-function go(n){if(guest()){netAct(n<0?'prev':'next');return}const s=S.ses;s.idx=Math.max(0,s.idx+n);dir=n<0?'b':'';twist=false;fx('next');save();render()}
+function go(n){if(guest()){netAct(n<0?'prev':'next');return}clearInterval(TMI);TM={k:'',end:0};const s=S.ses;s.idx=Math.max(0,s.idx+n);dir=n<0?'b':'';twist=false;fx('next');save();render()}
 const A={
  home(){sheet=false;view='home'},favs(){view='favs'},resume(){view='play';dir=''},
  setup(v){if(v!=='keep'){if(S.cfg.preset==='guardia')S.cfg.cats=defCats();S.cfg.preset='';S.cfg.games=v?Object.fromEntries(Object.keys(G).map(g=>[g,g===v])):all(G);if(v==='duo')S.cfg.duo=true;else if(NODUO.includes(v))S.cfg.duo=false;stab=0}view='setup'},
@@ -4307,9 +4307,7 @@ const A={
  preset(v){const m=MODES.find(x=>x.k===v);if(!m)return;S.cfg.games=Object.fromEntries(Object.keys(G).map(g=>[g,m.g.includes(g)]));S.cfg.duo=!!m.duo;S.cfg.preset=v;S.cfg.cats=m.cats?Object.fromEntries(Object.keys(CAT).map(k=>[k,m.cats.includes(k)])):S.cfg.cats.m?defCats():S.cfg.cats;if(m.adult!==undefined)S.cfg.adult=m.adult;
   if(m.lv)S.cfg.lv={1:m.lv.includes(1),2:m.lv.includes(2),3:m.lv.includes(3),4:m.lv.includes(4)};if(m.count)S.cfg.count=m.count;stab=0;view='setup'},
  duo(v){S.cfg.duo=!!v},peek(v){dir='x';PEEK={k:curKey(),n:v,s:0}},peek2(){dir='x';PEEK.s=1},unpeek(){dir='x';PEEK={k:''}},
- timer(){dir='x';const k=curKey();clearInterval(TMI);if(TM.k===k&&TM.end>Date.now()){TM={k:'',end:0};return}TM={k,end:Date.now()+30000};
-  TMI=setInterval(()=>{const el=document.getElementById('tm'),r=TM.end-Date.now();if(view!=='play'||TM.k!==curKey()){clearInterval(TMI);TM={k:'',end:0};return}
-   if(r<=0){clearInterval(TMI);TM={k:'',end:0};snd('go');vib([200,80,200]);dir='x';render()}else if(el)el.textContent=Math.ceil(r/1000)},250)},share(){shareImg();return 1},share2(){shareImg(cardSpec());return 1},stab(v){stab=+v;dir='x'},snext(){stab=Math.min(3,stab+1)},opts(){nsheet='opts'},
+ timer(){dir='x';const k=curKey();clearInterval(TMI);if(TM.k===k&&TM.end>Date.now()){TM={k:'',end:0};return}TM={k,end:Date.now()+30000};tick()},share(){shareImg();return 1},share2(){shareImg(cardSpec());return 1},stab(v){stab=+v;dir='x'},snext(){stab=Math.min(3,stab+1)},opts(){nsheet='opts'},
  pareja(){if(S.cfg.preset==='guardia')S.cfg.cats=defCats();S.cfg.preset='';S.cfg.games=all(G);S.cfg.duo=true;stab=0;view='setup'},
  addp:addPlayer,delp(v){S.players.splice(+v,1)},
  ui(v){S.ui[v]=!S.ui[v];if(v==='med'&&!S.ui.med){S.cfg.cats.m=false;if(S.cfg.preset==='guardia'){S.cfg.cats=defCats();S.cfg.preset=''}}},mode(v){S.cfg.mode=v},game(v){S.cfg.games[v]=!S.cfg.games[v];S.cfg.preset=''},allg(v){for(const g in G)S.cfg.games[g]=!!v;S.cfg.preset=''},
@@ -4352,8 +4350,8 @@ const A={
  mark(v){dir='x';if(guest())netSend({t:'act',a:'mark',v});else hostAct('mark',v,NET.name)},
  oadd(v){dir='x';const k=curKey();if(ORD.k!==k)ORD={k,l:[]};if(!ORD.l.includes(v))ORD.l.push(v);if(ORD.l.length===S.players.length)A.vote(ORD.l.join('|'))},
  oclr(){dir='x';ORD={k:curKey(),l:[]}},
- vote(v){dir='x';if(NET&&NET.role==='host')hostAct('vote',v,NET.name);else if(guest()&&NET.st==='on'){const k=RS.play&&RS.play.vote&&RS.play.vote.k;myVote={k,v};netSend({t:'act',a:'vote',v})}},
- vote2(v){dir='x';if(NET&&NET.role==='host')hostAct('vote2',v,NET.name);else if(guest()&&NET.st==='on'){myVote2={k:curKey(),v:String(v)};netSend({t:'act',a:'vote2',v})}},
+ vote(v){dir='x';if(NET&&NET.role==='host')hostAct('vote',v,NET.name);else if(guest()&&NET.st==='on'){const k=RS.play&&RS.play.vote&&RS.play.vote.k;myVote={k,v};MV[k]=v;netSend({t:'act',a:'vote',v})}},
+ vote2(v){dir='x';if(NET&&NET.role==='host')hostAct('vote2',v,NET.name);else if(guest()&&NET.st==='on'){myVote2={k:curKey(),v:String(v)};MV2[myVote2.k]=myVote2.v;netSend({t:'act',a:'vote2',v})}},
  gset(v){dir='x';const i=v.indexOf('|');GS.l[+v.slice(0,i)]=v.slice(i+1)},gsend(){A.vote2(Array.from(GS.l,x=>x||'').join('|'))},
  cq(v){dir='x';CQ.a=v;if(CQ.b!=null)A.vote(CQ.a+'|'+CQ.b)},cb(v){dir='x';CQ.b=v;if(CQ.a)A.vote(CQ.a+'|'+CQ.b)},
  reveal(){dir='x';if(guest())netSend({t:'act',a:'reveal'});else hostAct('reveal')},
@@ -4371,7 +4369,7 @@ const A={
    Quien crea la sala lleva la baraja; los demás ven la tarjeta en curso y piden acciones. */
 const FB={apiKey:"AIzaSyB4k4bn_an0H7p-i9CqpEUO92xx-XNe7OU",authDomain:"sinapchis-online.firebaseapp.com",databaseURL:"https://sinapchis-online-default-rtdb.firebaseio.com",projectId:"sinapchis-online",storageBucket:"sinapchis-online.firebasestorage.app",messagingSenderId:"1022187309289",appId:"1:1022187309289:web:0cb286637a4f8e12b1c878"};
 const FBU='https://www.gstatic.com/firebasejs/11.10.0/',NETV=1;
-const REMOTE=new Set(['next','prev','skip','twist','count','more','less']);
+const REMOTE=new Set(['next','prev','skip','twist','count','more','less','timer']);
 const ALPH='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 let FBX=null,fbp=null,NET=null,RS=null,BK=null,gen=0,nsheet=null,joinErr='',copied=false,jn='',jc='';
 function fbInit(){return fbp=fbp||(async()=>{const[app,auth,d]=await Promise.all(['app','auth','database'].map(m=>import(FBU+'firebase-'+m+'.js')));
@@ -4431,9 +4429,9 @@ function watchLinks(d,room,g,uid){const links=d.child(room,'links');
 /* cada invitado guarda una copia de la partida (full) para poder seguirla si quien la lleva desaparece */
 function snapshot(force){const s=S.ses,on=view==='play'&&s,ended=on&&s.idx>=s.deck.length;
  const full={cfg:S.cfg,ses:s?{order:s.order,tc:s.tc,deck:s.deck,skip:s.skip,hist:s.hist||[],ban:s.ban||[]}:null},sig=JSON.stringify(full);
- const m={t:'state',players:S.players,peers:voters().slice(1),vs:voters(),play:on?{idx:s.idx,n:s.deck.length,e:s.deck[s.idx]||null,tw:twist,skip:s.skip.length,vote:voteSnap(),aw:ended?awards():null,best:ended?best():null,toast:TOAST.t||undefined,multi:Object.keys(S.cfg.games).filter(k=>S.cfg.games[k]&&gameOk(k,S.cfg.duo)).length>1}:null};
+ const m={t:'state',players:S.players,peers:voters().slice(1),vs:voters(),play:on?{idx:s.idx,n:s.deck.length,e:s.deck[s.idx]||null,tw:twist,skip:s.skip.length,vote:voteSnap(),aw:ended?awards():null,best:ended?best():null,toast:TOAST.t||undefined,tm:TM.k&&TM.end>Date.now()?{k:TM.k,end:TM.end}:undefined,multi:Object.keys(S.cfg.games).filter(k=>S.cfg.games[k]&&gameOk(k,S.cfg.duo)).length>1}:null};
  if(force||sig!==NET.sig){m.full=full;if(!force)NET.sig=sig}return m}
-function bcast(){try{sessionStorage.setItem(KEY+'-view',view)}catch(e){}if(NET.st!=='on')return;const m=JSON.stringify(snapshot());if(m===NET.last)return;NET.last=m;for(const k in NET.peers)if(NET.peers[k].name||NET.peers[k].tv)fbSend(NET.peers[k].down,m)}
+function bcast(){try{sessionStorage.setItem(KEY+'-view',view)}catch(e){}if(NET.st!=='on')return;const m=JSON.stringify(snapshot());if(m===NET.last)return;NET.last=m;const mm='{"hn":'+Date.now()+','+m.slice(1);for(const k in NET.peers)if(NET.peers[k].name||NET.peers[k].tv)fbSend(NET.peers[k].down,mm)}
 function onGuest(p,m){
  if(m.t==='hello'){if(m.v!==NETV){fbSend(p.down,JSON.stringify({t:'reject',why:'version'}));return}
   if(m.tv){p.tv=true;fbSend(p.down,JSON.stringify(snapshot(true)));NET.last='';note('Pantalla grande conectada');render();return}
@@ -4461,7 +4459,13 @@ function hostAct(a,v,who){const s=S.ses;if(view!=='play'||!s||s.idx>=s.deck.leng
  else if(a==='skip'){A.skip();fx('skip');save();render()}
  else if(a==='twist'){const c=BY[s.deck[s.idx].i];if((c.tw||c.g==='escala')&&!twist){A.twist();fx('twist');render()}}
  else if(a==='more'||a==='less'){A[a]();fx('tap');save();render()}
+ else if(a==='timer'){if(BY[s.deck[s.idx].i].g==='abogado'){A.timer();render()}}
  else if(a==='count')netCount()}
+function tick(){clearInterval(TMI);TMI=setInterval(()=>{const el=document.getElementById('tm'),r=TM.end-Date.now();if(view!=='play'||TM.k!==curKey()){clearInterval(TMI);TM={k:'',end:0};return}
+ if(r<=0){clearInterval(TMI);TM={k:'',end:0};snd('go');vib([200,80,200]);dir='x';render()}else if(el)el.textContent=Math.ceil(r/1000)},250)}
+function syncTM(t,hn){if(hn){const d=hn-Date.now();HOFF=HOFF==null?d:Math.max(HOFF,d)}
+ if(t){if(TM.he!==t.end||TM.k!==t.k){TM={k:t.k,end:t.end-(HOFF||0),he:t.end};tick()}}
+ else if(TM.k&&!(TM.end-Date.now()<2000)){clearInterval(TMI);TM={k:'',end:0}}}
 function netCount(){if(NET&&NET.role==='host'&&NET.st==='on'){const m=JSON.stringify({t:'count'});for(const k in NET.peers)if(NET.peers[k].name||NET.peers[k].tv)fbSend(NET.peers[k].down,m)}countdown()}
 
 /* quien entra a media partida también recibe turnos («Le toca a…», «Responde»…) en las tarjetas que faltan */
@@ -4489,7 +4493,7 @@ const VG={prob:{o:'players',i:'Cada uno elige a alguien en su móvil. Quien reci
  sifuera:{t:'text',np:1,pk:1,i:'Todos escriben qué sería el protagonista. Al revelar, el protagonista elige la que más le representa.'},
  cuento:{t:'chain',i:'Cada uno escribe una frase viendo solo la anterior. Al final se lee la historia completa.'},
  cuantos:{t:'count',i:'Cada uno responde en secreto y apuesta cuántos dirán que sí. Gana quien más se acerque.'}};
-let myVote2={k:'',v:null},GS={k:'',l:[]},CQ={k:''};
+let MV={},MV2={},HOFF=null,myVote2={k:'',v:null},GS={k:'',l:[]},CQ={k:''};
 const cbets=v=>Object.fromEntries(Object.entries(v).map(([n,x])=>[n,+x.split('|')[1]]));
 /* puntos de la segunda ronda: votos recibidos (frase) o autores adivinados (confesiones) */
 function score(t,V){const p={},ord=V.ord||[],v2=V.v2||{};
@@ -4565,8 +4569,8 @@ const voting=c=>!!NET&&NET.st==='on'&&!!VG[c.g];
 const voters=()=>[NET.name].concat(Object.values(NET.peers||{}).filter(p=>p.name).map(p=>p.name)).filter((n,k,a)=>n&&a.indexOf(n)===k);
 function vopts(c){const o=VG[c.g].o;return o==='players'?S.players.map(p=>[p,p]):o==='pref'?c.o.map((t,k)=>[String(k),t]):o==='may'?c.m.map((t,k)=>[String(k),t]):o.map(x=>[x,x])}
 function voteState(){const s=S.ses,e=s.deck[s.idx],k=s.idx+':'+e.i;
- if(guest()){const r=RS.play.vote||{k,n:0,who:[],rev:false};return Object.assign({},r,{x:r.x||null,ok:r.ok||[],v:r.v||{},who2:r.who2||[],mine:r.rev&&!r.anon&&r.v?r.v[NET.name]:myVote.k===r.k?myVote.v:undefined,mine2:myVote2.k===r.k?myVote2.v:undefined})}
- if(VT.k!==k)VT={k,v:{},rev:false,x:null,ok:[],v2:{},rev2:false,ord:null,ch:[],co:null};const c=BY[e.i],t=vtype(c);
+ if(guest()){const r=RS.play.vote||{k,n:0,who:[],rev:false};return Object.assign({},r,{x:r.x||null,ok:r.ok||[],v:r.v||{},who2:r.who2||[],mine:r.rev&&!r.anon&&r.v?r.v[NET.name]:MV[r.k],mine2:MV2[r.k]})}
+ const vm=s.vt=s.vt||{};if(vm[k]!==VT)VT=vm[k]||(vm[k]={k,v:{},rev:false,x:null,ok:[],v2:{},rev2:false,ord:null,ch:[],co:null});const c=BY[e.i],t=vtype(c);
  const o=Object.assign(VT,{n:needed(c,e).length,who:Object.keys(VT.v),mine:VT.v[NET.name],anon:!!S.cfg.anon&&t==='pick'&&c.g!=='may',who2:Object.keys(VT.v2),n2:voters().length,mine2:VT.v2[NET.name],ans:VT.ord?VT.ord.map(n=>VT.v[n]):null,auth:VT.ord?VT.ord.slice().sort():null});
  if(t==='chain'){if(!VT.co||!VT.ch.length)VT.co=voters().slice();o.tot=Math.max(VT.co.length,6);o.cw=VT.co[VT.ch.length%VT.co.length];o.prev=VT.ch.length?VT.ch[VT.ch.length-1].t:null}
  if(t==='count'){o.bets=cbets(VT.v);o.yes=Object.values(VT.v).filter(x=>x[0]==='s').length}
@@ -4635,7 +4639,7 @@ function voteBox2(c,V,e,t){const me=NET.name,p=e.p,isP=me===p,info=`Han votado $
    <div class="vrow"><input id="vtext" class="vin" maxlength="80" autocomplete="off" placeholder="Escribe aquí" aria-label="Respuesta"><button class="cbtn" data-a="vtext">${mine?'Cambiar':'Enviar'}</button></div>
    ${mine?`<p class="note" style="color:inherit;opacity:.7">Enviado: «${esc(mine)}»</p>`:''}
    <div class="vinfo"><span>Han escrito ${V.who.length} de ${V.n}</span>${rv}</div></div>`}
-  const ans=V.ans||[],own=V.ord?V.ord.indexOf(me):ans.indexOf(myVote.k===V.k?myVote.v:null);
+  const ans=V.ans||[],own=V.ord?V.ord.indexOf(me):ans.indexOf(V.k in MV?MV[V.k]:null);
   if(!V.rev2){const info2=`Han votado ${V.who2.length} de ${V.n2}`,rv2='<button class="cbtn" data-a="reveal">Revelar ya</button>';
    if(t==='write')return `<div class="vote"><span class="meta">${VG[c.g].w[1]}</span>
     <div class="stack">${ans.map((a,k)=>`<button class="vb tl ${V.mine2==k?'on':''}" data-a="vote2" data-v="${k}" ${k===own?'disabled style="opacity:.45"':''}>${esc(a)}${k===own?' <small>(el tuyo)</small>':''}</button>`).join('')}</div>
@@ -4706,7 +4710,7 @@ function awards(){const h=(S.ses&&S.ses.hist)||[],out=[],cnt=()=>({}),top=(o,min
 /* invitado */
 const tmo=(p,ms)=>Promise.race([p,new Promise((_,r)=>setTimeout(()=>r(new Error('timeout')),ms))]);
 async function netJoin(code,name,resume,tv){
- if(!guest()||NET.code!==code){netStop();NET={role:'guest',code,name,st:'wait',offs:[],gen:++gen,tries:0,ever:!!resume,tv:!!tv};RS=null;view='lobby';netKeep()}
+ if(!guest()||NET.code!==code){netStop();NET={role:'guest',code,name,st:'wait',offs:[],gen:++gen,tries:0,ever:!!resume,tv:!!tv};RS=null;MV={};MV2={};HOFF=null;view='lobby';netKeep()}
  const g=NET.gen;render();
  try{const{d,db,uid}=await fbInit();if(!alive(g))return;
   const room=d.ref(db,'rooms/'+rid(code));
@@ -4743,7 +4747,7 @@ function onHost(m){if(NET){NET.heard=Date.now();NET.pingAt=0}if(m.t==='pong')ret
   dir=!o||!n?'':n.idx>o.idx?'':n.idx<o.idx?'b':o.e&&n.e&&o.e.i===n.e.i?'x':'';
   if(o&&n&&o.e&&n.e&&o.e.i!==n.e.i)fx('next');
   if(!NET.ever&&!NET.tv&&n&&n.e)note('Entraste en la tarjeta '+(n.idx+1)+' de '+n.n+(n.e.p?' · le toca a '+n.e.p:''));
-  if(m.full)BK=m.full;RS=m;NET.st='on';NET.err='';NET.ever=true;NET.tries=0;NET.gone=0;render()}
+  syncTM(n&&n.tm,m.hn);if(m.full)BK=m.full;RS=m;NET.st='on';NET.err='';NET.ever=true;NET.tries=0;NET.gone=0;render()}
  else if(m.t==='count')countdown();
  else if(m.t==='bye'){offAll();NET.path=NET.up=null;NET.st='off';NET.err='Quien creó la sala la cerró.';render()}
  else if(m.t==='kicked'){offAll();NET.path=NET.up=null;NET.st='off';NET.err='Te han quitado de la partida.';render()}
@@ -4815,9 +4819,6 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('[data-a]');if(
 document.addEventListener('keydown',ev=>{if(ev.key==='Enter'&&ev.target.id==='pname'){ev.preventDefault();addPlayer()}
  if(ev.key==='Enter'&&(ev.target.id==='jcode'||ev.target.id==='jname')){ev.preventDefault();A.join();render()}
  if(view==='play'&&!sheet&&!nsheet&&ev.target.tagName!=='INPUT'){if(ev.key==='ArrowRight')go(1);if(ev.key==='ArrowLeft'&&S.ses.idx)go(-1)}});
-let tx=null;
-document.addEventListener('touchstart',ev=>{tx=view==='play'&&!sheet&&!nsheet&&ev.target.closest('#card')?ev.touches[0].clientX:null},{passive:true});
-document.addEventListener('touchend',ev=>{if(tx===null)return;const dx=ev.changedTouches[0].clientX-tx;tx=null;if(dx<-60)go(1);else if(dx>60&&S.ses.idx)go(-1)},{passive:true});
 }
 function boot(d){load();if(d&&d.S){S=d.S;S.ui=S.ui||{light:false,sound:true,vib:true};view=d.view||'home'}if(view==='play'&&!S.ses)view='home';
  netResume();render()}
