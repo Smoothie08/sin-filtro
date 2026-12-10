@@ -4740,6 +4740,8 @@ const VG={prob:{o:'players',i:'Cada uno elige a alguien en su móvil. Quien reci
  sifuera:{t:'text',np:1,pk:1,i:'Todos escriben qué sería el protagonista. Al revelar, el protagonista elige la que más le representa.'},
  cuento:{t:'chain',i:'Cada uno escribe una frase viendo solo la anterior. Al final se lee la historia completa.'},
  duo:{t:'text',bo:1,i:'Cada uno escribe su respuesta en secreto. Se revelan las dos a la vez y las comentan.'},
+ inc:{t:'text',bo:1,two:1,i:'Cada uno escribe su respuesta en secreto. Se revelan las dos a la vez y las comentan.'},
+ dil:{t:'text',bo:1,two:1,i:'Cada uno escribe qué haría, en secreto. Se revelan las dos a la vez; después, revelen el giro.'},
  cuantos:{t:'count',i:'Cada uno responde en secreto y apuesta cuántos dirán que sí. Gana quien más se acerque.'}};
 let MV={},MV2={},HOFF=null,myVote2={k:'',v:null},GS={k:'',l:[]},CQ={k:''};
 const cbets=v=>Object.fromEntries(Object.entries(v).map(([n,x])=>[n,+x.split('|')[1]]));
@@ -4813,7 +4815,7 @@ async function shareImg(sp){sp=sp||awSpec();const cv=await makeImg(sp),blob=awai
  const f=new File([blob],sp.file,{type:'image/png'});
  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'Sin Filtro',text:sp.text});return}catch(e){if(e&&e.name==='AbortError')return}}
  const a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download=f.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000)}
-const voting=c=>!!NET&&NET.st==='on'&&!!VG[c.g];
+const voting=c=>!!NET&&NET.st==='on'&&!!VG[c.g]&&(!VG[c.g].two||devs().length===2);
 const voters=()=>[NET.name].concat(Object.values(NET.peers||{}).filter(p=>p.name).map(p=>p.name)).filter((n,k,a)=>n&&a.indexOf(n)===k);
 function vopts(c){const o=VG[c.g].o;return o==='players'?S.players.map(p=>[p,p]):o==='pref'?c.o.map((t,k)=>[String(k),t]):o==='may'?c.m.map((t,k)=>[String(k),t]):o.map(x=>[x,x])}
 function voteState(){const s=S.ses,e=s.deck[s.idx],k=s.idx+':'+e.i;
