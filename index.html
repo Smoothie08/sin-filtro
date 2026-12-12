@@ -348,6 +348,12 @@ html.tv .tvl .btn{white-space:nowrap;flex:none}
 .vgrid.n3{grid-template-columns:repeat(3,1fr);gap:6px}.vgrid.n3 .vb{min-height:38px;font-size:.85rem;padding:0 4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ctl.gm{grid-template-columns:54px 1fr;align-items:center}.ctl.gm span{color:var(--mute);font-size:.95rem;text-align:center;padding-right:54px}
 @media (max-height:700px){.ggrid.tg{grid-auto-rows:29px;gap:4px}.ggrid.tg .gt{padding-top:0;padding-bottom:0}.ggrid.tg .gt b{line-height:1}}
+.lblr{display:flex;justify-content:space-between;align-items:center;gap:8px}.lblr button{background:none;color:var(--text);font-size:.74rem;font-weight:600;letter-spacing:0;text-transform:none;text-decoration:underline;text-underline-offset:3px;padding:2px 0}
+.tgs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.tgs button{min-height:36px;border-radius:11px;background:transparent;border:1px solid var(--line);color:var(--mute);font-weight:700;font-size:.84rem;display:flex;align-items:center;justify-content:center;gap:6px}
+.tgs button.on{color:var(--text);border-color:var(--hot);box-shadow:inset 0 -3px 0 var(--hot)}.tgs small{font-weight:600;font-size:.72rem;opacity:.75}
+.ggrid.tg{grid-template-rows:repeat(3,44px);overflow:visible}
+@media (max-height:700px){.ggrid.tg{grid-template-rows:repeat(3,29px)}.tgs button{min-height:32px}}
+.ggrid.tg .gt b{hyphens:manual;overflow-wrap:normal}
 </style>
 
 <script>
@@ -1985,7 +1991,9 @@ return toUTF8Array(s);
 </script>
 <script>
 const LV=['','Romper el hielo','En confianza','Sin filtro','Caos'];
-const CAT={h:'Humor',p:'Personalidad',r:'Relaciones',x:'Picante',e:'Ética y moral',a:'Amistad',c:'Polémica',d:'Profundas',t:'Trabajo y dinero',f:'Familia',n:'Infancia y nostalgia',v:'Viajes y fiesta',g:'Gustos',m:'Residencia'};
+const CAT={h:'Humor',p:'Personalidad',r:'Relaciones',x:'Picante',e:'Ética y moral',a:'Amistad',c:'Polémica',d:'Profundas',t:'Trabajo y dinero',f:'Familia',n:'Infancia y nostalgia',v:'Viajes y fiesta',g:'Gustos',i:'Hipotéticos',s:'Sueños y futuro',l:'Vida diaria',z:'Primeras veces',q:'Cultura dominicana',w:'Redes y tecnología',b:'Creencias y valores',u:'Cuerpo y bienestar',o:'Miedos e inseguridades',y:'Escuela y universidad',m:'Residencia'};
+/* la pantalla de Temas los agrupa en tres bloques */
+const TG=[['Ligeros','hgilvnywq'],['Personales','prafstzum'],['A fondo','dobecx']];
 const AD=['Sin +18','Sugerente','Explícito'];
 const G={
 prob:{n:'¿Quién es más probable que…?',c:'#ff6b5e',i:'A la cuenta de tres, todos señalan. Quien reciba más dedos explica por qué se lo ganó.'},
@@ -4363,7 +4371,7 @@ diez:`¿Qué tan importante es la comida en tu vida?|1|g
 ¿Qué tan raro es tu gusto musical?|1|g`,
 opi:`El desayuno salado es mejor que el dulce|1|g
 Los libros casi siempre son mejores que sus películas|1|g
-Viajar está sobrevalorado|2|gv
+Un buen viaje se mide por lo que comiste|1|gv
 Comer solo en un restaurante es un placer|1|g
 La comida recalentada sabe mejor|1|g
 La pizza fría del día siguiente es mejor que recién hecha|1|g`,
@@ -4373,6 +4381,780 @@ un destino de viaje|1|gv
 un libro|1|g
 un restaurante|1|g`};
 for(const g in D11)D[g]+='\n'+D11[g];
+const D12={prob:`se ofrezca de voluntario cuando lleguen los extraterrestres|1|ih
+use una máquina del tiempo solo para corregir algo vergonzoso que dijo|1|ih
+siga yendo a trabajar el lunes después de volverse millonario|1|it
+acepte irse a vivir a Marte sin pasaje de regreso|1|i
+pida un deseo al genio y lo redacte tan mal que le salga al revés|1|ih
+use la invisibilidad para escuchar lo que dicen de él o ella|2|i
+venda un secreto ajeno si la suma tuviera suficientes ceros|3|ie
+finja su propia desaparición para empezar de cero con otro nombre|2|i
+cumpla la meta que anunció en año nuevo|1|s
+termine viviendo en otro país|1|sv
+se jubile antes de los cincuenta|1|st
+renuncie a todo para poner un café, un bar o un hostal|1|st
+escriba un libro sobre su propia vida|1|s
+siga diciendo «algún día» dentro de veinte años|2|s
+cambie de carrera por completo después de los cuarenta|2|st
+llegue a los ochenta arrepintiéndose de no haberse arriesgado|3|sd
+deje la ropa «ni limpia ni sucia» en una silla durante semanas|1|lh
+posponga la alarma hasta salir de casa sin desayunar|1|l
+tenga un cajón lleno de cables que no sabe de qué son|1|lh
+vaya al supermercado por una cosa y vuelva con doce, menos esa|1|lh
+se quede dormido con una serie puesta y jure que la estaba viendo|1|lh
+coma de pie frente a la nevera abierta y lo cuente como cena|2|lh
+vuelva a casa a comprobar si cerró la puerta o apagó la estufa|1|lp
+deje los platos «en remojo» tres días seguidos|2|l
+siga contando la misma anécdota vergonzosa de hace quince años|1|zh
+se haya gastado su primer sueldo entero en un solo capricho|1|zt
+haya llamado a su mamá el primer día viviendo solo para preguntar cómo se cocina arroz|1|zf
+haya llorado en el baño en su primer día de trabajo|2|zt
+haya dado su primer beso mucho más tarde de lo que cuenta|3|zr
+haya tenido un corte de pelo adolescente del que no quedan fotos a propósito|2|zn
+se haya perdido en su primer viaje sin adultos|1|zv
+recuerde con fecha exacta el día de su peor papelón|1|zh
+se pare a bailar en cuanto suene el primer merengue|1|qv
+pida un delivery al colmado por un solo limón|1|qh
+se sepa entera una bachata de amargue y la cante con sentimiento|1|qh
+se vaya a vivir fuera y vuelva cada diciembre con cinco maletas|1|qv
+arme una discusión de política en pleno almuerzo del domingo|2|qc
+se pelee con un amigo por culpa de su equipo de pelota|2|qa
+se sirva el concón antes que nadie y sin preguntar|1|q
+diga «ahorita lo hago» y lo haga la semana que viene|1|qh
+termine yéndose del país aunque jure que a él no lo saca nadie|2|q
+escuche las notas de voz a doble velocidad, incluso las de su mamá|1|wh
+le tome captura a una conversación para comentarla con otra persona|2|wa
+tenga más de mil mensajes sin leer y viva en paz|1|w
+use la misma contraseña para todo desde la adolescencia|1|w
+le pida consejo amoroso a una inteligencia artificial|2|wr
+se tome cuarenta fotos para subir una sola|1|wh
+desaparezca de las redes un mes y vuelva como si nada|1|w
+sepa media vida de alguien a quien nunca ha saludado en persona|2|w
+se quede dormido con el celular en la cara|1|wh
+lea su horóscopo y luego diga que no cree en eso|1|bh
+toque madera aunque jure que no es supersticioso|1|b
+le eche la culpa de un mal día a Mercurio retrógrado|1|bh
+termine pasando un año en silencio en un monasterio|1|b
+vea una señal del universo en una coincidencia cualquiera|1|b
+le pida un favor al cielo justo antes de un examen o una entrevista|1|b
+cambie de opinión en algo importante después de una buena conversación|2|bp
+rompa una regla propia si nadie se va a enterar|3|be
+compre una botella de agua enorme y nunca la termine|1|uh
+sobreviva una semana entera a base de café|1|u
+se quede mirando el celular de madrugada sabiendo que madruga|1|u
+se lesione haciendo algo tan simple como estornudar|1|uh
+se estire dos minutos y diga que ya entrenó|1|uh
+posponga una cita médica durante un año entero|2|u
+diga «estoy bien» con el cuello hecho un nudo de estrés|2|u
+le recomiende terapia a todo el mundo sin haber ido nunca|2|u
+se suba a una silla gritando por una cucaracha|1|oh
+revise dos veces si cerró la puerta antes de dormir|1|o
+ensaye en la ducha una conversación difícil que nunca va a tener|1|op
+cierre los ojos toda la película de terror y luego diga que le gustó|1|oh
+diga «estoy bien» justo cuando menos lo está|2|o
+se compare con alguien de su edad a quien le va mejor|3|o
+rechace una gran oportunidad por miedo a no dar la talla|3|ot
+aguante en una relación mediocre con tal de no quedarse solo|3|or
+haya entregado un trabajo hecho la noche anterior y sacado buena nota|1|y
+haya vendido dulces o tareas en el recreo|1|yh
+haya falsificado la firma de sus papás en una nota|2|yn
+todavía sueñe que llega tarde a un examen|1|y
+se haya escapado del colegio por la puerta de atrás|1|y
+haya pasado una materia solo por caerle bien al profesor|2|y
+no haya aportado nada en un trabajo en equipo y se haya llevado la nota|2|y
+haya elegido su carrera para darle gusto a alguien más|2|yf`,
+nunca:`he ensayado en la ducha el discurso para un premio que jamás voy a ganar|1|ih
+he planeado en detalle qué haría si se acabara el mundo|1|i
+he calculado cuánto dinero necesitaría para no volver a trabajar|1|it
+he imaginado con lujo de detalle mi vida si hubiera elegido otra carrera|1|it
+he pensado qué diría la gente en mi funeral|2|id
+he fantaseado con renunciar de la forma más dramática posible|2|it
+he imaginado cómo sería mi vida si siguiera con un ex|2|ir
+he deseado cambiar de vida con alguien que conozco|3|i
+he escrito una lista de cosas que quiero hacer antes de morir|1|s
+he empezado un proyecto con toda la ilusión y lo he abandonado al mes|1|s
+he comprado algo para un pasatiempo que jamás llegué a empezar|1|sh
+he dicho «el próximo año sí» más de tres años seguidos por lo mismo|1|s
+he buscado cuánto cuesta vivir en otro país «solo por curiosidad»|1|sv
+he mentido sobre mis planes para que sonaran más ambiciosos|2|s
+he abandonado un sueño por miedo a lo que dijeran los demás|2|sd
+he sentido envidia de alguien que sí se atrevió a hacer lo que yo quería|3|s
+me he puesto una prenda del cesto de la ropa sucia después de olerla|1|lh
+he apagado la alarma dormido y he jurado que nunca sonó|1|lh
+me he llevado el celular al baño y he tardado el triple|1|l
+he cenado cereal por no querer cocinar ni lavar nada|1|l
+he lavado solo el vaso que necesitaba y dejado todo lo demás|2|l
+he fingido que dormía para no levantarme a abrir la puerta o apagar la luz|2|l
+he escondido el desorden en un armario justo antes de una visita|1|lh
+he pasado un día entero sin salir de la cama más que para comer|2|l
+he saludado con entusiasmo a alguien que en realidad saludaba a otra persona|1|zh
+le he dicho «mamá» a un profesor o a un jefe|1|zh
+he enviado al chat equivocado una captura hablando de alguien de ese chat|3|z
+he roto algo en casa ajena la primera vez que me invitaban|2|z
+me he quedado en blanco en una presentación delante de todos|1|zt
+he practicado un beso con la mano, una almohada o el espejo|2|zh
+me he despedido de alguien y luego hemos caminado en la misma dirección en silencio|1|zh
+he arruinado ropa en mi primera lavadora por mezclar colores|1|z
+he dicho «estoy en un tapón» estando todavía en mi casa|1|qh
+he cargado el celular en casa ajena porque en la mía se fue la luz|1|q
+me he comido unas habichuelas con dulce que no me gustaron por no quedar mal con quien las hizo|1|q
+he bailado merengue sin saber, dejándome llevar por pura fe|1|qh
+le he mentido a una tía sobre mi vida amorosa para que no pregunte más|2|qf
+he llorado en un aeropuerto despidiendo a alguien que se iba a vivir fuera|2|qd
+he gritado «¡llegó la luz!» con verdadera felicidad|1|qh
+he ido al colmado «a comprar una cosa» y he vuelto tres horas después|1|qh
+he votado por alguien solo porque en mi casa siempre se ha votado así|3|qc
+he fingido que se me cortó la señal para terminar una llamada|1|wh
+he fingido no haber visto un mensaje que leí desde las notificaciones|1|w
+he revisado quién vio mi historia más veces de las que quiero admitir|2|wr
+he subido una foto feliz en un día en que estaba fatal|3|wd
+he pulsado «olvidé mi contraseña» en la misma cuenta más de tres veces|1|wh
+he salido de un chat grupal en silencio esperando que nadie lo notara|2|wa
+he bajado tanto en el perfil de alguien que me dio miedo tocar la pantalla|2|wh
+le he dado las gracias a una inteligencia artificial por educación|1|wh
+he borrado una foto porque no tuvo las reacciones que esperaba|3|w
+he pedido un deseo al ver la hora repetida en el reloj|1|b
+he reenviado una cadena «por si acaso»|1|bh
+he ido a que me lean las cartas, la mano o el café|1|b
+he dado un rodeo para no pasar debajo de una escalera|1|b
+he revisado la compatibilidad de signos con alguien que me gustaba|1|br
+he rezado solo porque estaba en apuros|2|b
+he fingido creer en algo para no discutir con mi familia|2|bf
+he sentido que alguien que murió me mandaba una señal|3|bd
+he dicho «cinco minutos más» y he dormido una hora|1|u
+he cenado cereal por puro cansancio|1|u
+he cancelado un plan solo porque necesitaba descansar|1|u
+me he lavado los dientes con esmero solo porque tocaba dentista|1|uh
+me he saltado el calentamiento y lo he pagado al día siguiente|1|u
+le he mentido al médico sobre cuánto duermo, como o bebo|2|u
+he evitado mirarme al espejo en un mal día|3|u
+he llorado de puro agotamiento|3|ud
+he dormido con la luz prendida después de una película de terror|1|oh
+he pospuesto semanas una llamada o un trámite por pura ansiedad|1|o
+he fingido seguridad en algo de lo que no tenía ni idea|1|o
+he borrado una foto porque no tuvo suficientes «me gusta»|2|o
+he revisado el perfil de alguien solo para compararme|3|o
+he dejado de intentar algo por miedo a hacer el ridículo|2|o
+he cancelado un plan a último momento porque me ganaron los nervios|2|o
+he sentido envidia del éxito de un amigo y me dio vergüenza sentirla|3|oa
+he dicho que el perro se comió la tarea o algo igual de malo|1|yh
+he llegado a un examen sin saber que había examen|1|y
+he escondido una mala nota para que no la vieran en casa|2|yn
+he hecho yo solo un trabajo que era de cuatro|1|y
+he ido a clase directo desde una fiesta, sin dormir|2|yv
+he pagado o cobrado por hacer una tarea ajena|2|ye
+he reprobado una materia y no lo conté en casa|2|yf
+me he arrepentido de la carrera que elegí|3|yt`,
+pref:`Saber la fecha de tu muerte // Saber la causa|2|id
+Poder volar, pero a la velocidad a la que caminas // Ser invisible solo con los ojos cerrados|1|ih
+Vivir cien años en esta época // Vivir cuarenta en la época que elijas|1|i
+Volver a los 15 con todo lo que sabes hoy // Saltar a los 60 con la vida resuelta|1|i
+Pausar el tiempo diez minutos al día // Retroceder diez segundos cuando quieras|1|i
+Que una vez al año todos digan lo que piensan de ti // No enterarte jamás|2|ip
+Una vida tranquila y predecible // Una vida intensa e incierta|1|sp
+Cumplir tu mayor sueño a los 30 // Cumplirlo a los 60|1|s
+Ser muy conocido por algo que no te apasiona // Ser un desconocido haciendo lo que amas|1|st
+Jubilarte frente al mar // Jubilarte en la montaña|1|s
+Saber hoy si tu gran sueño se va a cumplir // Descubrirlo en el camino|2|s
+Arrepentirte de haberlo intentado // Arrepentirte de no haberlo intentado|2|sd
+Ducharte por la mañana // Ducharte por la noche|1|l
+Casa impecable sin que nadie la visite // Casa hecha un caos siempre llena de gente|1|l
+Llegar veinte minutos antes a todo // Llegar siempre cinco minutos tarde|1|lp
+Vivir con alguien demasiado ordenado // Vivir con alguien demasiado desordenado|2|lr
+Un mes sin celular // Un mes sin lavadora|1|l
+Lavar platos para siempre // Doblar ropa para siempre|1|l
+Revivir tu primer beso // Revivir tu primera entrevista de trabajo|2|zr
+Que tus amigos vean tus fotos de los quince años // Que lean tus primeros mensajes de amor|2|zh
+Tropezar al entrar a una boda // Quedarte en blanco en pleno brindis|1|zh
+Volver a tu primer día de colegio // Volver a tu primer día de trabajo|1|z
+Que nadie recuerde tu mayor logro // Que nadie olvide tu peor papelón|1|zp
+Primer viaje sin adultos, sin dinero // Primer departamento, sin muebles|1|zv
+Mangú con los tres golpes // Sancocho con arroz y aguacate|1|q
+Habichuelas con dulce con galleticas // Habichuelas con dulce sin nada que estorbe|1|q
+Un mes sin luz pero sin tapones // Un mes con luz pero con dos horas de tapón al día|1|qh
+Navidad aquí con toda la familia // Navidad fuera, con buen sueldo y nostalgia|2|qf
+Merengue hasta que amanezca // Bachata pegadita toda la noche|1|qv
+Semana Santa en la playa con medio país // Semana Santa en la ciudad vacía y tranquila|1|qv
+Solo notas de voz // Solo mensajes escritos|1|w
+Un año sin redes // Un año sin música|1|w
+Saber quién mira tu perfil // Que nadie sepa nunca que miraste el suyo|2|w
+Batería infinita // Internet rápido y gratis en todas partes|1|w
+Una llamada sin avisar // Quince mensajes seguidos de una línea|1|wh
+Mil seguidores que no conoces // Diez amigos que siempre comentan|1|wa
+Tener muchísima suerte un solo día // Tener un poco de suerte toda la vida|1|b
+Que te lean el futuro y acierten // No saber nunca nada|1|b
+Un amuleto feísimo que funciona // Uno precioso que no hace nada|1|bh
+Saber que el destino existe // Saber que todo es azar|2|bd
+Reencarnar sin recuerdos // Descansar para siempre|2|bd
+Creer en algo y equivocarte // No creer en nada y equivocarte|3|bd
+Madrugar para hacer ejercicio // Hacerlo de noche y con sueño|1|u
+Ocho horas de sueño seguidas // Seis horas y una siesta|1|u
+Un mes sin azúcar // Un mes sin café|1|u
+Ir al dentista // Hacerte análisis de sangre|1|u
+Un día de spa en silencio // Un día de caminata en la montaña|1|u
+Hablar de lo que te pasa // Salir a correr hasta que se te pase|2|u
+Una araña en la almohada // Una cucaracha voladora en el cuarto|1|oh
+Hablar ante mil desconocidos // Cantar ante diez conocidos|1|o
+Saltar en paracaídas // Leer en voz alta tus mensajes de hace diez años|1|oh
+Saber qué piensan de ti realmente // No enterarte nunca|2|o
+Fracasar a la vista de todos // No intentarlo y quedarte con la duda|2|o
+Envejecer con el cuerpo intacto // Envejecer con la mente intacta|3|od
+Examen oral // Examen escrito|1|y
+Exponer solo // Trabajar con el equipo que te toque|1|y
+Profesor estricto que enseña bien // Profesor buena onda que no enseña nada|1|y
+Repetir toda la secundaria // Escribir otra tesis|1|yh
+Clase a las siete de la mañana // Clase a las nueve de la noche|1|y
+Volver a elegir carrera a ciegas // Quedarte con la tuya para siempre|2|yt`,
+inc:`Si pudieras leer la mente de una sola persona durante un día, ¿la de quién y qué buscarías?|2|i
+Si nadie fuera a enterarse nunca, ¿qué harías mañana mismo?|3|ie
+Si pudieras mandarle una advertencia de una línea a tu yo de hace cinco años, ¿cuál sería?|2|id
+Si tu vida fuera una película, ¿qué escena pedirías que cortaran?|2|i
+Si tuvieras que cambiar de vida con alguien que conoces, ¿a quién elegirías y por qué?|3|i
+¿Qué sueño dejaste morir y todavía te duele un poco?|3|sd
+¿Qué llevas años diciendo que vas a hacer y, siendo honesto, no vas a hacer?|2|s
+¿A qué le tienes más miedo: a fracasar o a quedarte exactamente igual?|2|sd
+¿En qué te imaginabas más avanzado a esta edad?|2|s
+¿Qué meta persigues más por orgullo que por ganas?|3|sp
+¿Qué manía tuya haría que alguien se arrepintiera de vivir contigo?|2|lp
+¿Qué haces en casa cuando nadie te ve y negarías si te lo preguntan?|3|l
+¿Cuántas horas de pantalla marca tu celular y cuántas admitirías?|2|l
+¿Cuál es el rincón de tu casa que no le enseñarías a nadie?|2|l
+¿Qué tarea de la casa llevas meses posponiendo y por qué sigue ahí?|1|l
+¿Cuál es el papelón que todavía te viene a la cabeza justo antes de dormir?|2|z
+¿Cómo fue de verdad tu primer beso, sin la versión mejorada?|3|zr
+¿Qué fue lo más tonto que hiciste para impresionar a alguien cuando eras adolescente?|2|zn
+¿Qué error de principiante cometiste en tu primer trabajo y nunca confesaste?|2|zt
+¿De qué primera vez te sientes menos orgulloso?|3|z
+¿Qué vaina muy dominicana haces aunque te quejes de ella?|1|q
+¿A qué familiar le sacas el cuerpo en las reuniones, y por qué?|3|qf
+¿Te has avergonzado alguna vez de tu forma de hablar frente a gente de fuera?|3|qd
+¿Qué es lo que de verdad te amarra al país, más allá de lo que dices?|3|qd
+¿Qué opinión política repites en las reuniones familiares sin estar tan seguro de ella?|2|qc
+¿A quién sigues mirando en redes aunque sabes que no te hace bien?|3|wr
+¿Qué parte de tu vida se ve mejor en redes de lo que es en realidad?|2|wd
+¿Qué es lo último que buscaste y no te gustaría enseñar?|2|w
+¿A quién tienes silenciado y jamás se lo dirías?|2|wa
+¿Qué le has contado a una inteligencia artificial que no le has contado a ninguna persona?|3|wd
+¿Qué superstición sigues cumpliendo aunque te dé un poco de vergüenza?|1|b
+¿Qué te enseñaron en casa como verdad absoluta y hoy ya no crees?|2|bf
+¿En qué crees aunque no puedas explicarlo ni defenderlo?|2|b
+¿Qué principio tuyo has traicionado cuando te convenía?|3|be
+¿Cuándo fue la última vez que le pediste ayuda a algo más grande que tú?|3|bd
+¿Qué señal de tu cuerpo llevas tiempo ignorando?|3|u
+¿Cómo te descuidas cuando estás mal?|2|u
+¿Cuándo fue la última vez que descansaste sin sentir culpa?|2|u
+¿Qué hábito sabes que te hace daño y todavía no piensas dejar?|2|u
+¿Qué te dices frente al espejo que jamás le dirías a un amigo?|3|ud
+¿Qué cumplido no te crees aunque te lo repitan?|2|o
+¿Qué dejaste de hacer por miedo al qué dirán?|2|o
+¿Qué parte de ti escondes cuando conoces a alguien nuevo?|3|op
+¿Con quién te comparas en secreto?|3|o
+¿En qué sientes que vas atrasado respecto a la gente de tu edad?|3|od
+¿Qué trampa hiciste en la escuela de la que nunca te descubrieron?|2|ye
+¿Qué habrías estudiado si nadie hubiera opinado?|2|y
+¿Qué profesor te hizo sentir tonto y todavía lo recuerdas?|3|y
+¿A quién trataste mal en el colegio y hoy te da pena?|3|y
+¿Qué etiqueta te pusieron en el colegio que te costó quitarte?|3|yp`,
+conoce:`Si pudieras cenar con cualquier persona, viva o muerta, ¿con quién sería?|1|i
+Si te dieran un año pagado para hacer lo que quieras, ¿en qué lo usarías?|1|i
+Si solo pudieras comer un plato por el resto de tu vida, ¿cuál elegirías?|1|i
+Si pudieras vivir dentro de una serie o película, ¿en cuál te mudarías?|1|i
+Si pudieras quedarte para siempre en una edad, ¿cuál elegirías?|1|i
+Si pudieras dominar un talento de la noche a la mañana, ¿cuál pedirías?|1|i
+¿Qué es lo primero en tu lista de cosas por hacer antes de morir?|1|s
+¿Qué harías si supieras que no puedes fallar?|1|s
+¿En qué ciudad o país te imaginas de viejo?|1|sv
+¿Qué quieres aprender antes de cumplir una década más?|1|s
+¿Cómo sería un martes cualquiera de tu jubilación soñada?|1|s
+¿Qué negocio pondrías si te regalaran el local?|1|st
+¿A qué hora suena tu primera alarma un día normal?|1|l
+¿De qué lado de la cama duermes?|1|l
+¿Qué tarea de la casa odias más?|1|l
+¿Qué aplicación abres primero sin pensarlo?|1|l
+¿Qué cocinas cuando no tienes ganas de cocinar?|1|l
+¿Qué objeto llevas siempre contigo aunque casi nunca lo uses?|1|lp
+¿En qué gastaste tu primer sueldo?|1|zt
+¿A qué edad diste tu primer beso?|2|zr
+¿Cuál fue el primer concierto al que fuiste?|1|z
+¿Cuál fue el primer plato que aprendiste a cocinar?|1|z
+¿A dónde fue tu primer viaje sin tu familia?|1|zv
+¿Cómo se llamaba la primera persona que te gustó?|1|zn
+¿Qué pides siempre en el pica pollo?|1|q
+Si solo puedes quedarte con uno de los tres golpes del mangú, ¿cuál eliges?|1|q
+¿A qué equipo de pelota le vas, aunque no veas ni un juego?|1|q
+¿Qué dicho de tu mamá o de tu abuela repites sin darte cuenta?|1|qf
+¿Qué es lo primero que comerías al volver después de un año fuera?|1|q
+¿A qué rincón del país llevarías a alguien que viene por primera vez?|1|qv
+¿Qué aplicación abres primero al despertar?|1|w
+¿Cuántas horas de pantalla crees que haces al día?|1|w
+¿Qué emoji usas más?|1|w
+¿Con cuánta batería empiezas a ponerte nervioso?|1|wh
+¿Prefieres que te llamen o que te escriban?|1|w
+¿Qué tipo de videos te atrapan a las dos de la mañana?|1|wh
+¿Cuál es tu número de la suerte?|1|b
+¿Qué superstición cumples sin falta?|1|b
+¿Qué objeto guardas porque sientes que te da suerte?|1|b
+¿Qué refrán de tu casa repites como si fuera ley?|1|bf
+¿Qué crees que pasa después de morir, en una frase?|2|bd
+¿Qué es lo único que no harías ni por todo el dinero del mundo?|2|be
+¿A qué hora te acuestas un día normal?|1|u
+¿Cuántas alarmas pones para levantarte?|1|u
+¿Qué ejercicio o deporte odias con toda tu alma?|1|u
+¿Qué remedio casero usas para todo?|1|uf
+¿Cuántos vasos de agua tomas al día, siendo honesto?|1|u
+¿En qué parte del cuerpo se te nota el estrés?|2|u
+¿Qué bicho te hace salir corriendo?|1|oh
+¿Qué te da más miedo: las alturas, el agua profunda o los espacios cerrados?|1|o
+¿Qué película o escena te dejó marcado de por vida?|1|oh
+¿Qué te pone más nervioso: hablar en público, bailar o cantar?|1|o
+¿Qué situación social te da pánico?|2|o
+¿Qué pensamiento te quita el sueño a las tres de la mañana?|2|od
+¿Qué materia jamás volviste a usar en la vida?|1|y
+¿Dónde te sentabas en el salón: adelante, al medio o al fondo?|1|y
+¿Qué hacías en el recreo?|1|yn
+¿Qué comprabas siempre en la tienda o cafetería del colegio?|1|yn
+¿Estudiabas con semanas de anticipación o la noche antes?|1|y
+¿Qué querías estudiar a los dieciocho años?|1|y`,
+duo:`Si pudiéramos despertar mañana en cualquier lugar del mundo, ¿a dónde nos llevarías?|1|iv
+Si tuvieras una máquina del tiempo con un solo viaje de ida y vuelta, ¿a qué momento irías?|1|i
+Si te regalaran una casa en cualquier parte, pero tuvieras que vivir ahí diez años, ¿dónde la pedirías?|1|i||ks
+Si pudieras revivir un solo día de tu vida sin cambiarle nada, ¿cuál repetirías?|2|id
+Si nos hubiéramos conocido a los 15, ¿crees que nos habríamos caído bien?|1|ir
+Si mañana despertaras en mi cuerpo, ¿qué sería lo primero que harías?|2|ih
+Si pudieras heredarme una sola de tus manías, ¿cuál me tocaría?|1|ih
+Si hubieras nacido en otro país, ¿en qué crees que serías distinto?|1|ip||ks
+Si existiera una versión tuya que tomó el otro camino, ¿qué vida crees que lleva hoy?|3|id
+¿Cómo te imaginas un día normal de tu vida en diez años?|1|s
+¿Qué plan llevas aplazando tanto que ya te da pena mencionarlo?|1|s
+¿Qué te gustaría poder decir que hiciste cuando tengas ochenta?|2|sd
+¿Qué meta tuya casi nadie conoce?|2|s||ks
+¿Qué parte de tu vida actual quieres que siga exactamente igual en veinte años?|1|s
+¿Qué sueño de niño todavía no sueltas del todo?|1|sn||ks
+¿Qué no quieres seguir haciendo a los sesenta?|2|s
+¿En qué crees que voy a acabar trabajando cuando me canse de lo que hago ahora?|1|st
+¿Qué sueño mío crees que no me estoy tomando en serio?|3|sr||h
+¿Cómo eres la primera media hora después de despertarte: se te puede hablar?|1|l||ks
+¿Qué pequeño ritual diario te arruina el día si te lo saltas?|1|l
+¿Con cuánto tiempo de sobra llegas al aeropuerto?|1|lv||ks
+¿Duermes con ventilador, ruido, oscuridad total? Cuéntame tus condiciones|1|l||ks
+¿Qué manía mía de todos los días te parece adorable y cuál te saca de quicio?|2|lr||h
+¿Qué es lo último que haces antes de dormirte?|1|l
+¿Qué norma de convivencia no negociarías ni conmigo?|2|lr
+¿Qué desorden toleras sin problema y cuál te cambia el humor?|2|l||ks
+¿Qué haces a solas en casa que te costaría seguir haciendo si viviéramos juntos?|3|lr||ks
+¿Cuál fue tu primer trabajo y qué fue lo peor de ese empleo?|1|zt||ks
+¿Qué momento de tierra-trágame todavía te hace cerrar los ojos?|2|zh
+¿Cómo fue tu primera noche viviendo solo o lejos de tu casa?|1|z||ks
+¿Quién fue tu primer amor platónico y qué hiciste al respecto?|1|zr||ks
+¿Cuál fue la primera vez que te sentiste adulto de verdad?|2|zd
+¿Qué anécdota tuya cuenta siempre tu familia para avergonzarte?|1|zf||ks
+¿Qué fue lo más torpe que hiciste delante de mí cuando recién nos conocíamos?|2|zr||h
+¿Qué primera vez te gustaría volver a vivir exactamente igual?|2|zd
+¿Qué primera vez tuya salió tan mal que estuviste a punto de no repetir?|3|z
+¿Qué plato de tu casa tendría que aprender a hacer para ganarme a tu familia?|2|qf||ks
+¿Cuál de tus tías me haría el interrogatorio más largo?|2|qf||ks
+¿Bailas de verdad o eres de los que se quedan cuidando las sillas?|1|qv||ks
+¿Qué es para ti «ahorita»: cinco minutos, dos horas o nunca?|1|qh
+¿Cómo es un 24 de diciembre en tu casa, desde la mañana hasta que se acaba?|1|qf||ks
+¿Qué bachata describe mejor tu vida amorosa hasta hoy?|2|qr
+¿Qué costumbre de tu familia quieres mantener y cuál dejarías atrás?|2|qf
+¿Qué vaina mía te parece demasiado dominicana, para bien o para mal?|2|qh||h
+¿Te irías a vivir fuera si yo te lo pidiera, o me pedirías que me quedara?|3|qr
+¿Qué te da miedo que tu familia piense de mí, o la mía de ti?|3|qf||h
+¿Eres de contestar al instante o de dejar madurar el mensaje?|1|w||ks
+¿Qué te hace deslizar que no en dos segundos?|1|wr||ks
+¿Qué foto tuya es tu favorita y por qué?|1|w
+¿Qué es lo último que miras en el celular antes de dormir?|1|w
+¿Qué buscarías sobre mí en internet si supieras que nunca me voy a enterar?|2|wr||ks
+¿Qué dice de ti tu perfil que no es del todo cierto?|2|w||ks
+¿Cuánto tiempo sin respuesta te empieza a molestar?|2|wr
+¿Subirías fotos de nosotros o prefieres que lo nuestro no pase por redes?|2|wr
+¿Qué fue lo mejor y lo peor de conocer gente por apps de citas?|2|wr||ks
+¿Qué costumbre mía con el celular te saca de quicio?|3|wr||h
+¿Crees más en la suerte, en el destino o en el esfuerzo?|1|b||ks
+¿Te sabes tu signo con ascendente y todo, o ni idea?|1|b||ks
+¿Qué ritual pequeño tienes antes de algo importante?|1|b
+¿Qué te da paz cuando todo se desordena?|1|bd
+¿Con qué creencias creciste y cuáles conservas hoy?|2|bf||ks
+¿En qué cambiaste de opinión por completo en los últimos años?|2|b||ks
+¿Qué valor no negociarías con una pareja?|2|br||ks
+¿Crees que nos habríamos encontrado de todas formas?|2|br
+¿Qué creencia mía te costó entender al principio?|2|br||h
+¿Qué te gustaría que pasara después de morir, creas o no en ello?|3|bd
+¿Qué haces para cuidarte que casi nadie sabe?|1|u||ks
+¿Qué te recarga de verdad: dormir, moverte, comer rico o estar a solas?|1|u||ks
+¿Qué parte de tu rutina es sagrada para ti?|1|u||ks
+¿Cómo prefieres que te cuiden cuando estás enfermo?|1|ur
+¿Qué deporte o actividad te gustaría que probáramos juntos?|1|u
+¿Cómo sé que estás estresado aunque no lo digas?|2|ur
+¿Qué te gustaría cambiar de cómo duermes, comes o te mueves?|2|u
+¿Qué hábito mío te preocupa un poco?|2|ur||h
+¿Has ido a terapia o lo has pensado? ¿Qué te dejó o qué te frena?|3|ud
+¿En qué momento de tu vida te has sentido mejor en tu propio cuerpo?|3|ud
+¿Cómo reaccionas cuando te asustas: gritas, te congelas o te ríes?|1|oh
+¿Qué miedo has superado y cómo lo lograste?|1|o
+¿Qué te pone nervioso de conocer a alguien nuevo?|1|o||ks
+¿Te cuesta más pedir ayuda o pedir perdón?|2|o
+¿Qué necesitas escuchar cuando dudas de ti?|2|o
+¿Qué inseguridad tuya crees que se nota y cuál no?|2|o
+¿En qué momentos sientes que no eres suficiente?|3|od
+¿Qué te da miedo que yo descubra de ti?|3|o||ks
+¿Qué inseguridad mía te gustaría ayudarme a soltar?|3|or||h
+¿Qué tipo de estudiante eras: aplicado, vago con suerte o desaparecido?|1|y||ks
+¿Qué profesor te marcó para bien?|1|y
+¿Qué recuerdo del colegio todavía te hace reír?|1|yh
+¿Cómo terminaste estudiando lo que estudiaste?|1|y||ks
+¿Con quién de tu época de estudiante sigues hablando?|1|ya||ks
+¿Nos habríamos llevado bien si hubiéramos sido compañeros en la universidad?|1|y
+¿Qué te habría gustado que te enseñaran en la escuela y nunca te enseñaron?|2|y
+¿Qué le dirías a quien eras el día que elegiste carrera?|2|yd
+¿Qué te dolió de tu época de colegio que casi nunca cuentas?|3|yd`,
+opi:`Si pudiéramos ver el futuro, casi nadie se atrevería a mirar|1|i
+La inmortalidad sería un castigo, no un premio|1|id
+Ganarse la lotería le arruinaría la vida a la mayoría|1|it
+Si todos pudiéramos leer mentes, no quedaría una sola amistad en pie|2|ia
+Quien dice que no cambiaría nada de su pasado está mintiendo|2|i
+Tener un plan a cinco años es una pérdida de tiempo|1|s
+«Persigue tus sueños» es un consejo que solo sirve si tienes dinero|2|st
+Después de los cuarenta ya es tarde para empezar de cero|2|sc
+La gente que no tiene grandes metas es más feliz|1|s
+Es mejor no contar tus planes hasta que estén cumplidos|1|s
+Quien cocina no debería lavar los platos jamás|1|l
+Contestar mensajes al instante es una mala costumbre|1|l
+Dormir con el celular en la habitación debería considerarse un vicio|2|l
+Las parejas duermen mejor en camas separadas|3|lr
+Ir al supermercado sin lista es tirar el dinero|1|lt
+El primer beso casi nunca es tan bueno como uno lo recuerda|2|zr
+Hacer el ridículo de joven es obligatorio para ser un adulto soportable|1|zp
+El primer sueldo hay que gastarlo, no ahorrarlo|1|zt
+Nadie se acuerda de tus papelones tanto como tú|1|zp
+Todo el mundo debería vivir solo al menos un año|1|z
+Las habichuelas con dulce están sobrevaloradas|1|qc
+Aquí la hora de una invitación es una sugerencia, y está bien así|2|qh
+El colmado de la esquina resuelve más que cualquier supermercado|1|q
+El dembow es tan patrimonio dominicano como el merengue y la bachata|2|qc
+El que se va del país pierde el derecho a criticarlo desde lejos|3|qc
+Una nota de voz de más de dos minutos es un pódcast que nadie pidió|1|wh
+En diez años nos dará vergüenza cuánto mirábamos el celular|1|w
+Nadie es en persona tan interesante como en su perfil|2|wc
+Las apps de citas han hecho más difícil enamorarse|2|wr
+Pedirle a una inteligencia artificial que te escriba una disculpa es hacer trampa|2|we
+Subir fotos de la pareja a cada rato es señal de inseguridad|3|wr
+La buena suerte es sobre todo preparación|1|b
+Se puede ser muy espiritual sin tener ninguna religión|1|b
+Todo el mundo es supersticioso, solo que algunos no lo admiten|1|b
+Cambiar de opinión es más admirable que mantenerse firme|2|bp
+El karma no existe: a mucha gente injusta le va muy bien|2|bc
+Nadie elige de verdad sus creencias: casi todas se heredan|3|bc
+Descansar también es ser productivo|1|u
+Nadie disfruta de verdad salir a correr|1|uh
+Presumir de dormir poco es de mal gusto|1|ut
+Hablamos demasiado de bienestar y nos cuidamos muy poco|2|u
+Todo el mundo debería ir a terapia al menos una vez|2|uc
+Hablar en público da más miedo que la muerte|1|o
+Todo el mundo finge más seguridad de la que tiene|2|o
+La gente que parece más segura suele ser la más insegura|2|op
+Compararse con otros a veces es sano|2|o
+El miedo a quedarse solo sostiene más parejas que el amor|3|or
+Las notas no dicen nada de lo inteligente que eres|2|y
+Los trabajos en equipo solo enseñan a odiar a la gente|1|yh
+A los dieciocho años nadie debería elegir carrera|2|y
+La escuela premia obedecer, no pensar|2|yc
+Quien fue muy popular en el colegio suele estancarse después|3|yc`,
+diez:`Si te ofrecieran un botón para reiniciar tu vida desde los 18, ¿qué tan tentado estarías?|2|id
+¿Qué tan bien te iría si mañana amanecieras siendo famoso?|1|i
+¿Cuánto durarías en un mundo sin internet?|1|ih
+Si tu vida fuera una serie, ¿qué nota le pondrías a la temporada actual?|2|i
+¿Qué tan cerca estás de la vida que imaginabas a los 18?|2|sd
+¿Qué tan claro tienes lo que quieres para los próximos cinco años?|1|s
+¿Cuánto miedo te da quedarte igual que hoy para siempre?|3|sd
+¿Qué tan dispuesto estarías a mudarte de país por una gran oportunidad?|1|sv
+¿Qué tan insoportable eres recién levantado?|1|lh
+¿Qué tan difícil sería convivir contigo?|2|lp
+¿Qué tanto dependes del celular para sobrevivir un día normal?|1|l
+¿Qué tan fijas son tus rutinas?|1|lp
+¿Qué tan desastroso fue tu primer día en tu primer trabajo?|1|zt
+¿Qué tanta vergüenza te da tu yo de los quince años?|1|zn
+¿Qué tan bien manejas un momento ridículo cuando te pasa?|1|zp
+¿Qué tan nervioso te pones la primera vez que haces algo delante de otros?|2|zp
+¿Qué tan bien bailas merengue, siendo honesto?|1|q
+¿Qué tan puntual eres, en horario dominicano?|1|qh
+¿Qué tanto te cambia el humor que tu equipo de pelota pierda?|1|q
+¿Qué tanto te ves viviendo aquí dentro de diez años?|3|qd
+¿Qué tanto pesa la opinión de tu familia en tus decisiones de adulto?|3|qf
+¿Qué tanto te incomoda una llamada sin aviso?|1|w
+¿Qué tanto confías en lo que te dice una inteligencia artificial?|1|w
+¿Qué tanta ansiedad te da salir de casa sin celular?|1|w
+¿Qué tan distinta es tu vida real de la que muestras en redes?|2|wd
+¿Qué tan supersticioso eres, de verdad?|1|b
+¿Qué tanto crees que las cosas pasan por algo?|1|b
+¿Qué tanto se parece lo que crees hoy a lo que creías a los quince años?|2|b
+¿Qué tan fiel eres a tus principios cuando te cuestan dinero?|3|be
+¿Qué tan bien dormiste esta semana?|1|u
+¿Qué tan mal paciente eres cuando te enfermas?|1|uh
+¿Qué tan fácil te resulta pedir ayuda cuando no estás bien?|3|ud
+¿Qué tan bien te llevas con el espejo últimamente?|3|u
+¿Qué tanto miedo te dan las alturas?|1|o
+¿Qué tan nervioso te pones al hablar en público?|1|o
+¿Qué tanto te importa lo que piensen de ti?|2|o
+¿Qué tanto miedo te da fracasar?|3|od
+¿Qué tan buen estudiante eras de verdad?|1|y
+¿Qué tanto usas hoy lo que estudiaste?|1|yt
+¿Qué tan feliz fuiste en el colegio?|2|y
+¿Qué tan seguro estás de que volverías a elegir la misma carrera?|2|y`,
+flag:`Tiene un plan detallado para el apocalipsis y un lugar reservado para ti|1|ih
+Dice que, si volviera a nacer, no cambiaría absolutamente nada|1|ip
+Confiesa que usaría la invisibilidad para revisar tu celular|3|ir
+Tiene su vida planeada año por año hasta la jubilación|1|sp
+No tiene ninguna meta y dice que está perfecto así|1|s
+Cada seis meses anuncia un proyecto de vida nuevo y abandona el anterior|2|s
+Tiene cientos de notificaciones sin leer y vive tranquilo|1|lh
+Dobla la ropa interior y ordena los calcetines por color|1|lp
+No tolera que nadie se siente en su cama con ropa de calle|2|l
+Cuenta sus peores papelones riéndose antes de que se los pregunten|1|zh
+Guarda la primera carta de amor que le escribieron|1|zr
+Jura que nunca ha hecho el ridículo en su vida|2|zp
+No se sienta a comer si no hay arroz|1|q
+Habla pestes del país, pero no deja que nadie de fuera lo critique|2|q
+Le manda dinero a su familia todos los meses aunque ande apretado|2|qt
+Contesta los mensajes en su cabeza y cree que ya los envió|1|wh
+Le saca foto a toda la comida antes de dejar que alguien la pruebe|1|wh
+Tiene un perfil secundario «solo para mirar»|2|w
+Tiene un amuleto y no sale de casa sin él|1|b
+Consulta el tarot antes de cualquier decisión importante|2|b
+Nunca ha cambiado de opinión en nada importante|2|bp
+Dice que todo lo que te pasa es porque tú lo atrajiste|2|b
+Se levanta a las cinco a entrenar y te lo cuenta todos los días|1|uh
+Cancela planes cuando necesita descansar y lo dice sin excusas|1|u
+No va al médico «porque no es para tanto»|2|u
+Opina sobre lo que comes sin que se lo pidas|2|u
+Nunca admite que algo le da miedo|2|o
+Te cuenta todas sus inseguridades en la primera cita|2|or
+Se ríe de tus miedos «para que se te quiten»|2|o
+Sigue hablando de sus notas de la universidad diez años después|1|y
+Todavía se junta cada año con sus amigos del colegio|1|ya
+Presume de que nunca estudió y aun así pasó todo|2|y`,
+dil:`Te ofrecen una pastilla que te hace feliz para siempre, pase lo que pase a tu alrededor. ¿La tomas?^Dejarías de sentir tristeza incluso cuando alguien querido te necesite triste a su lado.|2|id
+Puedes volver diez años atrás con todo lo que sabes hoy y rehacer tu vida. ¿Aceptas?^Las personas que conociste en estos diez años no te recordarán y quizá nunca vuelvas a cruzártelas.|3|id
+Te ofrecen el proyecto que siempre quisiste, pero exige mudarte lejos cinco años. ¿Te vas?^Alguien de tu familia va a necesitar que lo cuiden justo en esos años.|2|sf
+Puedes asegurar una vida cómoda y estable para siempre si renuncias hoy a tu sueño más grande. ¿Firmas?^Nunca sabrás si lo habrías logrado, y alguien que conoces sí lo va a intentar.|3|sd
+Tu compañero de casa deja sus platos sucios desde hace una semana. ¿Los lavas, se lo dices o los dejas sobre su cama?^Esta semana fue él quien pagó tu parte del alquiler.|2|le
+Te despiertas una hora tarde para algo importante. ¿Dices la verdad o inventas una excusa creíble?^Quien te espera llegó media hora antes para ayudarte.|1|le
+En tu primer día de trabajo rompes algo caro y nadie te vio. ¿Lo confiesas?^Ya culparon a la otra persona nueva, que no se defendió.|2|ze
+Tu amigo va a salir a dar un discurso con el pantalón roto atrás. Avisarle lo pondrá más nervioso. ¿Le dices?^El discurso se está grabando y lo verá toda su familia.|1|za
+Te ofrecen un buen trabajo fuera, con papeles y todo. Aceptarlo es dejar a tu gente aquí. ¿Te vas?^Tu abuela, que te crió, te pide que esperes hasta que ella falte.|3|qd
+En la cena del 24, un tío suelta una opinión política que te hierve la sangre. ¿Le respondes o te sirves más moro?^Es el tío que pagó la cena, y viene de un año difícil.|2|qf
+Descubres que la persona con la que chateas hace un mes usa una inteligencia artificial para escribirte. ¿Sigues hablando con ella?^Tú también la usaste un par de veces.|3|wr
+Una amiga sube fotos de una vida perfecta, pero sabes que la está pasando mal. ¿Le dices algo o respetas su versión?^Te pide que le comentes las fotos para que su ex las vea.|2|wa
+Un amigo va a invertir sus ahorros porque una vidente le dijo que era el momento. ¿Le dices lo que piensas o respetas su decisión?^El último consejo de esa vidente le salió muy bien.|2|ba
+Tu abuela, muy enferma, te pide que le prometas mantener una tradición familiar en la que no crees. ¿Se lo prometes?^Ella nunca va a saber si cumpliste.|3|bf
+Un amigo te cuenta que lleva semanas sin dormir por estrés y te pide que no se lo digas a nadie. ¿Guardas el secreto?^Su pareja te pregunta directamente si sabes qué le pasa.|2|ua
+Tienes por fin el chequeo que llevas un año posponiendo y tu jefe te pide quedarte justo ese día. ¿Vas o lo mueves otra vez?^De ese día depende un ascenso.|2|ut
+Te ofrecen el trabajo de tus sueños, pero incluye dar una charla mensual ante cientos de personas. ¿Lo aceptas?^La primera charla es la próxima semana y se transmite en vivo.|2|ot
+Existe una pastilla que borra para siempre tu mayor miedo. ¿La tomas?^También borra la prudencia que ese miedo te daba.|2|o
+En un trabajo en equipo, uno no hizo nada y el profesor pregunta si todos aportaron por igual. ¿Lo delatas?^Es tu mejor amigo y si reprueba pierde la beca.|2|ye
+Una semana después de aprobar tu tesis descubres que tiene un error grave. Nadie lo ha notado. ¿Avisas?^Corregirlo retrasaría un año tu título.|3|ye`,
+cuantos:`apretarían un botón que les da una fortuna pero les quita cinco años de vida|2|i
+aceptarían saber hoy la fecha exacta de su muerte|2|id
+se irían un año a vivir solos a otro país si alguien pagara todo|1|iv
+tienen una meta que nunca le han contado a nadie|2|s
+dejarían su trabajo mañana si tuvieran un año de ahorros|1|st
+creen que en diez años vivirán en otra ciudad|1|s
+pospusieron la alarma esta mañana|1|l
+duermen con el celular al alcance de la mano|1|l
+tienen ahora mismo ropa limpia sin guardar desde hace más de tres días|2|lh
+se gastaron su primer sueldo en menos de una semana|1|zt
+recuerdan el nombre completo de la persona de su primer beso|2|zr
+se han caído delante de alguien que les gustaba|1|zh
+saben jugar dominó de verdad, contando las fichas|1|q
+tienen un familiar cercano viviendo fuera del país|1|qf
+han pensado en serio en irse a vivir fuera|3|qd
+miran el celular antes de levantarse de la cama|1|w
+tienen una contraseña con su fecha de nacimiento o el nombre de una mascota|1|wh
+han tenido una cita con alguien que conocieron por una app|2|wr
+tienen un amuleto o un objeto de la suerte|1|b
+creen que hay algo después de la muerte|2|bd
+creen hoy algo distinto de lo que les enseñaron en casa|2|bf
+se despiertan antes de que suene la alarma|1|u
+han ido al médico en el último año solo para un chequeo|1|u
+han ido a terapia alguna vez|2|u
+le tienen pánico a las agujas|1|o
+han sentido que todos saben lo que hacen menos ellos|2|o
+han dejado pasar a alguien que les gustaba por miedo al rechazo|3|or
+tuvieron un apodo en el colegio que todavía alguien usa|1|yh
+fueron alguna vez a la oficina del director|1|y
+sintieron alguna vez que no encajaban en su colegio|3|yd`,
+frase:`Si fuera invisible por un día, lo primero que haría es…|2|ih
+Si pudiera aprobar una sola ley absurda, sería…|1|ih
+Si me dieran un año sabático pagado, a la segunda semana ya estaría…|1|i
+Antes de morir quiero poder decir que…|2|sd
+El plan que llevo años aplazando es…|1|s
+Mi jubilación perfecta incluye…|1|s
+Sé que el día va a salir mal cuando…|1|l
+La regla no escrita de mi casa es…|1|lf
+Lo que nadie debería saber de mis mañanas es…|3|l
+Mi primer día viviendo solo descubrí que…|1|z
+La primera vez que intenté cocinar para alguien terminó en…|1|zh
+El papelón que todavía me persigue empezó cuando…|3|z
+Uno sabe que es dominicano cuando…|1|qh
+Lo primero que hago cuando se va la luz es…|1|q
+La pregunta de mis tías que más temo en Navidad es…|2|qf
+La notificación que más miedo me da es…|1|wh
+Lo más raro que le he pedido a una inteligencia artificial es…|1|wh
+Si alguien viera mi galería de fotos descubriría que…|2|w
+La señal más absurda que he tomado en serio fue…|1|bh
+Algo en lo que creo y casi nadie más cree es…|1|b
+Si el karma existiera, a mí me tocaría…|2|bh
+Mi cuerpo me avisa que necesito parar cuando…|1|u
+Mi excusa favorita para no hacer ejercicio es…|1|uh
+Lo que nadie me enseñó sobre cuidarme es…|2|ud
+El miedo más ridículo que conozco es…|1|oh
+Me siento más inseguro cuando…|2|o
+Lo que casi nadie sabe que me da miedo es…|3|od
+Lo más inútil que me enseñaron en la escuela fue…|1|yh
+Lo que de verdad aprendí en la universidad fue…|2|y
+Lo que nunca le perdoné a un profesor fue…|3|y`,
+may:`¿A qué época viajaría la mayoría? :: La prehistoria // La Edad Media // Los años 80 // Cien años al futuro|1|i
+¿Qué haría casi cualquiera siendo invisible un día? :: Espiar conversaciones // Colarse donde no debe // Hacer bromas|1|ih
+¿Qué sueño comparte más gente? :: Viajar por el mundo // Tener casa propia // Vivir sin jefe // Retirarse joven|1|s
+¿Por qué se aplazan más los sueños? :: Falta de dinero // Miedo // Falta de tiempo // Pereza|1|s
+¿Qué tarea de la casa es la peor? :: Lavar platos // Limpiar el baño // Planchar // Sacar la basura|1|l
+¿Qué hace la mayoría al abrir los ojos? :: Mirar el celular // Posponer la alarma // Ir al baño // Mirar el techo|1|l
+¿Qué primera vez da más nervios? :: Primer beso // Primer día de trabajo // Primera vez manejando // Conocer a los suegros|1|z
+¿Qué papelón es peor? :: Equivocarte de nombre // Mancharte en una cita // Tarjeta rechazada // Reírte en un funeral|2|zh
+¿Qué se extraña más viviendo fuera? :: La comida // La familia // El desorden sabroso // El calor|1|qd
+¿Qué resuelve mejor el hambre de madrugada? :: Pica pollo // Yaroa // Chimi // Empanadas|1|q
+¿Quién es peor en un chat grupal? :: El que manda cadenas // El que solo reacciona // El que contesta todo con notas de voz // El que nunca dice nada|1|wa
+¿Qué da más ansiedad? :: Un «tenemos que hablar» // Un «escribiendo…» que aparece y desaparece // Una llamada perdida sin mensaje|1|w
+¿Qué superstición cumple más gente? :: Tocar madera // Cruzar los dedos // Soplar las velas con un deseo // Evitar las escaleras|1|b
+¿Qué pesa más en cómo le va a alguien en la vida? :: El esfuerzo // La suerte // De dónde viene // A quién conoce|2|bc
+¿Qué da más pereza? :: Sacar la cita médica // Ir al dentista // Empezar a hacer ejercicio // Acostarse temprano|1|u
+¿Qué descuida más la gente? :: El sueño // La comida // El movimiento // La cabeza|1|u
+¿Qué da más miedo? :: Hablar en público // Las alturas // Los insectos // El mar abierto|1|o
+¿Qué inseguridad es la más común? :: El cuerpo // El dinero // No ser interesante // Quedarse solo|2|o
+¿Quién es peor en un trabajo en grupo? :: El que desaparece // El que solo manda // El que entrega tarde|1|y
+¿Qué materia sirvió menos para la vida? :: Trigonometría // Química // Caligrafía // Educación física|1|yh`,
+sifuera:`un superpoder con letra pequeña|1|ih
+una época de la historia|1|i
+un plan de jubilación|1|sh
+un propósito de año nuevo|1|sh
+un cajón de la casa|1|lh
+una tarea de la casa|1|lp
+una primera vez|2|z
+un papelón|1|zh
+un plato dominicano|1|q
+un merengue, una bachata o un dembow|1|qh
+una contraseña|1|w
+una notificación|1|wh
+una superstición|1|b
+un amuleto de la suerte|1|b
+una forma de descansar|1|u
+un remedio casero|1|uh
+una fobia|1|oh
+una pesadilla recurrente|1|oh
+un útil escolar|1|yh
+un tipo de profesor|1|y`,
+abogado:`Si existiera la máquina del tiempo, lo más responsable sería no usarla jamás|1|i
+El mejor superpoder es no necesitar dormir, y volar está sobrevalorado|1|ih
+Rendirse a tiempo es más valiente que insistir|1|s
+Los propósitos de año nuevo deberían estar prohibidos|1|sh
+Posponer la alarma cinco veces es una forma de cuidarse|1|lh
+El desorden es señal de una mente brillante|2|lp
+Hacer el ridículo en público es bueno para la salud|1|zh
+El primer beso debería ensayarse con un profesional|3|zh
+El tapón es el mejor momento del día|1|qh
+Que se vaya la luz une a la familia|1|qf
+Dejar en visto es un acto de honestidad|1|wh
+Todos seríamos más felices con un teléfono que solo sirviera para llamar|1|w
+El horóscopo acierta más que el pronóstico del tiempo|1|bh
+La mala suerte es solo falta de organización|1|bh
+La siesta debería contar como ejercicio|1|uh
+El sofá es el mejor aparato del gimnasio|1|uh
+Tenerle miedo a todo es la forma más inteligente de vivir|1|oh
+Hacer el ridículo es lo mejor que te puede pasar|2|o
+Copiar en los exámenes es trabajo en equipo|1|yh
+El recreo era la clase más importante del día|1|y`,
+conf:`Lo que harías si supieras con certeza que nadie se va a enterar|3|ie
+La vida alternativa con la que más fantaseas|2|i
+El sueño que nunca le has contado a nadie porque suena ridículo|2|s
+Lo que más temes no haber hecho cuando seas viejo|3|sd
+La manía doméstica que no le has contado a nadie|2|l
+Lo más perezoso que has hecho para no levantarte del sofá|3|lh
+El papelón que nunca le has contado a nadie|3|z
+La primera gran mentira que dijiste en un trabajo|2|zt
+La mentira más grande que le dijiste a tu mamá para poder salir|2|qf
+Lo que de verdad piensas cuando alguien anuncia que se va del país|3|qd
+Lo más vergonzoso que has buscado en internet|2|wh
+La vez que stalkeaste a alguien mucho más de lo razonable|3|w
+Algo que haces «por si acaso» aunque digas que no crees en eso|1|b
+Un principio que predicas y no siempre cumples|3|be
+El hábito poco saludable que no piensas dejar|2|u
+La vez que más te descuidaste y nadie se enteró|3|u
+Un miedo que nunca le has contado a nadie|3|o
+Algo que dejaste de hacer por inseguridad y todavía te pesa|3|o
+La peor excusa que le diste a un profesor|1|yh
+Algo que hiciste en la universidad y que en tu casa nunca supieron|3|y`,
+dos:`decisiones que estuviste a punto de tomar y habrían cambiado tu vida|2|i
+cosas que has hecho creyendo que nadie se iba a enterar|3|i
+metas que te pusiste y cumpliste, o no|1|s
+planes que tienes para los próximos cinco años|1|s
+tus manías en casa|1|l
+tus mañanas|1|l
+tus primeros trabajos y tus errores de novato|1|zt
+momentos de tierra-trágame|1|zh
+tus navidades en familia|1|qf
+vainas que te han pasado en un carro público o en una guagua|1|qh
+metidas de pata en chats y redes|1|wh
+cosas que has hecho o comprado por internet|1|w
+coincidencias que te han pasado y no sabes explicar|1|b
+cosas en las que creías de niño|1|bn
+tus lesiones y accidentes tontos|1|uh
+tu rutina de las mañanas|1|u
+sustos que te has llevado|1|oh
+cosas que no te atreves a hacer|2|o
+tus años de universidad|1|y
+castigos y regaños que te ganaste en la escuela|2|yn`,
+rank:`quién aguantaría más tiempo guardando el secreto de que tiene superpoderes|1|ih
+quién cambiaría más si de un día para otro fuera millonario|2|it
+quién tiene más probabilidades de cumplir su sueño más loco|1|s
+quién habrá cambiado más cuando se vuelvan a ver en veinte años|2|s
+quién tarda más en salir de casa desde que dice «ya estoy listo»|1|lh
+quién sería el compañero de casa más difícil|3|lp
+quién tiene el papelón más legendario|1|zh
+quién fue el adolescente más intenso|2|zn
+quién aguantaría menos tiempo viviendo fuera sin comida dominicana|1|q
+quién sería el mejor dueño de colmado|1|qh
+quién tarda más en contestar un mensaje|1|w
+quién tiene la vida en redes más distinta de la real|3|w
+quién tiene más suerte sin hacer nada|1|b
+quién defendería sus principios aunque le costara caro|2|be
+quién se cuida mejor sin presumirlo|1|u
+quién aguanta peor un resfriado|1|uh
+quién aguantaría menos en una casa embrujada|1|oh
+quién disimula mejor cuando está nervioso|2|o
+quién habría sido el favorito de los profesores|1|y
+quién fue más fiestero en su época de estudiante|2|yv`,
+pred:`Si a {j} le dieran una máquina del tiempo, lo primero que haría sería…|1|i
+Si {j} tuviera un año libre y pagado, volvería convertido en…|1|i
+El sueño que {j} sí va a cumplir, aunque nadie lo crea, es…|1|s
+A los ochenta, {j} seguirá diciendo que algún día va a…|2|s
+Si revisáramos ahora la nevera de {j}, encontraríamos…|2|lh
+El día que {j} viva solo durante un año, su casa terminará…|3|l
+La próxima vez que {j} haga algo por primera vez, terminará…|1|zh
+El papelón por el que recordaremos siempre a {j} será…|3|zh
+Si {j} se fuera a vivir fuera, lo primero que extrañaría sería…|1|q
+El dicho que {j} les repetirá a sus hijos o sobrinos será…|1|qf
+La próxima foto que subirá {j} será de…|1|w
+Si {j} perdiera el celular una semana, lo primero que haría sería…|1|wh
+El próximo golpe de suerte de {j} será…|1|b
+En su próxima vida, {j} reencarnará en…|1|bh
+A los ochenta años, {j} seguirá…|1|u
+El propósito de año nuevo que {j} abandonará primero será…|1|uh
+Si aparece una araña en su cuarto, {j}…|1|oh
+El miedo que {j} va a vencer este año es…|2|o
+Si {j} fuera profesor, sería famoso por…|1|y
+Si {j} volviera a la universidad, estudiaría…|1|y`};
+for(const g in D12)D[g]+='\n'+D12[g];
 const CARDS=[],BY={};
 for(const g in D)D[g].split('\n').forEach((ln,k)=>{const[t,l,c,a,x5]=ln.split('|');const c0={id:g+k,g,l:+l,cats:[...c],a:+(a||0),e:x5||''};
  if(g==='pref')c0.o=t.split(' // ');else if(g==='may'){const[x,o]=t.split(' :: ');c0.x=x;c0.m=o.split(' // ')}else if(g==='escala'){const[x,o]=t.split(' :: ');c0.x=x;c0.sc=o}else{const[x,tw]=t.split('^');c0.x=x;if(tw)c0.tw=tw}
@@ -4488,6 +5270,16 @@ c_m:'<path d="M6 3v6a4 4 0 008 0V3M10 13v2.500a4.500 4.500 0 009 0V14"/><circle 
 c_f:'<path d="M3.500 11.500L12 4l8.500 7.500M6 10v10h12V10M10 20v-5.500h4V20"/>',
 c_n:'<ellipse cx="12" cy="9.500" rx="6" ry="6.500"/><path d="M12 16c0 2.200-2 2.200-2 5"/>',
 c_g:'<path d="M7 3v18M4.500 3v5a2.500 2.500 0 005 0V3M17 3c-2 1.500-3 4-3 7.500h3zM17 10.500V21"/>',
+c_i:'<circle cx="12" cy="12" r="9.500"/><path d="M9.500 9.500a2.500 2.500 0 114 2c-.900.700-1.500 1.200-1.500 2.500M12 17v.500"/>',
+c_s:'<path d="M12 3l2.600 5.600 6 .700-4.500 4.100 1.300 6-5.400-3.100-5.400 3.100 1.300-6L3.400 9.300l6-.700z"/>',
+c_l:'<path d="M5 9h11v5a5 5 0 01-5 5h-1a5 5 0 01-5-5zM16 11h1.500a2.500 2.500 0 010 5H16M8 3.500v2.500M12 3.500v2.500"/>',
+c_z:'<path d="M6 21V4M6 4h11l-2.500 4L17 12H6"/>',
+c_q:'<circle cx="12" cy="9" r="4"/><path d="M3 18.500c2-1.500 4-1.500 6 0s4 1.500 6 0 4-1.500 6 0M12 2v1.500M4 9h1.500M18.500 9H20"/>',
+c_w:'<rect x="7" y="2.500" width="10" height="19" rx="2.500"/><path d="M11 18h2"/>',
+c_b:'<path d="M12 3v6M12 15v6M3 12h6M15 12h6M6 6l3 3M15 15l3 3M18 6l-3 3M9 15l-3 3"/>',
+c_u:'<path d="M2.500 12H7l2-5 4 10 2-5h6.500"/>',
+c_o:'<path d="M6 21V10a6 6 0 0112 0v11l-3-2-3 2-3-2z"/><path d="M10 10.500v.500M14 10.500v.500"/>',
+c_y:'<path d="M2.500 9L12 4.500 21.500 9 12 13.500zM6.500 11v4.500c1.500 1.500 3.500 2 5.500 2s4-.500 5.500-2V11M21.500 9v5"/>',
 c_v:'<path d="M2.500 12.500L21.500 4l-6.500 17-3.500-7z"/><path d="M11.500 14l10-10"/>',
 play:'<path d="M7 4.500v15l12.500-7.500z" fill="currentColor"/>',
 wifi:'<path d="M2 9a15 15 0 0120 0M5.500 12.700a10 10 0 0113 0M9 16.200a5 5 0 016 0M12 19.500v.01"/>',
@@ -4522,7 +5314,7 @@ const ico=k=>sv(IC[k]||'');
 const flame=sv(IC.c_x);
 /* nombres cortos para las fichas */
 const SN={prob:'Más probable',nunca:'Yo nunca',pref:'¿Qué prefieres?',inc:'Incómodas',dil:'Dilema moral',dos:'2 verdades, 1 mentira',flag:'Red o green flag',diez:'Del 1 al 10',opi:'Opiniones',perd:'¿Lo perdonas?',conoce:'¿Me conoces?',rank:'El ranking',conf:'Confesiones',cuantos:'¿Cuántos de aquí?',frase:'Termina la frase',may:'Mayoría',hist:'Historias',escala:'La escala',titular:'El titular',abogado:'Abogado del diablo',cuento:'Dobla el cuento',sifuera:'Si fueras…',pred:'Predicciones',reto:'Retos',duo:'Para dos'};
-let stab=0,htab=0;
+let stab=0,htab=0,tgrp=0;
 /* modos de partida: mezclas ya armadas */
 const MODES=[
  {k:'hielo',n:'Romper el hielo',d:'Suave y rápido para empezar',ic:'ice',c:'#ffd27a',g:['prob','nunca','pref','flag','diez','may','sifuera','opi'],lv:[1,2]},
@@ -4566,7 +5358,10 @@ function setup(){const c=S.cfg,all0=eligible(c).length,n=eligible(c,seenEx()).le
   <div class="row">${S.players.map((p,k)=>`<button class="chip on" data-a="delp" data-v="${k}" aria-label="Quitar a ${esc(p)}">${esc(p)} <i>✕</i></button>`).join('')||'<span class="note">Escribe un nombre y toca +. Online, cada móvil que entra se suma solo.</span>'}</div></div>`,
   ()=>`<div class="ggrid">${gl.map(g=>`<button class="gt ${c.games[g]?'':'off'}" style="--gc:${G[g].c}" data-a="game" data-v="${g}" aria-pressed="${!!c.games[g]}" aria-label="${G[g].n}">${ico(g)}<b>${SN[g]}</b></button>`).join('')}</div>
   <div class="seg"><button class="chip" data-a="allg" data-v="1">Todos</button><button class="chip" data-a="allg" data-v="">Ninguno</button></div>`,
-  ()=>`<div class="sec"><span class="lbl">Temas</span><div class="ggrid tg">${cl.map(k=>`<button class="gt th ${c.cats[k]?'':'off'}" data-a="cat" data-v="${k}" aria-pressed="${!!c.cats[k]}">${ico('c_'+k)}<b>${CAT[k]}</b></button>`).join('')}</div></div>${lvAd()}`,
+  ()=>{const gr=TG.map(([n,ks])=>[n,[...ks].filter(k=>cl.includes(k))]),cur=gr[tgrp][1],full=cur.every(k=>c.cats[k]);
+   return `<div class="sec"><span class="lbl lblr">Temas<button data-a="tall">${full?'Quitar':'Marcar'} todos los de ${gr[tgrp][0].toLowerCase()}</button></span>
+   <div class="tgs" role="tablist">${gr.map(([n,ks],i)=>`<button class="${i===tgrp?'on':''}" role="tab" aria-selected="${i===tgrp}" data-a="tgrp" data-v="${i}">${n}<small>${ks.filter(k=>c.cats[k]).length}/${ks.length}</small></button>`).join('')}</div>
+   <div class="ggrid tg">${cur.map(k=>`<button class="gt th ${c.cats[k]?'':'off'}" data-a="cat" data-v="${k}" aria-pressed="${!!c.cats[k]}">${ico('c_'+k)}<b>${CAT[k]}</b></button>`).join('')}</div></div>${lvAd()}`},
   ()=>`<div class="sec"><span class="lbl">Orden de las tarjetas</span><div class="seg">${chip('mode','noche',c.mode==='noche','Ritmo de noche')}${chip('mode','mix',c.mode==='mix','Mezclado')}${chip('mode','prog',c.mode==='prog','De suave a intenso')}</div>${c.mode==='noche'?'<p class="note">Empieza con votos rápidos, reparte los juegos de escribir por el medio y deja lo intenso para el final.</p>':''}</div>
   <div class="sec"><span class="lbl">Duración</span><div class="seg">${[15,30,50,0].map(v=>chip('count',v,c.count===v,v?v+' tarjetas':'Hasta agotar')).join('')}</div></div>
   <div class="sec"><span class="lbl">Repetidas</span><div class="seg">${chip('norep',1,c.noRep!==false,'No repetir las ya vistas')}${S.seen.length?`<button class="chip" data-a="forget">Olvidar las ${S.seen.length} vistas</button>`:''}</div>
@@ -4674,7 +5469,7 @@ const A={
  pareja(){if(S.cfg.preset==='guardia')S.cfg.cats=defCats();S.cfg.preset='';S.cfg.games=all(G);S.cfg.duo=true;stab=0;view='setup'},
  addp:addPlayer,delp(v){S.players.splice(+v,1)},
  ui(v){S.ui[v]=!S.ui[v];if(v==='med'&&!S.ui.med){S.cfg.cats.m=false;if(S.cfg.preset==='guardia'){S.cfg.cats=defCats();S.cfg.preset=''}}},mode(v){S.cfg.mode=v},game(v){S.cfg.games[v]=!S.cfg.games[v];S.cfg.preset=''},allg(v){for(const g in G)S.cfg.games[g]=!!v;S.cfg.preset=''},
- cat(v){S.cfg.cats[v]=!S.cfg.cats[v]},anon(){S.cfg.anon=!S.cfg.anon;dir='x'},lv(v){S.cfg.lv[v]=!S.cfg.lv[v]},adult(v){S.cfg.adult=+v},
+ cat(v){S.cfg.cats[v]=!S.cfg.cats[v]},tgrp(v){tgrp=+v;dir='x'},tall(){const ks=[...TG[tgrp][1]].filter(k=>k!=='m'||S.ui.med),on=!ks.every(k=>S.cfg.cats[k]);ks.forEach(k=>S.cfg.cats[k]=on)},anon(){S.cfg.anon=!S.cfg.anon;dir='x'},lv(v){S.cfg.lv[v]=!S.cfg.lv[v]},adult(v){S.cfg.adult=+v},
  start(){startGame(pick(S.cfg,seenEx(),S.cfg.count))},
  norep(){S.cfg.noRep=S.cfg.noRep===false},forget(){S.seen=[]},
  again(){const used=S.ses.deck.map(e=>e.i).concat(S.ses.skip,seenEx());let cs=pick(S.cfg,used,S.cfg.count);if(!cs.length)cs=pick(S.cfg,[],S.cfg.count);if(cs.length)startGame(cs);else view='setup'},
