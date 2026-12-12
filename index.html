@@ -347,6 +347,7 @@ html.tv .tvl .btn{white-space:nowrap;flex:none}
 .cbtn .i{width:17px;height:17px;vertical-align:-3px;margin-right:6px}
 .vgrid.n3{grid-template-columns:repeat(3,1fr);gap:6px}.vgrid.n3 .vb{min-height:38px;font-size:.85rem;padding:0 4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ctl.gm{grid-template-columns:54px 1fr;align-items:center}.ctl.gm span{color:var(--mute);font-size:.95rem;text-align:center;padding-right:54px}
+@media (max-height:700px){.ggrid.tg{grid-auto-rows:29px;gap:4px}.ggrid.tg .gt{padding-top:0;padding-bottom:0}.ggrid.tg .gt b{line-height:1}}
 </style>
 
 <script>
@@ -1984,7 +1985,7 @@ return toUTF8Array(s);
 </script>
 <script>
 const LV=['','Romper el hielo','En confianza','Sin filtro','Caos'];
-const CAT={h:'Humor',p:'Personalidad',r:'Relaciones',x:'Picante',e:'Ética y moral',a:'Amistad',c:'Polémica',d:'Profundas',t:'Trabajo y dinero',f:'Familia',n:'Infancia y nostalgia',v:'Viajes y fiesta',m:'Residencia'};
+const CAT={h:'Humor',p:'Personalidad',r:'Relaciones',x:'Picante',e:'Ética y moral',a:'Amistad',c:'Polémica',d:'Profundas',t:'Trabajo y dinero',f:'Familia',n:'Infancia y nostalgia',v:'Viajes y fiesta',g:'Gustos',m:'Residencia'};
 const AD=['Sin +18','Sugerente','Explícito'];
 const G={
 prob:{n:'¿Quién es más probable que…?',c:'#ff6b5e',i:'A la cuenta de tres, todos señalan. Quien reciba más dedos explica por qué se lo ganó.'},
@@ -3963,11 +3964,11 @@ quién tiene más probabilidades de tener comida escondida|1|m`
 };
 for(const g in D8)D[g]+='\n'+D8[g];
 const D9={duo:`¿Qué haces un domingo sin ningún plan?|1|p||ks
-¿Cuál es tu comida de consuelo?|1|h||ks
-¿Qué canción cantas aunque te dé vergüenza?|1|h||ks
+¿Cuál es tu comida de consuelo?|1|hg||ks
+¿Qué canción cantas aunque te dé vergüenza?|1|hg||ks
 ¿Qué te hace reír sin falta?|1|h||ks
 ¿Playa, montaña o ciudad, y por qué?|1|v||ks
-¿Qué viaje te cambió algo por dentro?|2|v||ks
+¿Qué viaje te cambió algo por dentro?|2|vg||ks
 ¿Qué querías ser de niño?|1|n||ks
 ¿Cuál es el mejor regalo que te han hecho?|1|p||ks
 ¿Qué es lo primero que notas en una persona?|1|p||ks
@@ -3979,7 +3980,7 @@ const D9={duo:`¿Qué haces un domingo sin ningún plan?|1|p||ks
 ¿Qué cosa pequeña te alegra el día?|1|p||ks
 ¿En qué eres mucho mejor de lo que parece?|1|p||ks
 ¿En qué eres un desastre y ya lo aceptaste?|1|hp||ks
-¿Qué serie o película has visto demasiadas veces?|1|h||ks
+¿Qué serie o película has visto demasiadas veces?|1|hg||ks
 ¿Cómo es tu familia en una frase?|2|f||ks
 ¿Quién es la persona que mejor te conoce?|2|a||ks
 ¿Qué dirían tus amigos que es lo mejor de ti?|1|a||ks
@@ -4008,8 +4009,8 @@ const D9={duo:`¿Qué haces un domingo sin ningún plan?|1|p||ks
 ¿Qué te ha sorprendido de mí hasta ahora?|2|r||k
 ¿Qué haríamos en una segunda cita?|2|r||k
 ¿Eres más de planear o de improvisar?|1|p||ks
-¿Qué es lo más raro que hay en tu nevera ahora mismo?|1|h||ks
-¿Cuál es tu placer culposo?|1|h||ks
+¿Qué es lo más raro que hay en tu nevera ahora mismo?|1|hg||ks
+¿Cuál es tu placer culposo?|1|hg||ks
 ¿En qué momento supiste que esto iba en serio?|2|r||h
 ¿Qué recuerdas de nuestra primera cita que yo seguro olvidé?|1|r||h
 ¿Qué foto nuestra es tu favorita?|1|r||h
@@ -4090,18 +4091,18 @@ Pídele perdón por algo pequeño que nunca aclaraste|3|rd||2h`};
 D.duo+='\n'+D9.duo;
 const D10={duo:`¿Cuál es tu trabajo soñado y por qué?|1|t||ks
 ¿Dónde vivirías: pueblo pequeño, ciudad pequeña o ciudad grande?|1|v||ks
-¿Perros, gatos o ninguno?|1|h||ks
+¿Perros, gatos o ninguno?|1|hg||ks
 ¿Cómo sería tu casa ideal?|1|p||ks
 ¿Qué harías si te ganaras la lotería mañana?|1|t||ks
 ¿Cuál es tu recuerdo más feliz de la infancia?|1|n||ks
 ¿Quién fue tu mejor amigo de niño y qué fue de él?|2|an||ks
 ¿Qué materia se te daba mejor en el colegio y cuál peor?|1|n||ks
-¿Qué música ponías a todo volumen de adolescente?|1|n||ks
-¿Cuál es tu película favorita de todos los tiempos?|1|h||ks
-¿Qué libro, serie o canción te marcó?|1|p||ks
-¿Dulce o salado?|1|h||ks
-¿Qué comida no probarías ni por dinero?|1|h||ks
-¿Cocinas, pides o sobrevives?|1|h||ks
+¿Qué música ponías a todo volumen de adolescente?|1|ng||ks
+¿Cuál es tu película favorita de todos los tiempos?|1|hg||ks
+¿Qué libro, serie o canción te marcó?|1|pg||ks
+¿Dulce o salado?|1|hg||ks
+¿Qué comida no probarías ni por dinero?|1|hg||ks
+¿Cocinas, pides o sobrevives?|1|hg||ks
 ¿Cómo es tu día perfecto, de la mañana a la noche?|1|p||ks
 ¿Qué haces para desconectar después de un mal día?|1|p||ks
 ¿Eres de pocos amigos íntimos o de muchos conocidos?|1|a||ks
@@ -4120,8 +4121,8 @@ const D10={duo:`¿Cuál es tu trabajo soñado y por qué?|1|t||ks
 ¿A quién de tu familia te pareces más?|1|f||ks
 ¿Qué talento oculto tienes?|1|h||ks
 ¿Qué deporte o actividad te gustaría probar?|1|v||ks
-¿Cuál ha sido tu mejor viaje?|1|v||ks
-¿Mochila y aventura u hotel con todo incluido?|1|v||ks
+¿Cuál ha sido tu mejor viaje?|1|vg||ks
+¿Mochila y aventura u hotel con todo incluido?|1|vg||ks
 ¿Qué idioma te gustaría hablar?|1|p||ks
 ¿Qué harías si no tuvieras miedo?|3|d||ks
 ¿Qué manía tuya debería saber quien viva contigo?|2|hp||ks
@@ -4153,7 +4154,7 @@ const D10={duo:`¿Cuál es tu trabajo soñado y por qué?|1|t||ks
 ¿Qué te hace sentir seguro conmigo?|3|rd||s
 ¿Qué ritmo te gustaría que llevara esto?|3|r||s
 ¿Qué te da ilusión de lo que viene?|2|r||s
-¿Qué viaje corto haríamos el próximo mes?|1|v||s
+¿Qué viaje corto haríamos el próximo mes?|1|vg||s
 ¿Qué quieres que conozca de tu mundo?|2|r||s
 ¿Qué canción ya te recuerda a mí?|1|r||s
 ¿Qué es lo más gracioso que nos ha pasado?|1|hr||s
@@ -4257,6 +4258,121 @@ Cuenta la fantasía más atrevida que te animes a decir en voz alta|4|x|2
 Deja que la mesa te pregunte lo que quiera durante un minuto: solo puedes pasar una vez|4|d
 Di la verdad más incómoda que piensas sobre ti mismo|4|d`;
 D.reto+='\n'+D9.reto+'\n'+D10.reto;
+const D11={duo:`¿Cuál es tu comida favorita, la de verdad?|1|g||ks
+¿Comida rápida o comida hecha en casa?|1|g||ks
+¿Qué comes casi todas las semanas sin cansarte?|1|g||ks
+¿Qué tipo de cocina te gusta más: criolla, italiana, asiática u otra?|1|g||ks
+¿Qué plato te recuerda a tu casa?|1|gn||ks
+¿Qué sabes cocinar que te queda bien de verdad?|1|g||ks
+¿Cuál es tu desayuno ideal?|1|g||ks
+¿Qué pides siempre en tu sitio de confianza?|1|g||ks
+¿Café, té, jugo o nada?|1|g||ks
+¿Qué postre no perdonas?|1|g||ks
+¿Qué comida le gusta a todo el mundo y a ti no?|1|g||ks
+¿Qué es lo más raro que has comido y te gustó?|1|g||ks
+¿Picante: sí, poco o jamás?|1|g||ks
+¿Qué antojo te da a medianoche?|1|g||ks
+¿Con qué plato intentarías impresionar a alguien?|2|g||ks
+Háblame de un libro que te haya impactado|2|gd||ks
+¿Qué obra —libro, película o canción— te cambió la forma de ver algo?|2|gd||ks
+¿Qué libro has regalado o regalarías?|1|g||ks
+¿Qué leías o veías de niño una y otra vez?|1|gn||ks
+¿Qué película te hace llorar aunque la hayas visto diez veces?|2|g||ks
+¿Qué personaje de ficción sientes que eres tú?|1|gp||ks
+¿Qué canción pondrías para explicarle a alguien quién eres?|2|gp||ks
+¿Qué artista o banda has seguido toda la vida?|1|g||ks
+¿Qué disco o lista de canciones tienes gastada?|1|g||ks
+¿Qué serie le recomiendas a todo el mundo?|1|g||ks
+¿Qué película famosa no has visto y no piensas ver?|1|gh||ks
+¿Museo, concierto, cine o teatro?|1|g||ks
+¿Qué género de música o de cine no soportas?|1|g||ks
+¿Qué gusto de nicho dirías que tienes?|1|g||ks
+¿De qué tema raro sabes demasiado?|1|gh||ks
+¿Qué coleccionas o coleccionarías?|1|g||ks
+¿Qué canal, pódcast o cuenta sigues que casi nadie conoce?|1|g||ks
+¿Qué pasatiempo tuviste con mucha intensidad y dejaste?|1|g||ks
+¿Qué cosa te gusta que no encaja con tu imagen?|2|gp||ks
+¿Qué te gusta hacer a solas?|2|gp||ks
+¿Qué pequeño lujo no negocias?|1|g||ks
+¿Qué olor te encanta?|1|g||ks
+¿Cuál es tu clima o tu época del año favorita?|1|g||ks
+¿Qué juego —de mesa, de cartas o videojuego— te vuelve competitivo?|1|gh||ks
+¿Qué ritual tienes para empezar o cerrar el día?|2|gp||ks
+¿Qué prenda usarías todos los días si pudieras?|1|g||ks
+¿Qué sonido te relaja?|1|g||ks
+¿Tienes algún sueño en cuanto a viajes?|1|gv||ks
+¿A qué lugar volverías una y otra vez?|1|gv||ks
+¿Qué buscas en un viaje: comer, caminar, descansar o perderte?|1|gv||ks
+¿Qué ciudad sientes que es «tu» ciudad?|2|gv||ks
+¿Viaje planificado al minuto o improvisado?|1|gv||ks
+¿Qué es lo primero que haces al llegar a un lugar nuevo?|1|gv||ks
+¿Qué viaje de tu infancia recuerdas mejor?|1|gvn||ks
+¿Cómo viajas mejor: solo, en pareja o en grupo?|1|gv||ks
+¿Qué paisaje te deja sin palabras?|1|gv||ks
+¿Cuál es tu plan favorito para un viernes en la noche?|1|g||ks
+¿Qué harías un día entero si no tuvieras que rendirle cuentas a nadie?|2|gp||ks
+¿Qué regalo te hace feliz aunque sea pequeño?|1|gr||ks
+¿Cuál es tu rincón favorito de tu ciudad?|1|g||ks`,
+conoce:`¿Cuál es tu comida favorita?|1|g
+¿Cuál es tu comida de confort?|1|g
+¿Comida rápida o comida hecha en casa?|1|g
+¿Qué tipo de cocina prefieres?|1|g
+¿Qué pides siempre en tu restaurante de confianza?|1|g
+¿Qué fruta te gusta más?|1|g
+¿Qué comida no soportas?|1|g
+¿Cuál es tu bebida de siempre?|1|g
+¿Qué desayunas un día normal?|1|g
+¿Qué no puede faltar en tu nevera?|1|g
+¿Cuál es tu película favorita?|1|g
+¿Qué libro te marcó?|2|g
+¿Qué canción pones cuando estás de buen humor?|1|g
+¿Qué artista irías a ver sin pensarlo?|1|g
+¿Qué serie has visto más de una vez?|1|g
+¿Qué género de música no soportas?|1|g
+¿Qué gusto de nicho tienes?|1|g
+¿De qué tema podrías dar una charla sin prepararte?|1|g
+¿Qué pasatiempo te gustaría retomar?|1|g
+¿Cuál es tu viaje soñado?|1|gv
+¿Qué país te gustaría conocer primero?|1|gv
+¿A qué lugar volverías mañana mismo?|1|gv
+¿Cuál es tu época del año favorita?|1|g
+¿Cuál es tu olor favorito?|1|g
+¿Qué pequeño lujo no negocias?|1|g
+¿Cuál es tu plan ideal de viernes en la noche?|1|g
+¿Qué comprarías primero si te sobrara el dinero?|1|gt`,
+pref:`Comida rápida // Comida hecha en casa|1|g
+Cocinar // Fregar|1|g
+Desayuno enorme // Cena enorme|1|g
+Solo dulce durante un año // Solo salado durante un año|1|g
+Un restaurante nuevo cada semana // Tu sitio de siempre para siempre|1|g
+Leer el libro primero // Ver la película primero|1|g
+Concierto en primera fila // Buen sonido en casa|1|g
+Ver una serie de un tirón // Un capítulo por semana|1|g
+Un viaje corto cada mes // Un gran viaje al año|1|gv
+Hotel cómodo // Casa de alguien del lugar|1|gv
+Conocer muchos lugares un poco // Un solo lugar a fondo|1|gv
+Ventana // Pasillo|1|gv
+Café // Té|1|g
+Música mientras trabajas // Silencio total|1|g
+Cine con palomitas // Sofá con manta|1|g
+Cocinar para muchos // Que cocinen para ti|1|g`,
+diez:`¿Qué tan importante es la comida en tu vida?|1|g
+¿Qué tan aventurero eres comiendo?|1|g
+¿Qué tanto planeas tus viajes?|1|gv
+¿Qué tan bien cocinas? El grupo corrige el número.|1|g
+¿Qué tan raro es tu gusto musical?|1|g`,
+opi:`El desayuno salado es mejor que el dulce|1|g
+Los libros casi siempre son mejores que sus películas|1|g
+Viajar está sobrevalorado|2|gv
+Comer solo en un restaurante es un placer|1|g
+La comida recalentada sabe mejor|1|g
+La pizza fría del día siguiente es mejor que recién hecha|1|g`,
+sifuera:`un plato de comida|1|g
+un género de música|1|g
+un destino de viaje|1|gv
+un libro|1|g
+un restaurante|1|g`};
+for(const g in D11)D[g]+='\n'+D11[g];
 const CARDS=[],BY={};
 for(const g in D)D[g].split('\n').forEach((ln,k)=>{const[t,l,c,a,x5]=ln.split('|');const c0={id:g+k,g,l:+l,cats:[...c],a:+(a||0),e:x5||''};
  if(g==='pref')c0.o=t.split(' // ');else if(g==='may'){const[x,o]=t.split(' :: ');c0.x=x;c0.m=o.split(' // ')}else if(g==='escala'){const[x,o]=t.split(' :: ');c0.x=x;c0.sc=o}else{const[x,tw]=t.split('^');c0.x=x;if(tw)c0.tw=tw}
@@ -4371,6 +4487,7 @@ c_t:'<path d="M3 8h18v11.500H3zM9 8V4.500h6V8M3 13h18"/>',
 c_m:'<path d="M6 3v6a4 4 0 008 0V3M10 13v2.500a4.500 4.500 0 009 0V14"/><circle cx="19" cy="12" r="2"/>',
 c_f:'<path d="M3.500 11.500L12 4l8.500 7.500M6 10v10h12V10M10 20v-5.500h4V20"/>',
 c_n:'<ellipse cx="12" cy="9.500" rx="6" ry="6.500"/><path d="M12 16c0 2.200-2 2.200-2 5"/>',
+c_g:'<path d="M7 3v18M4.500 3v5a2.500 2.500 0 005 0V3M17 3c-2 1.500-3 4-3 7.500h3zM17 10.500V21"/>',
 c_v:'<path d="M2.500 12.500L21.500 4l-6.500 17-3.500-7z"/><path d="M11.500 14l10-10"/>',
 play:'<path d="M7 4.500v15l12.500-7.500z" fill="currentColor"/>',
 wifi:'<path d="M2 9a15 15 0 0120 0M5.500 12.700a10 10 0 0113 0M9 16.200a5 5 0 016 0M12 19.500v.01"/>',
