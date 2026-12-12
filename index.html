@@ -5442,6 +5442,8 @@ function render(){document.body.classList&&document.body.classList.toggle('light
  /* al redibujar la misma pantalla (llega un jugador, un voto…) se conserva el desplazamiento, el foco y lo escrito */
  const keep={y:window.scrollY||0,cb:cb&&cb.scrollTop,ck:card&&card.dataset.k,sh:sh&&sh.scrollTop,sk:nsheet||sheet,f:ae&&ae.id,sc:q('.scroll')&&q('.scroll').scrollTop,st:stab};
  if(document.querySelectorAll)document.querySelectorAll('input[id]').forEach(i=>ins[i.id]=[i.value,i.selectionStart,i.selectionEnd]);
+ /* misma tarjeta que ya estaba en pantalla: no repetir la animación de entrada */
+ if(v==='play'&&v===lastView&&card&&card.dataset.k===curKey())dir='x';
  if($.classList)$.classList.toggle('fresh',v!==lastView);
  $.innerHTML=netbar()+({home,setup,play,favs,lobby})[view]()+netSheet();
  if(v!==lastView){if(v!=='play')window.scrollTo&&window.scrollTo(0,0)}
