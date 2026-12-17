@@ -1,7 +1,7 @@
 {
   "name": "SIN FILTRO",
   "short_name": "Sin Filtro",
-  "description": "25 juegos de cartas para decirlo todo. Para grupos y parejas, con salas online.",
+  "description": "Juego de cartas para decirlo todo: 25 juegos y más de 3.000 tarjetas para grupos y parejas, con salas online.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -27,6 +27,67 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
+    }
+  ],
+  "id": "./",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "categories": [
+    "games",
+    "entertainment",
+    "social"
+  ],
+  "dir": "ltr",
+  "prefer_related_applications": false,
+  "shortcuts": [
+    {
+      "name": "Sala online",
+      "short_name": "Online",
+      "url": "./?go=online",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Modo pareja",
+      "short_name": "Pareja",
+      "url": "./?go=pareja",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "icons/shot-1.png",
+      "sizes": "780x1520",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Portada con los modos de partida"
+    },
+    {
+      "src": "icons/shot-2.png",
+      "sizes": "780x1520",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Una tarjeta en juego"
+    },
+    {
+      "src": "icons/shot-3.png",
+      "sizes": "780x1520",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Elegir los temas"
     }
   ]
 }

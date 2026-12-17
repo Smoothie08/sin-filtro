@@ -2,7 +2,8 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
 <title>SIN FILTRO</title>
 <meta name="theme-color" content="#14111a">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -170,7 +171,7 @@ body.light{--edge:#c4b9a6;--hotd:#a51f33}
 html,body{overflow:hidden;overscroll-behavior:none}
 body{background:radial-gradient(110% 55% at 100% 0,color-mix(in srgb,#8b5cff 22%,transparent),transparent 62%),radial-gradient(90% 45% at 0 100%,color-mix(in srgb,var(--hot) 20%,transparent),transparent 62%),var(--ink);user-select:none;-webkit-user-select:none}
 input{user-select:text;-webkit-user-select:text}
-#app{height:100vh;height:100dvh;min-height:0;overflow:hidden;gap:12px;padding:14px 16px calc(14px + env(safe-area-inset-bottom))}
+#app{height:100vh;height:100dvh;min-height:0;overflow:hidden;gap:12px;padding:calc(14px + env(safe-area-inset-top)) 16px calc(14px + env(safe-area-inset-bottom))}
 .i{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .ic .i{width:22px;height:22px}
 .hero{padding-top:0;display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
@@ -311,7 +312,7 @@ body.light .endh .i{color:#c98a00}
 .gt b{hyphens:auto;overflow-wrap:anywhere}
 @media (max-width:380px){.gt .i{width:17px;height:17px}.gt{gap:5px;padding:4px 5px}.gt b{font-size:.7rem}}
 @media (max-height:700px){:root{--qs:.84}.ggrid{grid-auto-rows:minmax(29px,60px);gap:5px}.ggrid.tg{grid-auto-rows:36px}.chip.colc{min-height:46px}.seg .chip{min-height:38px}.pane{gap:9px}.sec{gap:6px}.opt{padding:9px 12px;font-size:1rem}.cbody{padding:14px 16px 12px;gap:10px}.how{font-size:.8rem;padding-top:8px}.sheet>div{gap:10px;padding-top:14px}.sheet .note{display:none}.band{padding:8px 14px}.tab{padding:5px 2px 4px}.top h2{font-size:1.5rem}.cbody{gap:8px}.ic{width:40px;height:40px}}
-@media (max-height:620px){#app{gap:8px;padding-top:10px}.btn.xl{min-height:54px;font-size:1.5rem}.tag{display:none}.btn.col{min-height:50px}}
+@media (max-height:620px){#app{gap:8px;padding-top:calc(10px + env(safe-area-inset-top))}.btn.xl{min-height:54px;font-size:1.5rem}.tag{display:none}.btn.col{min-height:50px}}
 .mm{display:flex;gap:8px;justify-content:center;margin:-4px 0 -2px}
 .mm button{display:flex;align-items:center;gap:5px;min-height:30px;padding:0 12px;border-radius:999px;border:1px solid var(--line);color:var(--mute);font-size:.78rem;font-weight:700}
 .mm button:active{background:var(--panel);color:var(--text)}
@@ -5495,6 +5496,7 @@ const A={
  unfav(v){S.favs=S.favs.filter(i=>i!==v)},
  twist(){twist=true;dir='x'},count(v){if(v===undefined){netCount();return 1}S.cfg.count=+v},
  sheet(){sheet=true;dir='x'},sheetbg(){},apply(){sheet=false;if(!guest())retail();dir='x'},
+ install(){const p=DIP;if(!p)return;DIP=null;try{p.prompt();p.userChoice.then(c=>{if(c&&c.outcome==='accepted')INST=true;dir='x';render()}).catch(()=>{})}catch(e){}},
  online(){nsheet='online';dir='x'},room(){nsheet=NET?'room':'online';dir='x'},nclose(){nsheet=null;dir='x'},
  host(){jn=document.getElementById('jname').value.trim();if(!jn){joinErr='Escribe tu nombre para poder votar.';return}joinErr='';
   try{localStorage.setItem(KEY+'-name',jn)}catch(e){}if(!S.players.includes(jn)&&S.players.length<16)S.players.push(jn);joinTurns(jn);netHost(makeCode(),jn);nsheet='room';dir='x'},
@@ -5960,6 +5962,7 @@ function lobby(){const st=NET?NET.st:'off';
 function netSheet(){if(!nsheet)return '';const x=`<button class="ic" data-a="nclose" aria-label="Cerrar">${I.x}</button>`;let b;
  if(nsheet==='opts')b=`<div class="top"><h2>Ajustes</h2>${x}</div>${prefs()}
   <div class="sec"><span class="lbl">Barajas extra</span><div class="seg">${chip('ui','med',S.ui.med,ico('c_m')+'Residencia médica')}</div><p class="note">${S.ui.med?'Activada: en la portada aparece el modo «Guardia» y en Temas, «Residencia».':'Añade '+CARDS.filter(c=>c.cats.includes('m')).length+' tarjetas de hospital para jugar entre residentes.'}</p></div>
+  ${instSec()}
   <p class="note">${CARDS.length} tarjetas originales en ${Object.keys(G).length} juegos. Todo se guarda solo en este dispositivo. El modo online solo envía la tarjeta en pantalla, los nombres y los votos.</p>
   <button class="btn go" data-a="nclose">Listo</button>`;
  else if(nsheet==='online'||!NET){let nm=jn;if(!nm)try{nm=localStorage.getItem(KEY+'-name')||''}catch(e){}if(!jc)try{jc=localStorage.getItem(KEY+'-jcode')||''}catch(e){}
@@ -5992,7 +5995,18 @@ document.addEventListener('keydown',ev=>{if(ev.key==='Enter'&&ev.target.id==='pn
  if(view==='play'&&!sheet&&!nsheet&&ev.target.tagName!=='INPUT'){if(ev.key==='ArrowRight')go(1);if(ev.key==='ArrowLeft'&&S.ses.idx)go(-1)}});
 }
 function boot(d){load();if(d&&d.S){S=d.S;S.ui=S.ui||{light:false,sound:true,vib:true};view=d.view||'home'}if(view==='play'&&!S.ses)view='home';
- netResume();render()}
+ netResume();try{const g=new URLSearchParams(location.search).get('go');if(g&&!NET&&view==='home'){if(g==='online')nsheet='online';else if(g==='pareja')A.pareja();history.replaceState(null,'',location.pathname)}}catch(e){}render()}
+/* instalación como app */
+let DIP=null,INST=false;
+const standalone=()=>{try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return false}};
+const isIOS=()=>typeof navigator!=='undefined'&&(/iPad|iPhone|iPod/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+function instSec(){if(typeof location==='undefined'||location.protocol!=='https:'&&location.hostname!=='localhost'||standalone())return '';
+ if(INST)return '<div class="sec"><span class="lbl">App</span><p class="note">Instalada: búscala en tu pantalla de inicio.</p></div>';
+ if(DIP)return `<div class="sec"><span class="lbl">App</span><button class="btn" data-a="install">${ico('plus')}Instalar la app</button></div>`;
+ return `<div class="sec"><span class="lbl">App</span><p class="note">${isIOS()?'Para instalarla: en Safari toca Compartir y luego «Añadir a pantalla de inicio».':'Para instalarla: abre el menú del navegador y elige «Instalar app» o «Añadir a pantalla de inicio».'}</p></div>`}
+if(typeof window!=='undefined'&&window.addEventListener){
+ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();DIP=e;if(nsheet==='opts'){dir='x';render()}});
+ window.addEventListener('appinstalled',()=>{DIP=null;INST=true;if(nsheet==='opts'){dir='x';render()}})}
 const hot=typeof window!=='undefined'&&window.claude&&window.claude.hot;
 /* instalable como app cuando se sirve por https (GitHub Pages); siempre busca la versión nueva primero */
 if(typeof navigator!=='undefined'&&navigator.serviceWorker&&typeof location!=='undefined'&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
